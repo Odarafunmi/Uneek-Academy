@@ -541,4 +541,48 @@ export const libraryPapers: Article[] = [
     ],
   },
 
+
+  {
+    id: 'paper-milbrath-solomon-2003',
+    slug: 'vocal-warmups-and-fatigue',
+    title: 'Do vocal warm-up exercises alleviate vocal fatigue?',
+    kind: 'paper',
+    source: 'Journal of Speech, Language, and Hearing Research, 46(2), 422–436',
+    authors: 'Rochelle L. Milbrath & Nancy Pearl Solomon',
+    date: '2003-04-01',
+    minutes: 9,
+    link: 'https://doi.org/10.1044/1092-4388(2003/035)',
+    courseSlug: 'voiceover',
+    tags: ['vocal warm-up', 'vocal fatigue', 'voice science', 'vocal health'],
+    excerpt:
+      'The controlled evidence on warm-ups and vocal fatigue — what a warm-up can and cannot do for a working voice, and why the honest version matters for daily sessions.',
+    body: [
+      'Every voice teacher prescribes warm-ups; Milbrath and Solomon tested what they actually do. In controlled work on vocal fatigue — the measurable drop in performance after heavy voice use — they examined whether warm-up exercises meaningfully protect the voice.',
+      'The honest read of the evidence: warm-ups are valuable as preparation and habit (they focus attention, ease the onset of phonation, and establish good production), but they are not armour — they do not make a fatigued voice fresh, and they do not license overuse. Hydration, pacing, and rest do the heavy protective work.',
+      'For a voiceover artist the practical translation is simple: warm up every session (five good minutes), treat the warm-up as part of the job rather than optional fuss, and never use a warm-up to talk through genuine tiredness or pain. Fatigue is information.',
+      'Study implication: build the warm-up into the session start — alongside water, quiet, and breaks — and treat persistent hoarseness as a reason to stop and see a professional, not to push.',
+    ],
+  },
+  {
+    id: 'paper-lane-tranel-1971',
+    slug: 'lombard-sign-hearing-in-speech',
+    title: 'The Lombard sign and the role of hearing in speech',
+    kind: 'paper',
+    source: 'Journal of Speech and Hearing Research, 14(4), 677–709',
+    authors: 'Harlan Lane & Bernard Tranel',
+    date: '1971-12-01',
+    minutes: 10,
+    link: 'https://doi.org/10.1044/jshr.1404.677',
+    courseSlug: 'voiceover',
+    tags: ['Lombard effect', 'hearing', 'loudness', 'monitoring', 'voice science'],
+    excerpt:
+      'Why speakers raise their voices in noise — and why headphone monitoring is a professional tool, not a preference. The classic paper on hearing’s role in controlling speech.',
+    body: [
+      'In 1911, Étienne Lombard noticed that speakers involuntarily raise their voice level in noisy environments. Lane and Tranel’s classic review formalised the \u201cLombard sign\u201d and showed how deeply hearing guides speech: what we hear of ourselves — our sidetone — continuously calibrates how loud, high, and fast we speak.',
+      'For voiceover the consequence is immediate: wear headphones. Without hearing yourself properly, you drift — reading louder than the mic needs, flattening dynamics, pushing pitch. Monitoring keeps your voice calibrated to the signal, and the proximity of headphones also reveals mouth noise, breath, and handling sounds you would otherwise miss.',
+      'The effect also explains why recording in noisy spaces ruins reads: the noise forces vocal effort (and effort sounds like effort). A quiet room plus honest monitoring solves more than any plugin.',
+      'Study implication: treat monitoring as part of mic technique — d1 of Week 2 — and understand that your ears, not your courage, set your level.',
+    ],
+  },
+
 ];

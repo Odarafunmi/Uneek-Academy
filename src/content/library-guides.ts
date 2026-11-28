@@ -214,4 +214,54 @@ export const libraryGuides: Article[] = [
     ],
   },
 
+
+  {
+    id: 'guide-vo-open-toolkit',
+    slug: 'open-source-voiceover-toolkit',
+    title: 'The open-source voiceover toolkit',
+    kind: 'guide',
+    source: 'Uneek Learning Lab',
+    date: '2026-11-28',
+    minutes: 11,
+    tags: ['open source', 'tools', 'Audacity', 'LibriVox', 'practice scripts', 'sound effects'],
+    courseSlug: 'voiceover',
+    excerpt:
+      'Everything you need to learn and practise voiceover without spending a cent: free software, public-domain scripts, sound libraries, and the training pages the pros actually recommend.',
+    body: [
+      'Voiceover has an expensive reputation and a free reality. Here is the complete open toolkit, all verified links.',
+      '## Recording & editing (free and open source)',
+      'Audacity (audacityteam.org) — the standard free editor for voice work; its audiobook mastering guide (support.audacityteam.org/audio-editing/audiobook-mastering) walks through the exact processing chain, and the ACX-Check plugin (wiki.audacityteam.org — search \u201cACX-Check\u201d) tests your files against Audible’s technical standards. Reaper (reaper.fm) offers an unexpired evaluation and is a common step up.',
+      '## Scripts and material to read (public domain)',
+      'Project Gutenberg (gutenberg.org) — thousands of public-domain plays, novels and speeches; perfect for narration and character practice. LibriVox (librivox.org) — volunteer audiobooks of public-domain works; its recording guide (librivox.org/about-recording/) is a free education in itself, and volunteering gives you real credits and real deadlines. Internet Archive (archive.org) — old-time radio dramas with surviving scripts; an entire practice library of commercials and characters.',
+      '## Sound and finishing',
+      'Freesound (freesound.org) — Creative Commons sound effects for demo beds. BBC Sound Effects (bbc.co.uk/soundeffects) — RemArc-licensed for personal/educational use. Both teach you to hear how music and effects change a read.',
+      '## Training pages worth your evenings',
+      'Dee Bradley Baker’s iwanttobeavoiceactor.com — the free classic, from one of animation’s greats. Andy Field’s how-to guide (andyfieldvoiceover.com) — an honest modern map. Voices.com blog (voices.com/blog) — sample scripts with style specs and casting-director advice. Blumvox Studios blog (blumvoxstudios.com) — Steve Blum’s craft notes. The National Theatre’s YouTube warm-up series — the institution-grade vocal warm-up, free.',
+    ],
+  },
+  {
+    id: 'guide-first-demo',
+    slug: 'your-first-voiceover-demo',
+    title: 'Your first voiceover demo: structure, standards, and myths',
+    kind: 'guide',
+    source: 'Uneek Learning Lab',
+    date: '2026-11-28',
+    minutes: 10,
+    tags: ['demo reel', 'auditions', 'portfolio', 'getting started'],
+    courseSlug: 'voiceover',
+    excerpt:
+      'What goes on a first demo, what casting actually listens for, and the myths that make beginners waste money. Built from casting-director advice and working practice.',
+    body: [
+      'Your demo is your shopfront. Done early and badly, it can cost you a year of reputation; done right, it is the single most useful artefact of this course. Here is the honest map.',
+      '## The myths to drop first',
+      'Myth: you need a paid studio demo on day one. Reality: casting directors advise that demos are earned — practice, study, and critical self-listening come first (Brittany Lauda, Voices.com casting advice). Myth: bigger voices book more. Reality: the modern commercial read is conversational; your natural voice, well used, is the most marketable voice you own.',
+      '## The structure that works',
+      'First spot = your natural voice, hooking in seconds — listeners decide in the first 5–7 whether to keep listening. Commercial demos run about 60–90 seconds: 4–6 segments, each showing a different read (conversational, warm, promo-energy, announcer-lite, character-adjacent). Character demos show characters, not caricatures — each voice should seem plucked from a scene with a life outside the clip. Narration shows pacing and stamina: a short excerpt with one character differentiated.',
+      '## Production standards',
+      'Clean noise floor, consistent level, no clipping, gentle low roll-off. Edit tightly — dead air between segments should feel musical, not empty. Never advertise a voice or accent you cannot sustain for a two-hour session.',
+      '## The first-demo checklist',
+      'One natural spot first. Range without gimmicks. Characters with backstories. Honest length. Technical cleanliness. And a note of gratitude to every person who gave feedback on the way — the demo is a team sport.',
+    ],
+  },
+
 ];
