@@ -64,7 +64,7 @@ const PHOTOS = [
     id: 'courage',
     src: '/images/card-courage.jpg',
     name: 'Speaking up',
-    keys: ['courage', 'brave', 'voice', 'speak up', 'first step', 'nervous', 'fear', 'quiet', 'hand', 'meeting', 'ask'],
+    keys: ['courage', 'brave', 'speak up', 'first step', 'nervous', 'fear', 'quiet', 'hand', 'meeting', 'ask'],
   },
   {
     id: 'conversation',
@@ -96,15 +96,75 @@ const PHOTOS = [
     name: 'Sitting with feelings',
     keys: ['feel', 'emotion', 'mood', 'tired', 'battery', 'energy', 'rest', 'calm', 'anxious', 'sad', 'happy', 'safe', 'emotional'],
   },
+  {
+    id: 'voice',
+    src: '/images/card-voice.jpg',
+    name: 'In the booth',
+    keys: ['voice', 'mic', 'microphone', 'booth', 'vocal', 'warm-up', 'warm up', 'breath', 'script', 'take', 'demo', 'character', 'narrat', 'voiceover', 'read', 'resonance', 'pitch', 'articulation', 'twister', 'plosive'],
+  },
+  {
+    id: 'studio',
+    src: '/images/card-studio.jpg',
+    name: 'The studio session',
+    keys: ['studio', 'edit', 'export', 'file', 'engineer', 'master', 'chain', 'noise', 'level', 'punch', 'pickup', 'audacity', 'spec', 'record', 'software', 'setup', 'wave'],
+  },
+  {
+    id: 'network',
+    src: '/images/card-network.jpg',
+    name: 'Making connections',
+    keys: ['network', 'connect', 'contact', 'outreach', 'pitch', 'client', 'referral', 'negotiat', 'meeting', 'event', 'introduct', 'community', 'stranger', 'rapport', 'circle', 'room', 'rate', 'contract', 'renewal', 'usage'],
+  },
+  {
+    id: 'money',
+    src: '/images/card-money.jpg',
+    name: 'Money with intention',
+    keys: ['money', 'budget', 'save', 'invest', 'price', 'fee', 'pay', 'cost', 'invoice', 'business', 'value', 'worth', 'finance', 'deal', 'quote', 'paid', 'buy', 'earning', 'income'],
+  },
+  {
+    id: 'mind',
+    src: '/images/card-mind.jpg',
+    name: 'The quiet mind',
+    keys: ['psychology', 'mental', 'brain', 'motive', 'attitude', 'perception', 'aware', 'identity', 'cognitive', 'wellbeing', 'self-', 'confidence', 'decision', 'belief', 'memory', 'focus'],
+  },
+  {
+    id: 'stage',
+    src: '/images/card-stage.jpg',
+    name: 'Speaking to people',
+    keys: ['speak', 'presentation', 'present', 'audience', 'stage', 'workshop', 'teach', 'training', 'seminar', 'lecture', 'class', 'speech', 'communicat', 'explain', 'share', 'public'],
+  },
+  {
+    id: 'growth',
+    src: '/images/card-growth.jpg',
+    name: 'The road ahead',
+    keys: ['journey', 'path', 'progress', 'month', 'week', 'plan', 'roadmap', 'goal', 'future', 'milestone', 'continue', 'ahead', 'next', 'develop', 'steady', 'improv', 'grow', 'practice', 'routine'],
+  },
+  {
+    id: 'celebrate',
+    src: '/images/card-celebrate.jpg',
+    name: 'Milestone moment',
+    keys: ['done', 'complete', 'finish', 'final', 'win', 'won', 'celebrat', 'olympic', 'medal', 'achievement', 'success', 'proud', 'capstone', 'graduat', 'shipped', 'passed'],
+  },
 ];
 
+/** Course-level imagery bias — keeps cards on-theme when the wording is generic. */
+const COURSE_BIAS: Record<string, string[]> = {
+  psychology: ['mind', 'feelings', 'reflection', 'habits'],
+  communication: ['stage', 'conversation'],
+  networking: ['network', 'conversation'],
+  voiceover: ['voice', 'studio'],
+  'voiceover-advanced': ['voice', 'studio', 'money'],
+  finance: ['money', 'growth'],
+};
+
 /** Best-matching photo for the current card wording (default: reflection). */
-function suggestPhotoId(text: string, concept?: string): string {
+function suggestPhotoId(text: string, concept?: string, course?: string): string {
   const hay = `${text} ${concept ?? ''}`.toLowerCase();
+  const bias = new Set(COURSE_BIAS[course ?? ''] ?? []);
   let best = 'reflection';
   let bestScore = 0;
   for (const p of PHOTOS) {
-    const score = p.keys.reduce((n, k) => n + (hay.includes(k) ? 1 : 0), 0);
+    let score = p.keys.reduce((n, k) => n + (hay.includes(k) ? 1 : 0), 0);
+    if (bias.has(p.id)) score += 2;
     if (score > bestScore) {
       bestScore = score;
       best = p.id;
@@ -126,11 +186,14 @@ export function HookCardEditor({
   share,
   dayLabel,
   defaultAccent = '#4F46E5',
+  course,
   onShared,
 }: {
   share: LessonShare;
   dayLabel: string;
   defaultAccent?: string;
+  /** course slug — biases the default photo toward the course’s imagery */
+  course?: string;
   onShared?: () => void;
 }) {
   const [style, setStyle] = useState<StyleMode>('minimalist');
@@ -165,8 +228,8 @@ export function HookCardEditor({
   // keep the photo illustrating the card's wording — until the user overrides it
   useEffect(() => {
     if (photoTouched) return;
-    setPhotoId(suggestPhotoId(text, share.concept));
-  }, [text, template, share.concept, photoTouched]);
+    setPhotoId(suggestPhotoId(text, share.concept, course));
+  }, [text, template, share.concept, photoTouched, course]);
 
   const preset = MINIMALIST_PRESETS.find((p) => p.id === presetId) ?? MINIMALIST_PRESETS[0];
   const photo = PHOTOS.find((p) => p.id === photoId) ?? PHOTOS[0];
@@ -355,7 +418,7 @@ export function HookCardEditor({
                 style={{ color: 'var(--primary)' }}
                 onClick={() => {
                   setPhotoTouched(false);
-                  setPhotoId(suggestPhotoId(text, share.concept));
+                  setPhotoId(suggestPhotoId(text, share.concept, course));
                 }}
               >
                 Match to wording

@@ -22,11 +22,14 @@ export function SharePanel({
   share,
   dayLabel,
   accent = '#4F46E5',
+  course,
   onShared,
 }: {
   share: LessonShare;
   dayLabel: string;
   accent?: string;
+  /** course slug — aligns the completion-card imagery with the course */
+  course?: string;
   onShared?: () => void;
 }) {
   const [tone, setTone] = useState<Tone>('reflective');
@@ -45,7 +48,7 @@ export function SharePanel({
 
   return (
     <div className="space-y-12">
-      <HookCardCard share={share} dayLabel={dayLabel} accent={accent} onShared={onShared} />
+      <HookCardCard share={share} dayLabel={dayLabel} accent={accent} course={course} onShared={onShared} />
 
       {/* LinkedIn write-up */}
       <div>
@@ -103,11 +106,13 @@ function HookCardCard({
   share,
   dayLabel,
   accent,
+  course,
   onShared,
 }: {
   share: LessonShare;
   dayLabel: string;
   accent: string;
+  course?: string;
   onShared?: () => void;
 }) {
   return (
@@ -123,7 +128,7 @@ function HookCardCard({
           (photo with a rising overlay) — switch templates, then export a 1080×1350 PNG.
         </p>
         <div className="mt-6 rounded-card border border-line p-6">
-          <HookCardEditor share={share} dayLabel={dayLabel} defaultAccent={accent} onShared={onShared} />
+          <HookCardEditor share={share} dayLabel={dayLabel} defaultAccent={accent} course={course} onShared={onShared} />
         </div>
       </div>
   );
