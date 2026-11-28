@@ -13,7 +13,13 @@ import { lessonsForCourse } from '@/content/psychology';
  * `history` to any provider and keep this signature.
  */
 
-export type SubjectId = 'all' | 'psychology' | 'communication' | 'networking' | 'voiceover';
+export type SubjectId =
+  | 'all'
+  | 'psychology'
+  | 'communication'
+  | 'networking'
+  | 'voiceover'
+  | 'voiceover-advanced';
 
 export const SUBJECTS: { id: SubjectId; label: string }[] = [
   { id: 'all', label: 'General' },
@@ -21,11 +27,14 @@ export const SUBJECTS: { id: SubjectId; label: string }[] = [
   { id: 'communication', label: 'Communication' },
   { id: 'networking', label: 'Networking' },
   { id: 'voiceover', label: 'Voiceover' },
+  { id: 'voiceover-advanced', label: 'Voiceover II' },
 ];
 
 export interface MentorProfile {
   id: string;
   subject: SubjectId;
+  /** extra subjects this mentor also tutors (mentorsFor matches these too) */
+  alsoFor?: SubjectId[];
   name: string;
   title: string;
   emoji: string;
@@ -275,6 +284,7 @@ Boundaries: not a therapist — for serious distress or social anxiety that is l
 const DEJI: MentorProfile = {
   id: 'deji',
   subject: 'voiceover',
+  alsoFor: ['voiceover-advanced'],
   name: 'Deji',
   title: 'Voice & Performance coach',
   emoji: '\U0001F399',
@@ -318,7 +328,7 @@ export function getMentor(id: string): MentorProfile {
 }
 
 export function mentorsFor(subject: SubjectId): MentorProfile[] {
-  return MENTORS.filter((m) => m.subject === subject);
+  return MENTORS.filter((m) => m.subject === subject || (m.alsoFor ?? []).includes(subject));
 }
 
 /* ---------------- local conversational engine ---------------- */

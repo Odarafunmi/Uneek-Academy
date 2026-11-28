@@ -174,16 +174,73 @@ export function HookCardEditor({
   const fg = isInteractive ? '#FFFFFF' : preset.fg;
   const sub = isInteractive ? 'rgba(255,255,255,0.75)' : preset.sub;
 
+  /**
+   * Capture the card at a guaranteed 1080×1350.
+   * The live preview node carries a `transform: scale(...)` to fit the screen —
+   * html-to-image copies that transform into its clone, which shrank the card
+   * inside the export frame. We capture from an off-screen, untransformed clone
+   * instead, then re-encode through a canvas so the delivered PNG is exactly
+   * 1080×1350 in every browser (devicePixelRatio quirks included).
+   */
+  const captureCard = async (): Promise<string> => {
+    const source = cardRef.current;
+    if (!source) return '';
+    const W = 1080;
+    const H = 1350;
+
+    // Off-screen clone at natural size — no preview transform, no wrapper clipping.
+    const holder = document.createElement('div');
+    holder.setAttribute('aria-hidden', 'true');
+    holder.style.cssText = `position:fixed;left:-20000px;top:0;width:${W}px;height:${H}px;overflow:hidden;pointer-events:none;opacity:0;`;
+    const clone = source.cloneNode(true) as HTMLElement;
+    clone.style.transform = 'none';
+    clone.style.transformOrigin = 'top left';
+    clone.style.position = 'relative';
+    clone.style.left = '0';
+    clone.style.top = '0';
+    clone.style.width = `${W}px`;
+    clone.style.height = `${H}px`;
+    holder.appendChild(clone);
+    document.body.appendChild(holder);
+
+    try {
+      const raw = await toPng(clone, { width: W, height: H, pixelRatio: 1, cacheBust: true });
+
+      // Enforce exact output dimensions regardless of what the capture returned.
+      return await new Promise<string>((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          if (img.naturalWidth === W && img.naturalHeight === H) {
+            resolve(raw);
+            return;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(raw);
+            return;
+          }
+          ctx.fillStyle = '#0F1226';
+          ctx.fillRect(0, 0, W, H);
+          ctx.drawImage(img, 0, 0, W, H);
+          resolve(canvas.toDataURL('image/png'));
+        };
+        img.onerror = () => resolve(raw);
+        img.src = raw;
+      });
+    } finally {
+      document.body.removeChild(holder);
+    }
+  };
+
   const exportPng = async () => {
     if (!cardRef.current) return;
     setExporting(true);
     try {
-      const dataUrl = await toPng(cardRef.current, {
-        width: 1080,
-        height: 1350,
-        pixelRatio: 1,
-        cacheBust: true,
-      });
+      const dataUrl = await captureCard();
+      if (!dataUrl) return;
       const a = document.createElement('a');
       a.href = dataUrl;
       a.download = `uneek-hook-${style}-${dayLabel.replace(/[^0-9a-z]+/gi, '-').toLowerCase()}.png`;
@@ -197,7 +254,8 @@ export function HookCardEditor({
   const copyImage = async () => {
     if (!cardRef.current) return;
     try {
-      const dataUrl = await toPng(cardRef.current, { width: 1080, height: 1350, pixelRatio: 1 });
+      const dataUrl = await captureCard();
+      if (!dataUrl) return;
       const blob = await (await fetch(dataUrl)).blob();
       await navigator.clipboard.write([new ClipboardItem({ [blob.type]: blob })]);
       setCopied(true);
