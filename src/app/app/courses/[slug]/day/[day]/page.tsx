@@ -133,6 +133,7 @@ function LessonView({ slug, lesson }: { slug: string; lesson: Lesson }) {
             share={lesson.share!}
             dayLabel={`Day ${lesson.dayIndex} · ${getCourse(slug)?.title.split(':')[0] ?? 'Uneek'}`}
             accent={accent.hex}
+            course={slug}
             onShared={() => markShared(slug, lesson.dayIndex)}
           />
           <div className="mt-10 flex items-center justify-between border-t border-line pt-8">
