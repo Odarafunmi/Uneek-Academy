@@ -190,6 +190,53 @@ export const moreCourses: CourseConfig[] = [
     coverImage: '/images/course-networking.jpg',
   },
   {
+    slug: 'voiceover',
+    title: 'Voiceover: Make Your Voice Work',
+    tagline:
+      'Ads, characters, narration and the working life behind them — thirty focused minutes a day to a real demo and a working practice.',
+    description:
+      'A six-week daily program for aspiring voiceover artists, in 30-minute sessions: every week has three lecture days, two practice days in the booth, one game day, and one recap. You will cover commercials and promo reads, character and role-play voice acting for animation and games, audiobook and e-learning narration, mic technique and home-studio craft with open-source tools, auditions and demo production, and the business of getting paid. By the end you will have recorded an ad, characters, and narration; produced a mini-demo; run three real auditions; and left with a 30-day plan — a demonstrable, predictable outcome you can hear on playback.',
+    level: 'Beginner to intermediate',
+    totalWeeks: 6,
+    totalDays: 42,
+    levelTitles: [
+      { title: 'Fresh Voice', xp: 0 },
+      { title: 'Reader', xp: 250 },
+      { title: 'Voice Actor', xp: 700 },
+      { title: 'Performer', xp: 1500 },
+      { title: 'Working Voice', xp: 2600 },
+    ],
+    months: [
+      {
+        title: 'Your Instrument',
+        weeks: 2,
+        topics:
+          'What voiceover really is and the acting core, breath support, warm-ups and vocal health, diction and resonance, cold reads, mic technique, home studio on a budget, recording and editing with open-source tools.',
+        accent: '#8B5CF6',
+        accentText: 'white',
+      },
+      {
+        title: 'The Genres',
+        weeks: 2,
+        topics:
+          'Commercial reads decoded — hard sell, soft sell, conversational; pacing, emphasis and timing; energy and presence; character voice building; animation and games acting; audiobooks and long-form narration.',
+        accent: '#FF7A45',
+        accentText: 'white',
+      },
+      {
+        title: 'The Working Voice',
+        weeks: 2,
+        topics:
+          'Taking direction and fast adjustments, auditions done well, demo reels that book, rates and usage, client care and vocal longevity, the 30-day plan, and the capstone: mini-demo plus audition pack.',
+        accent: '#0EA5E9',
+        accentText: 'white',
+      },
+    ],
+    status: 'live',
+    coverIllustration: 'mic',
+    coverImage: '/images/course-voiceover.jpg',
+  },
+  {
     slug: 'finance',
     title: 'Personal Finance: Money With Intention',
     tagline: 'Build calm, durable money habits one small lesson a day.',

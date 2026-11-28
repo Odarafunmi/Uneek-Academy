@@ -1150,4 +1150,53 @@ export const libraryBlogs: Article[] = [
     ],
   },
 
+
+  {
+    id: 'vo-blog-warmup',
+    slug: 'warm-up-like-the-national-theatre',
+    title: 'Warm up like the National Theatre (in five honest minutes)',
+    kind: 'blog',
+    source: 'Uneek Learning Lab',
+    date: '2026-11-28',
+    minutes: 4,
+    link: 'https://doi.org/10.1044/1092-4388(2003/035)',
+    courseSlug: 'voiceover',
+    tags: ['vocal warm-up', 'routine', 'vocal health', 'performance'],
+    excerpt:
+      'The research says warm-ups are preparation, not armour — and the National Theatre gives away the best routine in the world for free. Here is how to use both.',
+    body: [
+      'Ask ten voice teachers about warm-ups and you will get twenty routines. Ask the researchers and you get a more interesting answer: warm-ups are real, but they are not magic — and understanding what they do is what makes them work.',
+      '## What the evidence actually says',
+      'Milbrath and Solomon (2003) tested whether warm-up exercises alleviate vocal fatigue. The useful conclusions: a warm-up prepares the voice — it eases onset, focuses production, and primes attention — but it is not a substitute for hydration, pacing, and rest. Fatigue is not defeated by humming; it is prevented by habits. In other words: warm up like a professional and work like a professional.',
+      '## The five-minute version',
+      'The National Theatre in London publishes its voice department’s warm-ups free on YouTube: breathing with bodywork, resonance, opening the voice, and articulation — each a few minutes. The compressed daily version for a voiceover session: (1) sixty seconds of easy breathing, feeling the ribs widen; (2) gentle hums, sliding up and down like a small siren; (3) lip trills while saying a phrase or two; (4) two tongue twisters at conversational volume; (5) one sentence of your first script, read with full attention and no performance.',
+      '## The part people skip',
+      'Warm-ups are also psychological: the five minutes are a threshold between your day and the booth. The session starts when the warm-up starts. Patsy Rodenburg — the National Theatre’s former Head of Voice — calls it giving the work \u201cthe right to speak\u201d. Corny? Maybe. Also free and it works.',
+      'Try it for one week: five minutes before every session. Your listeners will not know why you sound better. You will.',
+    ],
+  },
+  {
+    id: 'vo-blog-how-it-works',
+    slug: 'how-voiceover-actually-works',
+    title: 'How voiceover actually works: the honest industry map',
+    kind: 'blog',
+    source: 'Uneek Learning Lab',
+    date: '2026-11-28',
+    minutes: 4,
+    courseSlug: 'voiceover',
+    tags: ['industry', 'careers', 'expectations', 'getting started'],
+    excerpt:
+      'Ads, animation, games, audiobooks, e-learning — where the work actually lives, what a voice actor’s day really looks like, and the one skill every genre shares.',
+    body: [
+      'Steve Blum — the voice of Spike Spiegel, Wolverine and a hundred other characters — was once asked what people misunderstand about voice acting. His answer is the most useful industry map ever given: \u201cMost of our time is actually spent driving, auditioning and reading descriptions of characters we are auditioning for.\u201d The booth is the tip; the iceberg is craft, patience, and paperwork.',
+      '## Where the work lives',
+      'Commercials (radio, TV, online) — the largest entry market; conversational reads dominate. Promo and trailer — high-energy, tight timing. Corporate and e-learning — steady, well-paid, undramatic; narration stamina wins. Audiobooks — long-form acting; ACX/Audible opens the door and LibriVox builds the muscle. Animation and games — the role-play world: characters, effort sounds, emotional extremes. Dubbing and localisation — a growing, precise craft. And the quiet steady work: IVR (phone systems), explainers, medical narration.',
+      '## What a real week looks like',
+      'Auditions most mornings (volume with taste), marketing and follow-ups, sessions booked around your home-studio clock, admin and invoices, and — always — practice and training. Rejection is not the exception; it is the weather. The professionals simply dress for it: they audition, they improve, they audition again.',
+      '## The one skill every genre shares',
+      'Acting. Not funny voices — acting. The commercial read is a conversation with one person. The character is a person with a want. The audiobook is a story told to one listener. Everything else — the mic, the software, the warm-up — is in service of that. It is why this course starts with reads and ends with a business, and why the practice days outnumber the lectures.',
+      'Start where the entry barrier is lowest and the learning is fastest: record anything, listen honestly, record again. The voice you are looking for is not a new one. It is yours, working.',
+    ],
+  },
+
 ];

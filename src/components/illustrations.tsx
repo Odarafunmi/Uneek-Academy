@@ -30,6 +30,7 @@ export function Illustration({ name, className = '', size = 120 }: IlluProps & {
     story: <BookPen />,
     speech: <Speech />,
     network: <Network />,
+    mic: <Mic />,
     coins: <Coins />,
     hook: <Envelope />,
     rest: <MoonRest />,
@@ -188,6 +189,19 @@ function Speech() {
       <rect x="10" y="10" width="100" height="100" rx="16" fill={P.mintTint} />
       <path d="M28 38h64a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H52l-14 12v-12h-10a6 6 0 0 1-6-6V44a6 6 0 0 1 6-6z" fill="#fff" stroke={P.ink} strokeWidth="3" />
       <path d="M40 52h40M40 62h26" stroke={P.ink} strokeWidth="3" strokeLinecap="round" />
+    </g>
+  );
+}
+
+function Mic() {
+  return (
+    <g>
+      <rect x="10" y="10" width="100" height="100" rx="16" fill={P.amberTint} />
+      <rect x="47" y="24" width="26" height="44" rx="13" fill={P.indigo} stroke={P.ink} strokeWidth="2.5" />
+      <path d="M53 34h14M53 42h14M53 50h14" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M39 54a21 21 0 0 0 42 0" fill="none" stroke={P.ink} strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M60 75v16M48 91h24" stroke={P.ink} strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M83 30c4 3 6 7 6 12M89 24c6 5 9 11 9 19" stroke={P.amber} strokeWidth="2.5" strokeLinecap="round" fill="none" />
     </g>
   );
 }
