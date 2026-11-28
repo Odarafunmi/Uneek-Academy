@@ -237,6 +237,53 @@ export const moreCourses: CourseConfig[] = [
     coverImage: '/images/course-voiceover.jpg',
   },
   {
+    slug: 'voiceover-advanced',
+    title: 'Voiceover II: Intermediate to Advanced',
+    tagline:
+      'Design voices, master the paid genres, run pro sessions, and price the work — six focused weeks for the voice that is ready to work.',
+    description:
+      'The six-week continuation for voiceover artists who completed the foundation (or equivalent practice), in the same 30-minute daily rhythm: three lecture days, two booth-practice days, one game day, and one recap each week. You will master resonance and read architecture; design original characters with matrices, anchors, and dialects learned responsibly; work the paid genres — promo and trailer, e-learning and corporate, brand storytelling; sustain audiobook, documentary, and game sessions at professional standard; process files to spec with the mastering chain; direct yourself through solo sessions and pickups; and price, contract, and market the work — rates and usage, AI voice rights, renewals, and the repeat-client engine. By the end you will hold a pro demo, a rate card, a usage calendar, and the business habits of a working artist.',
+    level: 'Intermediate to advanced',
+    totalWeeks: 6,
+    totalDays: 42,
+    levelTitles: [
+      { title: 'Working Voice', xp: 0 },
+      { title: 'Versatile Voice', xp: 250 },
+      { title: 'Character Actor', xp: 700 },
+      { title: 'Session Pro', xp: 1500 },
+      { title: 'Working Artist', xp: 2600 },
+    ],
+    months: [
+      {
+        title: 'Range & Design',
+        weeks: 2,
+        topics:
+          'Resonance and placement mastery, read architecture (subtext, phrasing, emphasis), dynamics and the emotional palette; character design from archetypes and breaks, the voice matrix, anchors and families, accents and dialects learned sound-by-sound with responsibility.',
+        accent: '#12B886',
+        accentText: 'white',
+      },
+      {
+        title: 'Genre Mastery',
+        weeks: 2,
+        topics:
+          'Promo and trailer architecture, e-learning and corporate registers, brand storytelling and long-form commercials, brief fidelity and direction marathons; audiobook mastery at series scale, game sessions and performance capture, documentary styles and the observer’s ethic, full-cast ensemble work.',
+        accent: '#FFB020',
+        accentText: 'white',
+      },
+      {
+        title: 'The Working Artist',
+        weeks: 2,
+        topics:
+          'The mastering chain (EQ, compression, polish), pickups and punch-ins, self-direction and solo quality gates, diagnostic rescue; rates and value, usage clauses and AI voice rights, the repeat-client engine; capstone pro demo, rate card, usage calendar, and market day.',
+        accent: '#F25C54',
+        accentText: 'white',
+      },
+    ],
+    status: 'live',
+    coverIllustration: 'mic',
+    coverImage: '/images/course-voiceover-advanced.jpg',
+  },
+  {
     slug: 'finance',
     title: 'Personal Finance: Money With Intention',
     tagline: 'Build calm, durable money habits one small lesson a day.',
