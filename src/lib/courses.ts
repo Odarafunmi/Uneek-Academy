@@ -284,6 +284,53 @@ export const moreCourses: CourseConfig[] = [
     coverImage: '/images/course-voiceover-advanced.jpg',
   },
   {
+    slug: 'it-infrastructure',
+    title: 'IT & Network Infrastructure: From Cables to Cloud',
+    tagline:
+      'Learn the systems the world runs on — networks, servers, security, and the career path that leads to the role you are positioning for.',
+    description:
+      'A practical, career-oriented six-week course for beginners and career-changers preparing for real IT opportunities — help desk, IT support, junior network and infrastructure roles. In the house rhythm of 30-minute daily sessions (three lectures, two practice days, one game day, one recap each week), you will map the seven layers and TCP/IP; address and subnet networks by hand; understand DNS, DHCP, NAT and TLS through the story of one web request; run Linux, servers, Active Directory and virtual labs; secure networks with firewalls, VPNs and the incident method; and arrive at the cloud, the certification ladder (A+, Network+, CCNA, cloud fundamentals), and a job campaign built on a documented home lab. Every lesson carries open references and a daily hands-on try-on — by the end you hold an artefact folder: network maps, an office design, a lab log, a security audit, and a capstone lab plan.',
+    level: 'Beginner to job-ready',
+    totalWeeks: 6,
+    totalDays: 42,
+    levelTitles: [
+      { title: 'Plugged In', xp: 0 },
+      { title: 'Packet Tracker', xp: 250 },
+      { title: 'Network Literate', xp: 700 },
+      { title: 'Troubleshooter', xp: 1500 },
+      { title: 'Job Ready', xp: 2600 },
+    ],
+    months: [
+      {
+        title: 'The Foundations',
+        weeks: 2,
+        topics:
+          'The seven layers and TCP/IP, encapsulation and ports; IPv4 addressing, private ranges and NAT; the local network — switches and routers, Wi-Fi physics (bands, channels, contention), subnetting by hand and a designed small-office network.',
+        accent: '#4F46E5',
+        accentText: 'white',
+      },
+      {
+        title: 'Networks in Motion',
+        weeks: 2,
+        topics:
+          'The services — DNS lookups and records, DHCP (DORA, scopes, leases), NAT and TLS inside the six-beat web request story, troubleshooting drills and ticket language; the machines — Linux CLI, server roles and Active Directory, VMs vs containers, and your first documented virtual lab.',
+        accent: '#14B8A6',
+        accentText: 'white',
+      },
+      {
+        title: 'Run, Secure & Get Hired',
+        weeks: 2,
+        topics:
+          'Firewall rules and default-deny posture, VPN tunnels and trust, the four-command toolkit with hops, the incident method and the home security audit; cloud fundamentals (IaaS/PaaS/SaaS, shared responsibility), the certification ladder, the first-job playbook, capstone lab plan, market day, and the IT Olympics.',
+        accent: '#FFB020',
+        accentText: 'white',
+      },
+    ],
+    status: 'live',
+    coverIllustration: 'server',
+    coverImage: '/images/course-it-infrastructure.jpg',
+  },
+  {
     slug: 'finance',
     title: 'Personal Finance: Money With Intention',
     tagline: 'Build calm, durable money habits one small lesson a day.',

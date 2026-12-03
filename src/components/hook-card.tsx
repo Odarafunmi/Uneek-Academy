@@ -153,6 +153,7 @@ const COURSE_BIAS: Record<string, string[]> = {
   networking: ['network', 'conversation'],
   voiceover: ['voice', 'studio'],
   'voiceover-advanced': ['voice', 'studio', 'money'],
+  'it-infrastructure': ['learning', 'growth', 'network', 'money'],
   finance: ['money', 'growth'],
 };
 

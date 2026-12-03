@@ -34,6 +34,7 @@ export function Illustration({ name, className = '', size = 120 }: IlluProps & {
     coins: <Coins />,
     hook: <Envelope />,
     rest: <MoonRest />,
+    server: <Server />,
   };
   return (
     <svg
@@ -202,6 +203,22 @@ function Mic() {
       <path d="M39 54a21 21 0 0 0 42 0" fill="none" stroke={P.ink} strokeWidth="2.5" strokeLinecap="round" />
       <path d="M60 75v16M48 91h24" stroke={P.ink} strokeWidth="2.5" strokeLinecap="round" />
       <path d="M83 30c4 3 6 7 6 12M89 24c6 5 9 11 9 19" stroke={P.amber} strokeWidth="2.5" strokeLinecap="round" fill="none" />
+    </g>
+  );
+}
+
+function Server() {
+  return (
+    <g>
+      <rect x="10" y="10" width="100" height="100" rx="16" fill={P.indigoTint} />
+      <rect x="28" y="26" width="64" height="20" rx="5" fill="#fff" stroke={P.ink} strokeWidth="2.5" />
+      <rect x="28" y="50" width="64" height="20" rx="5" fill="#fff" stroke={P.ink} strokeWidth="2.5" />
+      <rect x="28" y="74" width="64" height="20" rx="5" fill={P.indigo} stroke={P.ink} strokeWidth="2.5" />
+      <circle cx="38" cy="36" r="3" fill={P.mint} />
+      <circle cx="38" cy="60" r="3" fill={P.mint} />
+      <circle cx="38" cy="84" r="3" fill="#fff" />
+      <path d="M50 36h30M50 60h30M50 84h30" stroke={P.ink} strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M92 30c5 4 8 9 8 15M92 24c8 6 12 14 12 22" stroke={P.amber} strokeWidth="2.5" strokeLinecap="round" fill="none" />
     </g>
   );
 }

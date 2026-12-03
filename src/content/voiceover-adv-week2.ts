@@ -361,7 +361,7 @@ export const voiceoverAdvWeek2: Lesson[] = [
         reflective:
           'Day 10 of Uneek Academy’s Voiceover II: accents with responsibility. The sound-by-sound method (inventory: vowels, consonants, music, stress) vs impressions copied from TV. My honest audit found two impressions hiding in my “repertoire”. And the non-negotiables: accent is identity, never a joke; my native accent is not a problem to fix. The homework is the craft.',
         direct:
-          'Dialect work at pro level (Day 10, Uneek Academy’s Voiceover II): learn accents as inventories, sound-by-sound — minimal pairs, words, sentences. Accent ≠ impression: if it needs a funny voice, it is a costume. Responsibility rules: never accent-as-jame, do the homework, add skills without replacing identity.',
+          'Dialect work at pro level (Day 10, Uneek Academy’s Voiceover II): learn accents as inventories, sound-by-sound — minimal pairs, words, sentences. Accent ≠ impression: if it needs a funny voice, it is a costume. Responsibility rules: never accent-as-joke, do the homework, add skills without replacing identity.',
         story:
           'An actor was offered a role in a half-known accent. Instead of faking it, they asked for three weeks and a coach from that community. The performance was praised for being “a person, not a voice”. Day 10 of Uneek Academy’s Voiceover II. The homework was the craft — and the craft is the job.',
       },

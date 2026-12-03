@@ -584,5 +584,47 @@ export const libraryPapers: Article[] = [
       'Study implication: treat monitoring as part of mic technique — d1 of Week 2 — and understand that your ears, not your courage, set your level.',
     ],
   },
+  {
+    id: 'paper-saltzer-reed-clark-1984',
+    slug: 'end-to-end-arguments',
+    title: 'End-to-end arguments in system design',
+    kind: 'paper',
+    source: 'ACM Transactions on Computer Systems, 2(4), 277–288',
+    authors: 'Jerome H. Saltzer, David P. Reed, David D. Clark',
+    date: '1984-11-01',
+    minutes: 14,
+    link: 'https://doi.org/10.1145/357401.357402',
+    courseSlug: 'it-infrastructure',
+    tags: ['system design', 'protocols', 'internet architecture'],
+    excerpt:
+      'The 1984 MIT paper that explains why the internet’s intelligence lives at the edges — and why TCP checks its own work even when the network promises reliability.',
+    body: [
+      'Saltzer, Reed and Clark articulated the end-to-end argument: a function should live in a low layer of a system only when it can be implemented completely and correctly there AND doing so brings a clear performance benefit. For most application-level guarantees — reliable delivery, duplicate suppression, encryption, ordering — the low layer can only ever approximate the guarantee, because it lacks the application’s context.',
+      'The classic example is file transfer: even a “reliable” network cannot certify that a file arrived intact on the receiver’s disk. The endpoints must still checksum the file as it sat on disk and after it was written — the end-to-end check is not optional redundancy, it is the only place the full correctness question can be answered.',
+      'The paper is frequently misread as “keep functions out of the lower layers”. It does not say that: link-level retransmits in Wi-Fi and congestion feedback are justified as performance enhancers. The claim is about where CORRECTNESS lives.',
+      'Study implication: this is the “why” behind the course’s six-beat story — TLS negotiates at the edges, TCP reassembles at the edges, and the network in the middle is allowed to be best-effort. When an interviewer asks why the internet is layered this way, this paper is the answer’s ancestry.',
+    ],
+  },
+  {
+    id: 'paper-metcalfe-boggs-1976',
+    slug: 'ethernet-packet-switching',
+    title: 'Ethernet: distributed packet switching for local computer networks',
+    kind: 'paper',
+    source: 'Communications of the ACM, 19(7), 395–404',
+    authors: 'Robert M. Metcalfe, David R. Boggs',
+    date: '1976-07-01',
+    minutes: 12,
+    link: 'https://doi.org/10.1145/360248.360253',
+    courseSlug: 'it-infrastructure',
+    tags: ['ethernet', 'LAN', 'packet switching', 'networking history'],
+    excerpt:
+      'The original 1976 paper describing the LAN technology underneath every switch and cable in the course — written from a working 100-node network at Xerox PARC.',
+    body: [
+      'Metcalfe and Boggs describe Ethernet as a branching broadcast communication system with no central control: a passive shared medium where access is coordinated among stations by carrier detection, collision detection, and backoff — and where receiving stations filter packets by address. Every LAN in the course descends from this design.',
+      'The paper reports experience from an operating Ethernet of 100 nodes along a kilometre of coaxial cable, at 3 megabits per second — parameters chosen as demonstrably achievable rather than essential, a lovely piece of engineering honesty.',
+      'Reading it in 2026 is striking: the core ideas — frames, MAC-style address recognition, contention management — are exactly the vocabulary of d8–d10 (subnets, switches, frames). What changed is scale: switched Ethernet replaced the shared coax, and Wi-Fi moved the same ideas into the air.',
+      'Study implication: the best interview answers carry a sense of history. Knowing that Ethernet began as “radio on a wire” (the Ether, borrowed from ALOHAnet) makes the shared-air physics of Wi-Fi feel like one continuous idea.',
+    ],
+  },
 
 ];

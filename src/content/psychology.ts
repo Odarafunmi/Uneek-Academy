@@ -5,6 +5,7 @@ import { communicationLessons } from './communication';
 import { networkingLessons } from './networking';
 import { voiceoverLessons } from './voiceover';
 import { voiceoverAdvancedLessons } from './voiceover-advanced';
+import { itInfrastructureLessons } from './it-infrastructure';
 
 /** Psychology: How People Think — Month 1 is fully seeded (weeks 1–4, days 1–28). */
 export const psychologyLessons: Lesson[] = [...weeks1to2, ...weeks3to4];
@@ -24,5 +25,6 @@ export function lessonsForCourse(slug: string): Lesson[] {
   if (slug === 'networking') return networkingLessons;
   if (slug === 'voiceover') return voiceoverLessons;
   if (slug === 'voiceover-advanced') return voiceoverAdvancedLessons;
+  if (slug === 'it-infrastructure') return itInfrastructureLessons;
   return [];
 }
