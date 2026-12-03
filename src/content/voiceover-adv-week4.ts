@@ -700,7 +700,7 @@ export const voiceoverAdvWeek4: Lesson[] = [
       'The continuity test: re-record one character from week 2’s bible cold, from the sheet alone. Compare with the original sample. The seam tells you which anchors hold and which need work.',
     reviewTopics: [
       'Book-level pacing & the intimacy engine',
-      'Games sessions: NDDA, efforts, alternates',
+      'Games sessions: NDA, efforts, alternates',
       'Documentary styles & the observer’s ethic',
       'Pickup discipline & session flow',
       'Walla, hand-overs & solo ensemble',
