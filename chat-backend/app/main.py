@@ -44,6 +44,34 @@ def startup() -> None:
     seeded = db.seed_personas()
     log.info("chat backend up — personas seeded: %d (llm_mock=%s, embeddings=%s)",
              seeded, settings.llm_mock, settings.embedding_provider)
+    if settings.auto_ingest:
+        import threading
+
+        threading.Thread(target=_auto_ingest, name="auto-ingest", daemon=True).start()
+
+
+def _auto_ingest() -> None:
+    """Fresh deploys (empty vector store) load the course corpus automatically."""
+    import json
+    import os
+
+    from . import rag
+
+    corpus = os.path.join(os.path.dirname(__file__), "..", "data", "course_content.json")
+    try:
+        if rag.count() > 0:
+            return
+        if not os.path.isfile(corpus):
+            log.warning("auto-ingest: data/course_content.json missing — course chat has no material")
+            return
+        with open(corpus, encoding="utf-8") as fh:
+            data = json.load(fh)
+        units = data.get("units", data) if isinstance(data, dict) else data
+        for u in units:
+            rag.ingest_lesson(u["course_id"], u["lesson_title"], u.get("text", ""), source_url=u.get("source_url"))
+        log.info("auto-ingest: loaded %d units into the vector store", len(units))
+    except Exception as e:  # noqa: BLE001 — never block startup
+        log.warning("auto-ingest failed: %s", e)
 
 
 @app.get("/health")

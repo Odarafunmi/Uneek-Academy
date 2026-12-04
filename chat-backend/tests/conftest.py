@@ -13,6 +13,7 @@ os.environ["EMBEDDING_PROVIDER"] = "hash"
 os.environ["LLM_MOCK"] = "1"
 os.environ["ADMIN_TOKEN"] = "test-admin-token"
 os.environ["RATE_LIMIT_PER_MIN"] = "1000"
+os.environ["AUTO_INGEST"] = "0"
 os.environ["CACHE_TTL_S"] = "300"
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))

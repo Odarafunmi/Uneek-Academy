@@ -330,6 +330,14 @@ def retrieve(course_id: str, query: str, k: Optional[int] = None) -> List[dict]:
     return out
 
 
+def count() -> int:
+    """Chunks currently in the vector store (0 = fresh/empty)."""
+    try:
+        return _get_collection().count()
+    except Exception:  # noqa: BLE001
+        return 0
+
+
 def best_similarity(chunks: List[dict]) -> float:
     return max((c["similarity"] for c in chunks), default=0.0)
 
