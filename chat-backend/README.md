@@ -49,14 +49,21 @@ npx tsx scripts/export-course-content.ts
 chat-backend/.venv/bin/python chat-backend/scripts/ingest_all.py
 ```
 
+Run the ingest **before** starting the backend (or restart it afterwards) — the
+vector store is single-process; ingesting while the server is live can confuse it.
+
 Ad-hoc content (admin): `POST /ingest` with `Authorization: Bearer $ADMIN_TOKEN`
 either as JSON `{"course_id","lesson_title","text","source_url"?}` or as
 `multipart/form-data` with a `.pdf` / `.txt` / `.md` / `.vtt` / `.srt` file.
 
 ### Point the web app at the backend
 
-The Next.js app proxies `/api/chat/*` → `CHAT_BACKEND_URL` (default
-`http://127.0.0.1:8000`), so the browser only ever calls same-origin URLs.
+`npm run dev` in the app root now starts **both** the web app and this backend
+(`scripts/dev-with-chat.mjs` — set `CHAT_BACKEND=0` for web-only). The Next.js app
+proxies `/api/chat/*` → `CHAT_BACKEND_URL` (default `http://127.0.0.1:8000`), so the
+browser only ever calls same-origin URLs. If no LLM is configured the backend serves
+clearly-labelled demo answers, and the chat UI falls back to its built-in demo tutor
+if the backend is down — the box never breaks.
 
 ## Endpoints
 

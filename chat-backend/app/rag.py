@@ -8,6 +8,7 @@ Embeddings are pluggable (EMBEDDING_PROVIDER):
 import hashlib
 import logging
 import math
+import os
 import re
 from typing import Dict, List, Optional, Tuple
 
@@ -49,12 +50,17 @@ def chunk_text(text: str, size: Optional[int] = None, overlap: Optional[int] = N
 
 try:  # chroma's interface when available (implements name/build_from_config/get_config)
     from chromadb.api.types import EmbeddingFunction  # type: ignore
+    from chromadb.utils.embedding_functions import register_embedding_function  # type: ignore
 except Exception:  # pragma: no cover — tests always have chroma
     class EmbeddingFunction:  # type: ignore[no-redef]
         def __init_subclass__(cls, **kw):
             super().__init_subclass__(**kw)
 
+    def register_embedding_function(ef_class=None):  # type: ignore[no-redef]
+        return ef_class if ef_class is not None else (lambda c: c)
 
+
+@register_embedding_function
 class HashingEmbedder(EmbeddingFunction):
     """Deterministic bag-of-feature hashing — usable similarity, zero downloads."""
 
@@ -110,12 +116,18 @@ def _get_st():
     return _st_model
 
 
+@register_embedding_function
 class STEmbedder(EmbeddingFunction):
     def __init__(self, model: str = ""):
         self.model = model or settings.embedding_model
 
     def __call__(self, input: List[str]) -> List[List[float]]:
-        return _get_st().encode(input, normalize_embeddings=True).tolist()
+        try:
+            return _get_st().encode(input, normalize_embeddings=True).tolist()
+        except Exception as e:  # noqa: BLE001 — load/download failure at call time
+            log.warning("sentence-transformers load failed (%s); self-healing to hashing vectors", e)
+            _st_probe["usable"] = False
+            return HashingEmbedder()(input)
 
     @staticmethod
     def name() -> str:
@@ -133,6 +145,7 @@ class STEmbedder(EmbeddingFunction):
         return
 
 
+@register_embedding_function
 class OpenAICompatEmbedder(EmbeddingFunction):
     def __init__(self, model: str = ""):
         self.model = model or settings.embedding_model
@@ -174,17 +187,64 @@ class OpenAICompatEmbedder(EmbeddingFunction):
         return
 
 
+def _st_usable() -> bool:
+    """Fast check: can we realistically load the sentence-transformers model?
+
+    A cached model is always usable; otherwise probe the hub with a 2s connect so
+    offline/blocked environments fall back to the hashing embedder immediately
+    instead of hanging on a model download.
+    """
+    if "usable" in _st_probe:
+        return _st_probe["usable"]
+    ok = False
+    try:
+        import importlib.util
+
+        if importlib.util.find_spec("sentence_transformers") is not None:
+            hub = os.environ.get("HF_HOME", os.path.expanduser("~/.cache/huggingface"))
+            cached = os.path.isdir(
+                os.path.join(hub, "hub", "models--" + settings.embedding_model.replace("/", "--"))
+            )
+            if cached:
+                ok = True
+            else:
+                import httpx
+
+                try:
+                    r = httpx.head("https://huggingface.co", timeout=4.0, follow_redirects=True)
+                    ok = r.status_code < 500
+                except Exception:  # noqa: BLE001 — blocked/absent network counts as unreachable
+                    ok = False
+    except Exception:  # noqa: BLE001
+        ok = False
+    _st_probe["usable"] = ok
+    return ok
+
+
+_st_probe: dict = {}
+
+
 def get_embedder():
     p = settings.embedding_provider.lower()
     if p == "hash":
         return HashingEmbedder()
     if p == "openai":
         return OpenAICompatEmbedder()
+    if not _st_usable():
+        log.warning("sentence-transformers model not reachable (offline/blocked) — using hashing embedder")
+        return HashingEmbedder()
     try:
         return STEmbedder()
     except Exception as e:  # noqa: BLE001 — e.g. model download impossible in sandbox
         log.warning("sentence-transformers unavailable (%s); falling back to hashing embedder", e)
         return HashingEmbedder()
+
+
+def min_similarity() -> float:
+    """Effective similarity threshold — hash embeddings score lower than transformers."""
+    if os.getenv("MIN_SIMILARITY") is None and isinstance(get_embedder(), HashingEmbedder):
+        return min(settings.min_similarity, 0.10)
+    return settings.min_similarity
 
 
 # ----------------------------- store -----------------------------

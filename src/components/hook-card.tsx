@@ -299,6 +299,35 @@ const PHOTOS: Photo[] = [
     keys: ['perform', 'performance', 'character', 'emotion', 'dynamic', 'acting', 'audition', 'cold read', 'impression', 'video game', 'protagonist', 'animation', 'cartoon', 'documentary', 'medical', 'technical', 'pronunciation', 'range', 'improv', 'scene', 'partner', 'chemistry', 'direction', 'note', 'take', 'slate', 'callback', 'booked', 'win', 'growth', 'edge', 'craft'],
     course: 'voiceover-advanced',
   },
+  {
+    id: 'va-business',
+    src: '/images/card-va-business.jpg',
+    name: 'The voiceover business',
+    keys: ['rate', 'quote', 'negotiat', 'contract', 'invoice', 'usage', 'buyout', 'royalty', 'union', 'agent', 'business', 'money', 'pricing', 'fee', 'pay', 'client', 'career', 'industry', 'market', 'deal', 'agreement', 'license', 'rights', 'term', 'booking', 'roster', 'revenue', 'income', 'tax', 'professional'],
+    course: 'voiceover-advanced',
+  },
+  // ——— Finance (course-tailored) ———
+  {
+    id: 'fin-budget',
+    src: '/images/card-fin-budget.jpg',
+    name: 'The budget plan',
+    keys: ['budget', 'budgeting', 'expense', 'spending', 'track', 'plan', 'planning', 'category', 'envelope', 'cash flow', 'paycheck', 'bill', 'subscription', 'cut', 'cost', 'income', 'allowance', 'save money', 'priorit', 'need', 'want', 'allocate', 'worksheet', 'monthly'],
+    course: 'finance',
+  },
+  {
+    id: 'fin-save',
+    src: '/images/card-fin-save.jpg',
+    name: 'Saving on purpose',
+    keys: ['save', 'saving', 'savings', 'emergency fund', 'jar', 'goal', 'deposit', 'interest', 'compound', 'growth', 'habit', 'automatic', 'set aside', 'rainy day', 'fund', 'stash', 'accumulate', 'future', 'nest egg', 'bank', 'account', 'safety net', 'discipline'],
+    course: 'finance',
+  },
+  {
+    id: 'fin-review',
+    src: '/images/card-fin-review.jpg',
+    name: 'The money review',
+    keys: ['review', 'audit', 'check', 'statement', 'reconcile', 'monthly', 'quarterly', 'net worth', 'dashboard', 'progress', 'goal tracking', 'reflect', 'adjust', 'report', 'overview', 'assessment', 'evaluate', 'debt', 'loan', 'credit', 'score', 'portfolio', 'retirement', 'invest', 'plan check', 'health check'],
+    course: 'finance',
+  },
 ];
 
 /** Course-level imagery bias — keeps cards on-theme when the wording is generic. */
@@ -307,9 +336,9 @@ const COURSE_BIAS: Record<string, string[]> = {
   communication: ['com-group', 'com-listen', 'com-stage'],
   networking: ['net-cafe', 'net-event', 'net-intro'],
   voiceover: ['vo-mic', 'vo-engineer', 'vo-script'],
-  'voiceover-advanced': ['va-session', 'va-perform'],
+  'voiceover-advanced': ['va-session', 'va-perform', 'va-business'],
   'it-infrastructure': ['it-cables', 'it-servers', 'it-desk', 'it-cloud', 'it-security', 'it-capstone'],
-  finance: ['money', 'growth'],
+  finance: ['fin-budget', 'fin-save', 'fin-review'],
 };
 
 /**

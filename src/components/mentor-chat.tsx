@@ -34,6 +34,8 @@ interface ChatMsg {
   messageId?: string;
   feedback?: 'up' | 'down' | null;
   offline?: boolean;
+  /** reveal the text progressively on arrival (ChatGPT-style typing) */
+  animate?: boolean;
 }
 
 /** tiny renderer for **bold** + line breaks */
@@ -54,6 +56,43 @@ function Rich({ text }: { text: string }) {
       })}
     </>
   );
+}
+
+/** slice mid-reveal without showing a dangling bold marker */
+function safeSlice(text: string, n: number): string {
+  if (n >= text.length) return text;
+  let s = text.slice(0, n);
+  const opens = (s.match(/\*\*/g) ?? []).length;
+  if (opens % 2 === 1) s = s.replace(/\*\*(?![\s\S]*\*\*)/, '');
+  return s;
+}
+
+/** progressive, ChatGPT-style reveal of an arriving answer */
+function Typed({ text, animate, onDone }: { text: string; animate: boolean; onDone: () => void }) {
+  const [n, setN] = useState(() => (animate ? 0 : text.length));
+  const doneRef = useRef(onDone);
+  doneRef.current = onDone;
+  useEffect(() => {
+    if (!animate) {
+      setN(text.length);
+      return;
+    }
+    setN(0);
+    const step = Math.max(3, Math.ceil(text.length / 100));
+    const id = window.setInterval(() => {
+      setN((v) => {
+        if (v >= text.length) {
+          window.clearInterval(id);
+          doneRef.current();
+          return v;
+        }
+        return v + step;
+      });
+    }, 24);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [text, animate]);
+  return <Rich text={safeSlice(text, n)} />;
 }
 
 function BadgePill({ badge }: { badge: ChatBadge }) {
@@ -188,6 +227,7 @@ export function MentorChat() {
           {
             from: 'mentor',
             text: reply.text,
+            animate: true,
             sources: reply.sources,
             badges: reply.badges,
             personaLabel: reply.persona_label,
@@ -207,6 +247,14 @@ export function MentorChat() {
     setSessions((s) => {
       const list = [...(s[sessionKey] ?? [])];
       list[i] = { ...list[i], feedback: rating };
+      return { ...s, [sessionKey]: list };
+    });
+  }
+
+  function clearAnimate(i: number) {
+    setSessions((s) => {
+      const list = [...(s[sessionKey] ?? [])];
+      if (list[i]?.animate) list[i] = { ...list[i], animate: false };
       return { ...s, [sessionKey]: list };
     });
   }
@@ -366,7 +414,7 @@ export function MentorChat() {
                             }
                       }
                     >
-                      <Rich text={m.text} />
+                      <Typed text={m.text} animate={!!m.animate} onDone={() => clearAnimate(i)} />
 
                       {/* badges + persona label */}
                       {m.from === 'mentor' && (m.badges?.length || m.offline) ? (

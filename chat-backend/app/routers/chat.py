@@ -6,7 +6,7 @@ from fastapi import APIRouter, Header, HTTPException
 
 from .. import db, prompts, rag
 from ..config import settings
-from ..llm import LLMError, chat_completion, parse_json_reply
+from ..llm import LLMError, chat_completion, demo_reply, parse_json_reply
 from ..schemas import (
     ChatResponse,
     CourseChatRequest,
@@ -62,7 +62,15 @@ def chat_general(req: GeneralChatRequest, x_user_id: str = Header(default="")) -
             tool = "search"
             arg = req.message
     except LLMError:
-        raise HTTPException(status_code=503, detail="LLM unavailable — set LLM_BASE_URL/LLM_MODEL (or LLM_MOCK=1)")
+        log.warning("LLM unavailable — using the built-in demo router")
+        route_raw = demo_reply(
+            [
+                {"role": "system", "content": prompts.ROUTER_SYSTEM},
+                {"role": "user", "content": req.message},
+            ],
+            json_mode=True,
+            reason="unavailable",
+        )
     if not parse_json_reply(route_raw) and tool == "none":
         tool, arg = "search", req.message  # JSON parsing failed -> fall back to search
 
@@ -102,7 +110,12 @@ def chat_general(req: GeneralChatRequest, x_user_id: str = Header(default="")) -
             temperature=settings.llm_temperature,
         )
     except LLMError:
-        raise HTTPException(status_code=503, detail="LLM unavailable")
+        log.warning("LLM unavailable — serving labelled demo answer (general)")
+        answer = demo_reply(
+            _messages_for_llm(req.history, prompts.GENERAL_SYSTEM, user_block),
+            json_mode=False,
+            reason="unavailable",
+        )
 
     db.log_message(message_id, user_id, "general", None, None, req.message, answer, [])
     db.add_history(user_id, "general", None, None, "user", req.message)
@@ -133,7 +146,7 @@ def chat_course(req: CourseChatRequest, x_user_id: str = Header(default="")) -> 
 
     # 1) Retrieve course material
     chunks = rag.retrieve(req.course_id, req.message, k=settings.retrieve_k)
-    weak = (not chunks) or rag.best_similarity(chunks) < settings.min_similarity
+    weak = (not chunks) or rag.best_similarity(chunks) < rag.min_similarity()
 
     material = "\n\n".join(
         f"[Lesson: {c['lesson_title']}]\n{c['text']}" for c in chunks if c["text"]
@@ -185,7 +198,12 @@ def chat_course(req: CourseChatRequest, x_user_id: str = Header(default="")) -> 
                 temperature=settings.llm_temperature,
             )
         except LLMError:
-            raise HTTPException(status_code=503, detail="LLM unavailable")
+            log.warning("LLM unavailable — serving labelled demo answer (course)")
+            answer = demo_reply(
+                _messages_for_llm(req.history, system, user_block),
+                json_mode=False,
+                reason="unavailable",
+            )
 
     db.log_message(message_id, user_id, "course", req.course_id, req.tutor_id, req.message, answer,
                    [{"lesson_title": c["lesson_title"], "similarity": c["similarity"], "text": c["text"][:400]} for c in chunks])

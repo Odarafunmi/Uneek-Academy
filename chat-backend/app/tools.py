@@ -79,7 +79,10 @@ def search(query: str, max_results: Optional[int] = None) -> List[SearchResult]:
 
 def _search_ddg(query: str, n: int) -> List[SearchResult]:
     # imported lazily so the backend boots even without the package installed
-    from duckduckgo_search import DDGS  # type: ignore
+    try:
+        from ddgs import DDGS  # type: ignore  (new package name)
+    except ImportError:
+        from duckduckgo_search import DDGS  # type: ignore  (legacy name)
 
     out: List[SearchResult] = []
     with DDGS() as ddgs:

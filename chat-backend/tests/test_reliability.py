@@ -1,4 +1,4 @@
-"""Reliability: rate limiting, LLM failure -> 503, tool caching, weather failure honesty."""
+"""Reliability: rate limiting, LLM failure -> labelled demo answer, tool caching, weather failure honesty."""
 from app import tools
 from app.routers import chat as chat_mod
 
@@ -15,14 +15,17 @@ def test_rate_limit(client, monkeypatch):
     assert 429 in codes
 
 
-def test_llm_failure_returns_503(client, monkeypatch):
+def test_llm_failure_degrades_to_labeled_demo(client, monkeypatch):
     def boom(*a, **k):
         from app.llm import LLMError
         raise LLMError("down")
     monkeypatch.setattr(chat_mod, "chat_completion", boom)
     r = client.post("/chat/general", json={"message": "hello", "history": []},
                     headers={"x-user-id": "x1"})
-    assert r.status_code == 503
+    assert r.status_code == 200  # chat keeps working — never a dead box
+    answer = r.json()["answer"].lower()
+    assert "demo answer" in answer  # clearly labelled
+    assert "unavailable" in answer  # honest about the live AI being down
 
 
 def test_search_cache_hits_once(monkeypatch):

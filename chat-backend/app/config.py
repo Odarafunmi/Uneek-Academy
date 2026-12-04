@@ -1,6 +1,27 @@
-"""Environment-driven configuration. Keys are read from env only — never logged."""
+"""Environment-driven configuration. Keys are read from env only — never logged.
+
+chat-backend/.env is loaded on startup (real environment variables always win),
+so `cp .env.example .env` and filling in the LLM settings is all a deployment needs.
+"""
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+
+_ENV_PATH = os.path.join(os.path.dirname(__file__), "..", ".env")
+
+try:
+    from dotenv import load_dotenv  # type: ignore
+
+    load_dotenv(_ENV_PATH)
+except ImportError:
+    # dependency-free fallback so .env works even without python-dotenv
+    if os.path.isfile(_ENV_PATH):
+        with open(_ENV_PATH, encoding="utf-8") as _fh:
+            for _line in _fh:
+                _line = _line.strip()
+                if not _line or _line.startswith("#") or "=" not in _line:
+                    continue
+                _k, _v = _line.split("=", 1)
+                os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
 
 
 def _f(name: str, default: float) -> float:
