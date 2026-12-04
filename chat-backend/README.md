@@ -1,0 +1,105 @@
+# Uneek Academy — AI Chat Backend
+
+Free / open-source chat backend for the course app's chat box. Two modes:
+
+- **General chat** (`POST /chat/general`) — answers anything; routes to a **weather**
+  tool (Open-Meteo, live data), a **web search** tool (duckduckgo-search, swappable to
+  self-hosted SearXNG), or direct answering for stable knowledge/advice.
+- **Course tutor** (`POST /chat/course`) — retrieves the course's own content from a
+  ChromaDB vector store (chunked ~800 chars / 150 overlap), answers in the **teaching
+  style of the chosen tutor** (personas in `seed_personas.json`, admin-editable),
+  names the lessons it used, and marks web-sourced additions as **"Outside the course: …"**.
+
+Accuracy rules (answer only from provided material; never invent; honest “I don’t have
+reliable information on that”; lead with the answer; professional referrals for
+health/legal/money; same language as the user; temperature 0.2–0.3) are baked into
+every system prompt.
+
+## Stack (all free / open source)
+
+| Piece | Choice | Configured by |
+|---|---|---|
+| LLM | any OpenAI-compatible endpoint (Ollama, Groq, OpenRouter free, HF) | `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` |
+| Embeddings | sentence-transformers `all-MiniLM-L6-v2` (local; `hash` fallback for tests) | `EMBEDDING_PROVIDER`, `EMBEDDING_MODEL` |
+| Vector store | ChromaDB (persistent, local) | `CHROMA_DIR` |
+| Web search | `duckduckgo-search` (keyless) — swap to SearXNG | `SEARCH_PROVIDER`, `SEARXNG_URL` |
+| Weather | Open-Meteo geocoding + forecast (keyless) | — |
+| Backend | FastAPI | `uvicorn app.main:app` |
+
+## Setup
+
+```bash
+cd chat-backend
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .env.example .env              # fill in LLM_BASE_URL/LLM_MODEL (+ LLM_API_KEY if needed)
+# set ADMIN_TOKEN to something long and random — /ingest and /admin need it
+.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+For UI development without any LLM key: run with `LLM_MOCK=1` (answers are clearly
+labelled as mock). The app's chat box falls back to its built-in demo tutor whenever
+the backend is unreachable, so nothing breaks either way.
+
+### Ingest the course content (RAG)
+
+```bash
+# from the app root — exports every lesson to chat-backend/data/course_content.json
+npx tsx scripts/export-course-content.ts
+# chunk + embed + upsert into Chroma
+chat-backend/.venv/bin/python chat-backend/scripts/ingest_all.py
+```
+
+Ad-hoc content (admin): `POST /ingest` with `Authorization: Bearer $ADMIN_TOKEN`
+either as JSON `{"course_id","lesson_title","text","source_url"?}` or as
+`multipart/form-data` with a `.pdf` / `.txt` / `.md` / `.vtt` / `.srt` file.
+
+### Point the web app at the backend
+
+The Next.js app proxies `/api/chat/*` → `CHAT_BACKEND_URL` (default
+`http://127.0.0.1:8000`), so the browser only ever calls same-origin URLs.
+
+## Endpoints
+
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| POST | `/chat/general` | — | `{message, history[]}` — router → weather / search / none → grounded answer + sources |
+| POST | `/chat/course` | — | `{message, course_id, tutor_id, history[]}` — RAG + persona, `used_lessons`, badges |
+| POST | `/ingest` | Bearer `ADMIN_TOKEN` | JSON text or PDF/transcript upload |
+| POST | `/feedback` | — | `{message_id, rating: up\|down, comment?}` |
+| GET | `/admin/review` | Bearer | thumbs-down queue with question + retrieved chunks |
+| GET | `/admin/review/page` | Bearer | tiny HTML view of the queue |
+| GET/PATCH | `/admin/personas[/{id}]` | Bearer | view / edit tutor personas (name, style, tone, language) |
+| GET | `/health` | — | liveness + which providers are configured |
+
+Rate limiting: `RATE_LIMIT_PER_MIN` per user (`X-User-Id` header). Search and weather
+results are cached (`CACHE_TTL_S` / `WEATHER_TTL_S`). LLM and search calls have
+timeouts + retries; when live search fails the answer says so instead of guessing.
+API keys are read from environment variables and never logged.
+
+## Reliability & improvement loop
+
+- Thumbs-down answers land in `/admin/review` together with the question and the
+  retrieved chunks that produced them → fix/add course content → re-ingest.
+- `evals/test_questions.json` — 30 regression questions (weather, news, advice,
+  course-covered, course-uncovered, honest-unknown, follow-ups, tutor-switch).
+  Re-run after every change: `python evals/run_evals.py http://127.0.0.1:8000`
+- `tests/` — 21 offline unit tests (mocked LLM/tools): router selection and its
+  JSON-parse fallback, RAG grounding + lesson naming, “Outside the course” marking,
+  honest no-answer, persona labelling, ingest/chunking, feedback/admin, rate limiting,
+  caching, weather-failure honesty. Run: `.venv/bin/python -m pytest tests/`
+
+## Files
+
+```
+app/config.py        env-driven settings (keys never logged)
+app/llm.py           OpenAI-compatible client: timeout, retry, JSON mode, mock provider
+app/tools.py         search (ddg/searxng, swappable), page reader, Open-Meteo, TTL caches
+app/rag.py           chunking 800/150, embeddings (st|openai|hash), ChromaDB, retrieval
+app/db.py            SQLite: personas, chat history, feedback + message log (review queue)
+app/prompts.py       system prompts — accuracy rules in every one
+app/routers/chat.py  /chat/general (router step) + /chat/course (RAG + persona)
+app/routers/ingest.py, feedback.py, admin.py
+evals/               30-question regression list + runner
+tests/               offline pytest suite
+seed_personas.json   tutor personas exported from the web app (src/lib/mentor.ts)
+```

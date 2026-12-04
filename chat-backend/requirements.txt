@@ -1,0 +1,17 @@
+# Core backend
+fastapi>=0.111
+uvicorn[standard]>=0.30
+httpx>=0.27
+pydantic>=2.7
+
+# Vector store + embeddings (open source, run locally)
+chromadb>=0.5
+sentence-transformers>=3.0   # all-MiniLM-L6-v2; falls back to hashing embedder if unavailable
+
+# Tools (keyless)
+duckduckgo-search>=6.2      # web search; swap for self-hosted SearXNG via SEARCH_PROVIDER=searxng
+pypdf>=4.2                  # PDF ingestion
+python-multipart>=0.0.9     # file uploads
+
+# Dev / tests
+pytest>=8.0
