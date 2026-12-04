@@ -313,5 +313,32 @@ export const libraryGuides: Article[] = [
       'Certifications open the resume door; the artefact folder (lab log, designs, audit) wins the interview. Build both at once — never wait for an exam date to start building.',
     ],
   },
+  {
+    id: 'guide-it-free-training-shelf',
+    slug: 'free-training-shelf',
+    title: 'The free training shelf: IT courses worth your evenings',
+    kind: 'guide',
+    source: 'Uneek Academy resource guide',
+    authors: 'Uneek Academy editorial',
+    date: '2026-10-21',
+    minutes: 10,
+    link: 'https://www.professormesser.com',
+    courseSlug: 'it-infrastructure',
+    tags: ['free training', 'video courses', 'lab tools', 'IT careers'],
+    excerpt:
+      'The complete free shelf for going from zero to IT-ready: trusted video courses, lab tools that cost nothing, and how to combine them into a curriculum that actually gets you hired.',
+    body: [
+      '## The trusted video shelves',
+      'Professor Messer — A+ (220-1201/220-1202), Network+ N10-009 (youtube.com/playlist?list=PLG49S3nxzAnl_tQe3kvnmeMid0mjF8Le8), Security+ SY0-701: the community standard, free in full, with study groups. Jeremy’s IT Lab — Free CCNA 200-301 course (“Day 1, Day 2…”): dense labs and flashcards included. NetworkChuck — free CCNA series (classcentral.com/course/80210): high-energy and beginner-friendly. PowerCert Animated Videos (youtube.com/@PowerCert): the clearest animated explanations of hardware, networking and troubleshooting topics. CBT Nuggets “Introduction to Networking” (Keith Barker, 14 videos): the friendly classic.',
+      '## Systems, security and capture shelves',
+      'freeCodeCamp Linux command line & scripting course (Beau Carnes, youtube.com/watch?v=sWbUDq4S6Y8, 6h with chapters) and Sanjeev Sharma’s Linux for Beginners (classcentral.com/course/45682) for systems work. Chris Greer’s Wireshark tutorials (user/packetpioner, videos 1–9) and “Mastering Wireshark Fundamentals” for packet analysis. Windows Server: the WS2016 Active Directory tutorial series (classcentral.com/course/64777) and Windows Server 2016 administration (64764).',
+      '## Cloud and automation shelves',
+      'AWS Cloud Practitioner CLF-C02 freeCodeCamp course (Andrew Brown/ExamPro, classcentral.com/course/273037) and John Savill’s AZ-900 study cram for cloud vocabulary. Python: freeCodeCamp’s “Learn Python — Full Course for Beginners” (youtube.com/watch?v=rfscVS0vtbw) and Mosh Hamedani’s Python course. PowerShell: Microsoft Learn’s free fundamentals path (learn.microsoft.com).',
+      '## The free lab toolbox',
+      'Cisco Packet Tracer (netacad.com) for network simulation; VirtualBox plus Ubuntu for virtual machines; Microsoft Evaluation ISOs (microsoft.com/evaluationcenter) for Windows Server practice; Wireshark (wireshark.org) for capture; AWS and Azure free tiers for cloud labs — with a billing alarm set FIRST (see the IT course’s free-tier lab). draw.io (app.diagrams.net) for network diagrams; Prometheus and Grafana for monitoring.',
+      '## How to use the shelf',
+      'One course at a time, projects over playlists: pick the course matching your current week of study, build the lab artefacts alongside it, and only then move on. Free does not mean easy — the shelf assumes the portfolio habit. Total cost: zero. The ceiling: the job market’s.',
+    ],
+  },
 
 ];
