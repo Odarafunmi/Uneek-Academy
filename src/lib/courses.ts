@@ -285,44 +285,60 @@ export const moreCourses: CourseConfig[] = [
   },
   {
     slug: 'it-infrastructure',
-    title: 'IT & Network Infrastructure: From Cables to Cloud',
+    title: 'IT & Network Infrastructure: Zero to IT-Ready',
     tagline:
-      'Learn the systems the world runs on — networks, servers, security, and the career path that leads to the role you are positioning for.',
+      'From “what is a network?” to job-ready — networks, servers, security, cloud, and automation, learned by doing, thirty minutes a day.',
     description:
-      'A practical, career-oriented six-week course for beginners and career-changers preparing for real IT opportunities — help desk, IT support, junior network and infrastructure roles. In the house rhythm of 30-minute daily sessions (three lectures, two practice days, one game day, one recap each week), you will map the seven layers and TCP/IP; address and subnet networks by hand; understand DNS, DHCP, NAT and TLS through the story of one web request; run Linux, servers, Active Directory and virtual labs; secure networks with firewalls, VPNs and the incident method; and arrive at the cloud, the certification ladder (A+, Network+, CCNA, cloud fundamentals), and a job campaign built on a documented home lab. Every lesson carries open references and a daily hands-on try-on — by the end you hold an artefact folder: network maps, an office design, a lab log, a security audit, and a capstone lab plan.',
-    level: 'Beginner to job-ready',
-    totalWeeks: 6,
-    totalDays: 42,
+      'A practical, career-oriented ten-week course that takes absolute beginners and career-changers to IT-ready — help desk, IT support, and junior network and infrastructure roles. No prior networking knowledge assumed, and no OSI-first textbook tour: you start with what a network IS and build up. In the house rhythm of 30-minute daily sessions (three lectures, two practice days, one game day, one recap each week), you will learn computer parts and how the internet physically works; IPv4 addressing and subnetting by hand; DNS, DHCP and TLS through the story of one web request; Linux, servers, RAID, backups and a documented virtual lab; firewalls, the CIA triad and the help-desk craft; Windows Server, Active Directory and Group Policy; cloud fundamentals (AWS/Azure, shared responsibility, cost discipline); PowerShell, Bash and Python for real IT tasks; and you will finish with a capstone small-office network — diagram, IP plan, security plan and one-pager — defended like a real project. Every lesson carries open references and a daily hands-on try-on; checkpoints at weeks 3, 6, 8 and 10 measure readiness. Weeks 1–6 are the Core (IT Foundations Ready); weeks 7–10 the Extension (IT-Ready).',
+    level: 'Zero-knowledge to job-ready',
+    totalWeeks: 10,
+    totalDays: 70,
     levelTitles: [
       { title: 'Plugged In', xp: 0 },
-      { title: 'Packet Tracker', xp: 250 },
-      { title: 'Network Literate', xp: 700 },
-      { title: 'Troubleshooter', xp: 1500 },
-      { title: 'Job Ready', xp: 2600 },
+      { title: 'IT Explorer', xp: 350 },
+      { title: 'Help-Desk Ready', xp: 1100 },
+      { title: 'Network Builder', xp: 2400 },
+      { title: 'IT-Ready', xp: 4200 },
     ],
     months: [
       {
-        title: 'The Foundations',
+        title: 'IT Foundations',
         weeks: 2,
         topics:
-          'The seven layers and TCP/IP, encapsulation and ports; IPv4 addressing, private ranges and NAT; the local network — switches and routers, Wi-Fi physics (bands, channels, contention), subnetting by hand and a designed small-office network.',
+          'What a network IS and why it matters (no OSI-first tour); what is inside a computer — parts, specs, form factors; how the internet physically works — cables, routers, ISPs; Windows, macOS, Linux, files and the command line; the language of IT jobs — roles, salary bands, certifications; your first hands-on lab and the portfolio habit.',
         accent: '#4F46E5',
         accentText: 'white',
       },
       {
-        title: 'Networks in Motion',
+        title: 'Networks & Addressing',
         weeks: 2,
         topics:
-          'The services — DNS lookups and records, DHCP (DORA, scopes, leases), NAT and TLS inside the six-beat web request story, troubleshooting drills and ticket language; the machines — Linux CLI, server roles and Active Directory, VMs vs containers, and your first documented virtual lab.',
+          'IP addresses, MAC addresses and ports; switches, routers and Wi-Fi; IPv4 addressing and subnetting by hand; DNS, DHCP and TLS through the story of one web request; packet flows, ARP and routing basics; a four-department IP plan; the OSI and TCP/IP models taught LAST as the vocabulary of everything you have already met; Checkpoint 1.',
+        accent: '#0EA5E9',
+        accentText: 'white',
+      },
+      {
+        title: 'Systems, Security & the Desk',
+        weeks: 2,
+        topics:
+          'Linux CLI, administration and SSH; servers and their roles; VMs vs containers; RAID, storage and the 3-2-1 backup ritual; the security mindset, the CIA triad, firewalls and ACLs; network troubleshooting commands and the troubleshooting tree; the help-desk craft — tickets, empathy and escalation; the IT Foundations Ready recap and Core Final.',
         accent: '#14B8A6',
         accentText: 'white',
       },
       {
-        title: 'Run, Secure & Get Hired',
+        title: 'Windows Server & Cloud',
         weeks: 2,
         topics:
-          'Firewall rules and default-deny posture, VPN tunnels and trust, the four-command toolkit with hops, the incident method and the home security audit; cloud fundamentals (IaaS/PaaS/SaaS, shared responsibility), the certification ladder, the first-job playbook, capstone lab plan, market day, and the IT Olympics.',
-        accent: '#FFB020',
+          'Windows Server installation and roles; Active Directory and Group Policy; shared folders, NTFS permissions and the help-desk script; a mini-domain lab; cloud concepts (IaaS/PaaS/SaaS, deployment models); AWS and Azure core services; shared responsibility, cloud security and cost literacy; Checkpoint 2 with the free-tier lab.',
+        accent: '#8B5CF6',
+        accentText: 'white',
+      },
+      {
+        title: 'Automation & Capstone',
+        weeks: 2,
+        topics:
+          'PowerShell pipelines and cmdlets; Bash scripting basics; Python for IT tasks; the comment-predict-explain reading protocol; two real scripts (reachability, users-from-CSV); the capstone small-office network — topology, IP plan, security and redundancy — defended; interview preparation, the certification roadmap and the 90-day plan; the cumulative drill, the Final Checkpoint and the IT Olympics.',
+        accent: '#FF7A45',
         accentText: 'white',
       },
     ],
