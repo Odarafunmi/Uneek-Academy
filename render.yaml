@@ -1,0 +1,46 @@
+# Render Blueprint — deploys BOTH services with one click.
+# Dashboard: New → Blueprint → pick this repo → fill the LLM env values → Deploy.
+# See DEPLOY.md for the full phone-friendly walkthrough.
+services:
+  # ---- AI chat backend (FastAPI + course RAG) ----
+  - type: web
+    name: uneek-chat
+    runtime: docker
+    dockerfilePath: ./chat-backend/Dockerfile
+    dockerContext: ./chat-backend
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # connect these to a FREE open-weights LLM — see DEPLOY.md (Groq/Ollama/OpenRouter)
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+      # free tier has ~512MB RAM — hash embeddings need no model download.
+      # On any bigger instance set this to "st" for sharper lesson retrieval.
+      - key: EMBEDDING_PROVIDER
+        value: hash
+      - key: AUTO_INGEST
+        value: "1"
+
+  # ---- web app (Next.js) ----
+  - type: web
+    name: uneek-web
+    runtime: env
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: CHAT_BACKEND_URL
+        fromService:
+          type: web
+          name: uneek-chat
+          property: host

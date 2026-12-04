@@ -77,6 +77,7 @@ class Settings:
     # ---- Weather (Open-Meteo, keyless) ----
     weather_ttl_s: int = _i("WEATHER_TTL_S", 300)
 
+    auto_ingest: bool = os.getenv("AUTO_INGEST", "1") == "1"  # load course corpus on empty store at startup
     # ---- Reliability ----
     rate_limit_per_min: int = _i("RATE_LIMIT_PER_MIN", 20)
     admin_token: str = os.getenv("ADMIN_TOKEN", "")

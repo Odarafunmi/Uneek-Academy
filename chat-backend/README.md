@@ -58,6 +58,9 @@ either as JSON `{"course_id","lesson_title","text","source_url"?}` or as
 
 ### Point the web app at the backend
 
+**Deploying to the internet (phones anywhere)? See [DEPLOY.md](../DEPLOY.md)** —
+two Dockerfiles + a one-click Render blueprint are included.
+
 `npm run dev` in the app root now starts **both** the web app and this backend
 (`scripts/dev-with-chat.mjs` — set `CHAT_BACKEND=0` for web-only). The Next.js app
 proxies `/api/chat/*` → `CHAT_BACKEND_URL` (default `http://127.0.0.1:8000`), so the
