@@ -98,11 +98,11 @@ export const itInfraWeek5: Lesson[] = [
       question: 'What felt strangest about ten minutes without a mouse?',
       posts: {
         reflective:
-          'Day 29 of Uneek Academy’s Zero to IT-Ready: Linux basics — the tree rooted at /, seven commands (pwd, ls -la, cd, mkdir, touch, cat, man), and permissions as rwxr-xr-x. Ten mouseless minutes twice. The screenless-server story: the terminal is the server’s only face — and it took 30 minutes to start speaking to it.',
+          'Day 29 of Uneek Academy’s Zero to IT-Ready: Linux basics — the tree rooted at /, seven commands (pwd, ls -la, cd, mkdir, touch, cat, man), and permissions as rwxr-xr-x. Ten mouseless minutes twice. The screenless-server story: the terminal is the server’s only face — and it took 30 minutes to start speaking to it. What I can now do after today: walk around a Linux filesystem with five commands and say who may read or write a file. The day’s vocabulary, now mine to use: The filesystem tree, Core commands, Users & permissions. What felt strangest about ten minutes without a mouse?',
         direct:
-          'Day 29 of Uneek Academy’s IT course: Linux fundamentals. The filesystem tree, seven commands to walk any server, users and permissions in rwx form, and sudo. Most of the internet runs on this — and it started with pwd.',
+          'Day 29 of Uneek Academy’s IT course: Linux fundamentals. The filesystem tree, seven commands to walk any server, users and permissions in rwx form, and sudo. Most of the internet runs on this — and it started with pwd. The outcome is concrete — walk around a Linux filesystem with five commands and say who may read or write a file. The day’s vocabulary, now mine to use: The filesystem tree, Core commands, Users & permissions. The short version: Behind most of the internet there is a Linux terminal. What felt strangest about ten minutes without a mouse?',
         story:
-          'A new hire asked where the server’s monitor was. Day 29 of Uneek Academy’s Zero to IT-Ready course. There is none — headless, managed over a network, its only face a terminal. First week on the job: seven commands. Today I learned them.',
+          'A new hire asked where the server’s monitor was. Day 29 of Uneek Academy’s Zero to IT-Ready course. There is none — headless, managed over a network, its only face a terminal. First week on the job: seven commands. Today I learned them. The skill added today: walk around a Linux filesystem with five commands and say who may read or write a file. Today’s hands-on: Ten mouseless minutes in a Linux terminal : pwd. Names matter: The filesystem tree, Core commands, Users & permissions are working words now, not just definitions. What felt strangest about ten minutes without a mouse?',
       },
     },
   },
@@ -208,11 +208,11 @@ export const itInfraWeek5: Lesson[] = [
       question: 'Which of the admin trio will you use first — apt, ip, or ssh?',
       posts: {
         reflective:
-          'Day 30 of Uneek Academy’s Zero to IT-Ready: Linux administration — apt shelves, ip addr/route (the penguin ipconfig), and SSH as the guarded remote door. Ran all three in my VM. The 3am door story: 40,000 brute-force knocks a night, silenced by keys and one firewall rule. The same three questions — address, gateway, names — in new clothes.',
+          'Day 30 of Uneek Academy’s Zero to IT-Ready: Linux administration — apt shelves, ip addr/route (the penguin ipconfig), and SSH as the guarded remote door. Ran all three in my VM. The 3am door story: 40,000 brute-force knocks a night, silenced by keys and one firewall rule. The same three questions — address, gateway, names — in new clothes. Today’s hands-on: In your Linux VM: run apt list --installed | head (or the equivalent for your distro), then ip addr, then read /etc/hosts with cat. Which of the admin trio will you use first — apt, ip, or ssh?',
         direct:
-          'Day 30 of Uneek Academy’s IT course: Linux admin basics. Package managers (sudo apt install…), networking commands, and SSH on port 22 — the encrypted remote terminal every sysadmin lives in. Guard the door: keys over passwords.',
+          'Day 30 of Uneek Academy’s IT course: Linux admin basics. Package managers (sudo apt install…), networking commands, and SSH on port 22 — the encrypted remote terminal every sysadmin lives in. Guard the door: keys over passwords. Today’s promise, kept: install software on Linux, check its network settings, and explain what SSH is for. The day’s vocabulary, now mine to use: Package managers, Linux networking, SSH — the remote door. If you remember one line: Managed from far away, updated in seconds, without a screen. Which of the admin trio will you use first — apt, ip, or ssh?',
         story:
-          'A company’s SSH logged 40,000 failed logins a night — password auth open to the internet. Day 30 of Uneek Academy’s Zero to IT-Ready course. Keys, no root login, one firewall rule: silence. The remote door is a superpower; guarding it is a habit.',
+          'A company’s SSH logged 40,000 failed logins a night — password auth open to the internet. Day 30 of Uneek Academy’s Zero to IT-Ready course. Keys, no root login, one firewall rule: silence. The remote door is a superpower; guarding it is a habit. My try-on: In your Linux VM: run apt list --installed | head (or the equivalent for your distro), then ip addr, then read /etc/hosts with cat. The day’s vocabulary, now mine to use: Package managers, Linux networking, SSH — the remote door. Which of the admin trio will you use first — apt, ip, or ssh?',
       },
     },
   },
@@ -319,11 +319,11 @@ export const itInfraWeek5: Lesson[] = [
       question: 'Which server role would you want to manage first?',
       posts: {
         reflective:
-          'Day 31 of Uneek Academy’s Zero to IT-Ready: servers — uptime hardware, service OS, roles (file, print, web, DNS/DHCP, directory). Windows Server as the back-office OS, and Active Directory as the company’s ID-card system. The leaver-who-stayed story: identity failures are quiet until loud. Week 7 I build a domain for real.',
+          'Day 31 of Uneek Academy’s Zero to IT-Ready: servers — uptime hardware, service OS, roles (file, print, web, DNS/DHCP, directory). Windows Server as the back-office OS, and Active Directory as the company’s ID-card system. The leaver-who-stayed story: identity failures are quiet until loud. Week 7 I build a domain for real. What I can now do after today: say what makes a server a server, name the common server roles, and explain what Active Directory is for. The day’s vocabulary, now mine to use: Servers & roles, Windows Server, Active Directory basics. Which server role would you want to manage first?',
         direct:
-          'Day 31 of Uneek Academy’s IT course: servers and Active Directory basics. What makes a server a server, the common roles, and AD — one login, everywhere. Why companies still run their own servers is now a question I can answer.',
+          'Day 31 of Uneek Academy’s IT course: servers and Active Directory basics. What makes a server a server, the common roles, and AD — one login, everywhere. Why companies still run their own servers is now a question I can answer. The mission today: The role hunt: name five server roles (file, print, web, DNS/DHCP, directory) and match each to a company need out loud. Names matter: Servers & roles, Windows Server, Active Directory basics are working words now, not just definitions. The short version: A server is not mysterious. Which server role would you want to manage first?',
         story:
-          'An employee left on Friday; their account and VPN worked all weekend. Day 31 of Uneek Academy’s Zero to IT-Ready course. The audit finding wrote itself. The fix: process, not technology. Identity is infrastructure.',
+          'An employee left on Friday; their account and VPN worked all weekend. Day 31 of Uneek Academy’s Zero to IT-Ready course. The audit finding wrote itself. The fix: process, not technology. Identity is infrastructure. What I can now do after today: say what makes a server a server, name the common server roles, and explain what Active Directory is for. The drill I ran: The role hunt: name five server roles (file, print, web, DNS/DHCP, directory) and match each to a company need out loud. The short version: A server is not mysterious. Which server role would you want to manage first?',
       },
     },
   },
@@ -430,11 +430,11 @@ export const itInfraWeek5: Lesson[] = [
       question: 'Which drill set exposed your wobbles?',
       posts: {
         reflective:
-          'Day 32 of Uneek Academy’s Zero to IT-Ready: command quiz (fifteen typed), RAID matching (0/1/5/10 — speed vs safety), and backup scenarios (full/incremental/differential + the 3-2-1 rule). The never-tested-restore story: “a backup you have not restored is a hope, not a plan.” My 3-2-1 plan for my photos is written.',
+          'Day 32 of Uneek Academy’s Zero to IT-Ready: command quiz (fifteen typed), RAID matching (0/1/5/10 — speed vs safety), and backup scenarios (full/incremental/differential + the 3-2-1 rule). The never-tested-restore story: “a backup you have not restored is a hope, not a plan.” My 3-2-1 plan for my photos is written. The ground covered today: The systems vocabulary under drill: type-the-command prompts, RAID level matching, and backup-type scenarios. The day’s vocabulary, now mine to use: Command recall, RAID levels, Backup strategies. The short version: Speed, safety, and getting things back — drilled. Which drill set exposed your wobbles?',
         direct:
-          'Day 32 of Uneek Academy’s IT course: systems drills — type-the-command at two seconds, RAID levels matched to needs, backup strategies to company cases. RAID is not a backup; test restores quarterly. Vocabulary that job ads assume — drilled.',
+          'Day 32 of Uneek Academy’s IT course: systems drills — type-the-command at two seconds, RAID levels matched to needs, backup strategies to company cases. RAID is not a backup; test restores quarterly. Vocabulary that job ads assume — drilled. The ground covered today: The systems vocabulary under drill: type-the-command prompts, RAID level matching, and backup-type scenarios. Do this today: The 2-second rule for commands too: prompt → typed in two seconds or it goes on the redrill list. Today’s working words: Command recall, RAID levels, Backup strategies — used, not just defined. Which drill set exposed your wobbles?',
         story:
-          'A company backed up nightly for two years — and found the backups corrupt when it mattered. Day 32 of Uneek Academy’s Zero to IT-Ready course. The restore had never been tested. The post-mortem line became law: a backup you have not restored is a hope, not a plan.',
+          'A company backed up nightly for two years — and found the backups corrupt when it mattered. Day 32 of Uneek Academy’s Zero to IT-Ready course. The restore had never been tested. The post-mortem line became law: a backup you have not restored is a hope, not a plan. What today covered, in one line: The systems vocabulary under drill: type-the-command prompts, RAID level matching, and backup-type scenarios. Names matter: Command recall, RAID levels, Backup strategies are working words now, not just definitions. The short version: Speed, safety, and getting things back — drilled. Which drill set exposed your wobbles?',
       },
     },
   },
@@ -530,11 +530,11 @@ export const itInfraWeek5: Lesson[] = [
       question: 'What does your served page say — and what did the snapshot teach you?',
       posts: {
         reflective:
-          'Lab day at Uneek Academy’s Zero to IT-Ready: Ubuntu with a static IP, SSH from my host, NGINX serving a real page — and a “nginx-clean” snapshot. The restore steps are written BEFORE I need them. Four portfolio artefacts now: home map, IP plan, two-office design, server lab. Most applicants have zero.',
+          'Lab day at Uneek Academy’s Zero to IT-Ready: Ubuntu with a static IP, SSH from my host, NGINX serving a real page — and a “nginx-clean” snapshot. The restore steps are written BEFORE I need them. Four portfolio artefacts now: home map, IP plan, two-office design, server lab. Most applicants have zero. Today’s territory, mapped: The systems lab: a Linux VM with a static IP, reachable by SSH, serving a web page — snapshotted as your backup. The short version: Today your VM becomes a real server. What does your served page say — and what did the snapshot teach you?',
         direct:
-          'Built a real little server today: static IP, SSH remote door, NGINX web page, VM snapshot — all free tools. Uneek Academy’s Zero to IT-Ready, week 5. This is the smallest real sysadmin task — and the shape of the job.',
+          'Built a real little server today: static IP, SSH remote door, NGINX web page, VM snapshot — all free tools. Uneek Academy’s Zero to IT-Ready, week 5. This is the smallest real sysadmin task — and the shape of the job. The ground covered today: The systems lab: a Linux VM with a static IP, reachable by SSH, serving a web page — snapshotted as your backup. The day’s vocabulary, now mine to use: Static IP & services, SSH in practice, Snapshots as safety. What does your served page say — and what did the snapshot teach you?',
         story:
-          'The career-changer’s portfolio: home map, IP plan, two-office design, server lab. Day 33 of Uneek Academy’s Zero to IT-Ready course. “Four artefacts, six weeks,” the mentor said. “Most applicants have zero.” My page is served and snapshotted.',
+          'The career-changer’s portfolio: home map, IP plan, two-office design, server lab. Day 33 of Uneek Academy’s Zero to IT-Ready course. “Four artefacts, six weeks,” the mentor said. “Most applicants have zero.” My page is served and snapshotted. The ground covered today: The systems lab: a Linux VM with a static IP, reachable by SSH, serving a web page — snapshotted as your backup. Today’s hands-on: The closing line of the lab log: what would you do to RESTORE from the snapshot? Write the two steps before you need them. What does your served page say — and what did the snapshot teach you?',
       },
     },
   },
@@ -629,11 +629,11 @@ export const itInfraWeek5: Lesson[] = [
       question: 'Which game exposed the gap you did not know you had?',
       posts: {
         reflective:
-          'Game day, week 5 of Uneek Academy’s Zero to IT-Ready: RAID roulette (RAID 10 for speed-and-safety), restore races (Sunday full + Monday incremental for a Tuesday delete), and command puzzle boxes. Every answer got its WHY in one breath. The game night that became a policy — play is serious practice.',
+          'Game day, week 5 of Uneek Academy’s Zero to IT-Ready: RAID roulette (RAID 10 for speed-and-safety), restore races (Sunday full + Monday incremental for a Tuesday delete), and command puzzle boxes. Every answer got its WHY in one breath. The game night that became a policy — play is serious practice. Today’s territory, mapped: Systems week at game speed: RAID roulette, restore races, and the command puzzle box. Today’s hands-on: Game rule: every answer gets its WHY in one breath (“RAID 1 — mirroring, safety, half capacity”). Which game exposed the gap you did not know you had?',
         direct:
-          'Day 34 of Uneek Academy’s IT course: game day. RAID levels at five seconds, backup-chain restore races, command riddles. “Kind of knowing” storage fails at 2am — games force precision.',
+          'Day 34 of Uneek Academy’s IT course: game day. RAID levels at five seconds, backup-chain restore races, command riddles. “Kind of knowing” storage fails at 2am — games force precision. The ground covered today: Systems week at game speed: RAID roulette, restore races, and the command puzzle box. The mission today: Game rule: every answer gets its WHY in one breath (“RAID 1 — mirroring, safety, half capacity”). If you remember one line: The disks spin, the backups chain, the commands answer before you think. Which game exposed the gap you did not know you had?',
         story:
-          'A study group’s restore races exposed everyone’s blind spot on differential-vs-incremental. One member brought it to work — and found the same gap in the company’s real backup schedule. Day 34 of Uneek Academy’s Zero to IT-Ready course. A game fixed a real risk.',
+          'A study group’s restore races exposed everyone’s blind spot on differential-vs-incremental. One member brought it to work — and found the same gap in the company’s real backup schedule. Day 34 of Uneek Academy’s Zero to IT-Ready course. A game fixed a real risk. Today’s territory, mapped: Systems week at game speed: RAID roulette, restore races, and the command puzzle box. Names matter: Storage reflexes, Recovery thinking, Command speed are working words now, not just definitions. If you remember one line: The disks spin, the backups chain, the commands answer before you think. Which game exposed the gap you did not know you had?',
       },
     },
   },
@@ -734,11 +734,11 @@ export const itInfraWeek5: Lesson[] = [
       question: 'What is your one confusing thing for the Core-final week?',
       posts: {
         reflective:
-          'Week 5 recap (Uneek Academy’s Zero to IT-Ready): Linux, admin tools, server roles and AD, RAID and backups, and my served-page lab with snapshot. Show-and-tell to my study partner: static IP, SSH door, NGINX page, undo button. “Headless machines with jobs, reached by guarded doors.” One week to IT Foundations Ready.',
+          'Week 5 recap (Uneek Academy’s Zero to IT-Ready): Linux, admin tools, server roles and AD, RAID and backups, and my served-page lab with snapshot. Show-and-tell to my study partner: static IP, SSH door, NGINX page, undo button. “Headless machines with jobs, reached by guarded doors.” One week to IT Foundations Ready. The ground covered today: Five ideas: Linux, admin tools, server roles & AD, RAID and backups, and the served-page lab. The day’s vocabulary, now mine to use: Week 5 synthesis. The short version: Headless machines with jobs, reached by guarded doors. What is your one confusing thing for the Core-final week?',
         direct:
-          'Week 5 done (Zero to IT-Ready, Uneek Academy): servers and systems. Linux commands, apt/ip/ssh, Windows Server and AD basics, RAID and backups — plus a real little web server, snapshotted. Week 6: security, troubleshooting tools, and working in IT. Core finale.',
+          'Week 5 done (Zero to IT-Ready, Uneek Academy): servers and systems. Linux commands, apt/ip/ssh, Windows Server and AD basics, RAID and backups — plus a real little web server, snapshotted. Week 6: security, troubleshooting tools, and working in IT. Core finale. Today’s task, if you are following along: Show-and-tell: walk someone through your server lab — the static IP, the SSH door, the page, the snapshot. Names matter: Week 5 synthesis are working words now, not just definitions. The short version: Headless machines with jobs, reached by guarded doors. What is your one confusing thing for the Core-final week?',
         story:
-          'Tonight my virtual server served a page to my laptop over SSH-configured NGINX — and I snapshotted it. Week 5 of Uneek Academy’s Zero to IT-Ready course. The machines are named, touched, and kept safe. Next week: the Core track finishes.',
+          'Tonight my virtual server served a page to my laptop over SSH-configured NGINX — and I snapshotted it. Week 5 of Uneek Academy’s Zero to IT-Ready course. The machines are named, touched, and kept safe. Next week: the Core track finishes. The ground covered today: Five ideas: Linux, admin tools, server roles & AD, RAID and backups, and the served-page lab. My try-on: Show-and-tell: walk someone through your server lab — the static IP, the SSH door, the page, the snapshot. The day’s vocabulary, now mine to use: Week 5 synthesis. What is your one confusing thing for the Core-final week?',
       },
     },
   },

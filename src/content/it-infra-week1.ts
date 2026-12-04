@@ -110,11 +110,11 @@ export const itInfraWeek1: Lesson[] = [
       question: 'Which IT role is nearest to you right now?',
       posts: {
         reflective:
-          'Day 1 of Uneek Academy’s IT & Network Infrastructure (Zero to IT-Ready): opened the box — motherboard, CPU, RAM, storage, and the four jobs (input, process, output, storage). And the IT roles: help desk, network, sysadmin, security, cloud. The “broken computer” story: the monitor was unplugged. Check what is actually broken before you theorise. Starting line accepted.',
+          'Day 1 of Uneek Academy’s IT & Network Infrastructure (Zero to IT-Ready): opened the box — motherboard, CPU, RAM, storage, and the four jobs (input, process, output, storage). And the IT roles: help desk, network, sysadmin, security, cloud. The “broken computer” story: the monitor was unplugged. Check what is actually broken before you theorise. Starting line accepted. The drill I ran: Open the case of a computer you own and NAME three parts out loud. The short version: Every expert once opened a computer and did not know what they were looking at. Which IT role is nearest to you right now?',
         direct:
-          'Starting Uneek Academy’s Zero to IT-Ready course. Day 1: what IT work is and what is inside a computer. Input-process-output-storage is the first troubleshooting map I own — and the NIC is where the networking begins. No prior knowledge needed; the trajectory starts here.',
+          'Starting Uneek Academy’s Zero to IT-Ready course. Day 1: what IT work is and what is inside a computer. Input-process-output-storage is the first troubleshooting map I own — and the NIC is where the networking begins. No prior knowledge needed; the trajectory starts here. The mission today: Open the case of a computer you own and NAME three parts out loud. Names matter: IT roles, Hardware components, Input-process-output-storage are working words now, not just definitions. The short version: Every expert once opened a computer and did not know what they were looking at. Which IT role is nearest to you right now?',
         story:
-          'A first-week tech got a ticket: “the computer is dead”. The monitor was unplugged. Day 1 of Uneek Academy’s IT infrastructure course. The senior said: “good — you learned the first rule.” Today I learned it too, before it could embarrass me.',
+          'A first-week tech got a ticket: “the computer is dead”. The monitor was unplugged. Day 1 of Uneek Academy’s IT infrastructure course. The senior said: “good — you learned the first rule.” Today I learned it too, before it could embarrass me. Today’s hands-on: Open the case of a computer you own and NAME three parts out loud. Today’s working words: IT roles, Hardware components, Input-process-output-storage — used, not just defined. The short version: Every expert once opened a computer and did not know what they were looking at. Which IT role is nearest to you right now?',
       },
     },
   },
@@ -221,11 +221,11 @@ export const itInfraWeek1: Lesson[] = [
       question: 'What surprised you most — binary, or how much the OS does?',
       posts: {
         reflective:
-          'Day 2 of Uneek Academy’s Zero to IT-Ready: binary (128-64-32-16-8-4-2-1 — I can convert 8 bits now!), operating systems as the hardware’s manager, and the Windows vocabulary of the job. The photo-vs-essay story explains “why is my disk full”. And winver + Task Manager are already in my toolkit.',
+          'Day 2 of Uneek Academy’s Zero to IT-Ready: binary (128-64-32-16-8-4-2-1 — I can convert 8 bits now!), operating systems as the hardware’s manager, and the Windows vocabulary of the job. The photo-vs-essay story explains “why is my disk full”. And winver + Task Manager are already in my toolkit. What I can now do after today: say how computers count in 1s and 0s and what an operating system does for them. Today’s hands-on: The 8-bit drill: write 1, 5, 10, 42, 100 in binary using the 128-64-32-16-8-4-2-1 weights. What surprised you most — binary, or how much the OS does?',
         direct:
-          'Day 2 of Uneek Academy’s IT course: binary, operating systems, Windows essentials. Bytes are eight light switches; the OS is the manager; Task Manager is the emergency window. The plain words behind the screens — learned.',
+          'Day 2 of Uneek Academy’s IT course: binary, operating systems, Windows essentials. Bytes are eight light switches; the OS is the manager; Task Manager is the emergency window. The plain words behind the screens — learned. The outcome is concrete — say how computers count in 1s and 0s and what an operating system does for them. Today’s task, if you are following along: The 8-bit drill: write 1, 5, 10, 42, 100 in binary using the 128-64-32-16-8-4-2-1 weights. The short version: Under everything on your screen: two symbols. What surprised you most — binary, or how much the OS does?',
         story:
-          '“Why is one photo 5 MB but my essay 50 KB?” Day 2 of Uneek Academy’s Zero to IT-Ready course. Six million little switches versus fifty thousand. Binary answered a question I had ignored for years.',
+          '“Why is one photo 5 MB but my essay 50 KB?” Day 2 of Uneek Academy’s Zero to IT-Ready course. Six million little switches versus fifty thousand. Binary answered a question I had ignored for years. What I can now do after today: say how computers count in 1s and 0s and what an operating system does for them. The drill I ran: The 8-bit drill: write 1, 5, 10, 42, 100 in binary using the 128-64-32-16-8-4-2-1 weights. If you remember one line: Under everything on your screen: two symbols. What surprised you most — binary, or how much the OS does?',
       },
     },
   },
@@ -327,11 +327,11 @@ export const itInfraWeek1: Lesson[] = [
       question: 'What did your first ipconfig output look like?',
       posts: {
         reflective:
-          'Day 3 of Uneek Academy’s Zero to IT-Ready: the Windows command prompt — ipconfig, ping, hostname, whoami typed and read aloud. Plus users, groups, and permissions (“access denied is a permissions story”). The intern story: one command a day, typed and understood. Day one is done.',
+          'Day 3 of Uneek Academy’s Zero to IT-Ready: the Windows command prompt — ipconfig, ping, hostname, whoami typed and read aloud. Plus users, groups, and permissions (“access denied is a permissions story”). The intern story: one command a day, typed and understood. Day one is done. The skill added today: run basic commands in the Windows command prompt and explain what users and permissions are for. Today’s working words: The command prompt, Users & groups, File permissions — used, not just defined. If you remember one line: The buttons can fail. What did your first ipconfig output look like?',
         direct:
-          'Day 3 of Uneek Academy’s IT course: Windows command line, users, and permissions. Five commands run today. Groups make permissions manageable. The text window is where IT work actually happens — and it is learnable one command at a time.',
+          'Day 3 of Uneek Academy’s IT course: Windows command line, users, and permissions. Five commands run today. Groups make permissions manageable. The text window is where IT work actually happens — and it is learnable one command at a time. Today’s promise, kept: run basic commands in the Windows command prompt and explain what users and permissions are for. Today’s working words: The command prompt, Users & groups, File permissions — used, not just defined. If you remember one line: The buttons can fail. What did your first ipconfig output look like?',
         story:
-          'An intern spent a day clicking to list the network’s machines. The senior typed three commands. Day 3 of Uneek Academy’s Zero to IT-Ready course. “How do I learn that?” — “One command a day, typed and understood.” Today was my day one.',
+          'An intern spent a day clicking to list the network’s machines. The senior typed three commands. Day 3 of Uneek Academy’s Zero to IT-Ready course. “How do I learn that?” — “One command a day, typed and understood.” Today was my day one. What I can now do after today: run basic commands in the Windows command prompt and explain what users and permissions are for. Names matter: The command prompt, Users & groups, File permissions are working words now, not just definitions. The short version: The buttons can fail. What did your first ipconfig output look like?',
       },
     },
   },
@@ -439,11 +439,11 @@ export const itInfraWeek1: Lesson[] = [
       question: 'Which of the six steps is hardest for you to remember?',
       posts: {
         reflective:
-          'Day 4 of Uneek Academy’s Zero to IT-Ready: the six-step troubleshooting method — identify, theorise, test, plan, verify, document. Drilled on three scenarios and wrote my first ticket note. The discipline: theory before action. The method is a loop, not a ladder — and it is the interview, not just the fix.',
+          'Day 4 of Uneek Academy’s Zero to IT-Ready: the six-step troubleshooting method — identify, theorise, test, plan, verify, document. Drilled on three scenarios and wrote my first ticket note. The discipline: theory before action. The method is a loop, not a ladder — and it is the interview, not just the fix. The ground covered today: The six steps that every IT job uses — taught, drilled, and applied to your first ticket note. Today’s hands-on: The discipline drill: for each scenario, write the THEORY before the fix. Which of the six steps is hardest for you to remember?',
         direct:
-          'Day 4 of Uneek Academy’s IT course: the troubleshooting method. Six steps (Identify → Theory → Test → Plan → Verify → Document) applied to real scenarios, plus ticket-note writing. This is the most portable skill in IT — it fixes printers, networks, and interviews.',
+          'Day 4 of Uneek Academy’s IT course: the troubleshooting method. Six steps (Identify → Theory → Test → Plan → Verify → Document) applied to real scenarios, plus ticket-note writing. This is the most portable skill in IT — it fixes printers, networks, and interviews. Today’s territory, mapped: The six steps that every IT job uses — taught, drilled, and applied to your first ticket note. Do this today: The discipline drill: for each scenario, write the THEORY before the fix. If you remember one line: Troubleshooting is not talent. Which of the six steps is hardest for you to remember?',
         story:
-          'A help-desk team tested candidates with one login scenario. The strong answers said step 1 out loud before touching anything. Day 4 of Uneek Academy’s Zero to IT-Ready course. The method was the interview. Today I started practising it.',
+          'A help-desk team tested candidates with one login scenario. The strong answers said step 1 out loud before touching anything. Day 4 of Uneek Academy’s Zero to IT-Ready course. The method was the interview. Today I started practising it. The ground covered today: The six steps that every IT job uses — taught, drilled, and applied to your first ticket note. Today’s hands-on: The discipline drill: for each scenario, write the THEORY before the fix. Today’s working words: The six steps, Theory before action, Ticket notes — used, not just defined. Which of the six steps is hardest for you to remember?',
       },
     },
   },
@@ -539,11 +539,11 @@ export const itInfraWeek1: Lesson[] = [
       question: 'What does your lab log’s first entry say?',
       posts: {
         reflective:
-          'Day 5 of Uneek Academy’s Zero to IT-Ready: lab day — VirtualBox installed, a VM built, two users created, a shared folder with real permissions, and a full ticket simulation. The log rule: if it was not written down, it did not happen. The checklist mindset (“what you should see”) is what “methodical” means. Breaking things safely begins.',
+          'Day 5 of Uneek Academy’s Zero to IT-Ready: lab day — VirtualBox installed, a VM built, two users created, a shared folder with real permissions, and a full ticket simulation. The log rule: if it was not written down, it did not happen. The checklist mindset (“what you should see”) is what “methodical” means. Breaking things safely begins. What today covered, in one line: Hands-on day: install VirtualBox, create a VM, make users, share a folder — and run a full ticket from report to note. What does your lab log’s first entry say?',
         direct:
-          'Lab day at Uneek Academy: my first VM, first users, first shared folder, first ticket note. Free tools (VirtualBox + Ubuntu), numbered steps, expected results, self-check. This is the hands-on half of IT — and the log is already portfolio evidence.',
+          'Lab day at Uneek Academy: my first VM, first users, first shared folder, first ticket note. Free tools (VirtualBox + Ubuntu), numbered steps, expected results, self-check. This is the hands-on half of IT — and the log is already portfolio evidence. What today covered, in one line: Hands-on day: install VirtualBox, create a VM, make users, share a folder — and run a full ticket from report to note. The day’s vocabulary, now mine to use: Virtual machines, Hands-on setup, The full ticket cycle. The short version: Today your computer grows a second computer inside it. What does your lab log’s first entry say?',
         story:
-          'A career-changer kept a dated lab log: VM, users, folder, ticket notes — two months of lines. In the interview the manager read three and said: “you already work like a tech.” Day 5 of Uneek Academy’s Zero to IT-Ready course. My log starts today.',
+          'A career-changer kept a dated lab log: VM, users, folder, ticket notes — two months of lines. In the interview the manager read three and said: “you already work like a tech.” Day 5 of Uneek Academy’s Zero to IT-Ready course. My log starts today. What today covered, in one line: Hands-on day: install VirtualBox, create a VM, make users, share a folder — and run a full ticket from report to note. My try-on: The log rule from today on: one line per action in a plain text file (“10:32 created user ‘guest1’”). What does your lab log’s first entry say?',
       },
     },
   },
@@ -640,11 +640,11 @@ export const itInfraWeek1: Lesson[] = [
       question: 'Which game exposed your biggest gap — and did the teach rule close it?',
       posts: {
         reflective:
-          'Game day, week 1 of Uneek Academy’s Zero to IT-Ready: component matching, command bingo (“see my address!” → ipconfig), and binary blitz. The teach rule — every wrong card re-explained aloud — taught me more than the scoring. Vocabulary is the first mountain; games are the fastest path over it.',
+          'Game day, week 1 of Uneek Academy’s Zero to IT-Ready: component matching, command bingo (“see my address!” → ipconfig), and binary blitz. The teach rule — every wrong card re-explained aloud — taught me more than the scoring. Vocabulary is the first mountain; games are the fastest path over it. Today’s territory, mapped: The week’s vocabulary under playful pressure: component matching, command bingo, and binary blitz. Today’s hands-on: The teach rule: every card you get wrong, explain to yourself OUT LOUD in one sentence before play continues. Which game exposed your biggest gap — and did the teach rule close it?',
         direct:
-          'Day 6 of Uneek Academy’s IT course: game day. Component matching, command bingo, binary blitz at ten seconds each. The week’s vocabulary becomes reflex — and reflex is what calm sounds like on day one of the job.',
+          'Day 6 of Uneek Academy’s IT course: game day. Component matching, command bingo, binary blitz at ten seconds each. The week’s vocabulary becomes reflex — and reflex is what calm sounds like on day one of the job. Today’s task, if you are following along: The teach rule: every card you get wrong, explain to yourself OUT LOUD in one sentence before play continues. Names matter: Vocabulary recall, Command fluency, Playful speed are working words now, not just definitions. The short version: Game day turns words into reflexes. Which game exposed your biggest gap — and did the teach rule close it?',
         story:
-          'A study group played command bingo weekly. At a job interview, one member recognised the questions as their own bingo cards — “see my address” → ipconfig, half a second. Day 6 of Uneek Academy’s Zero to IT-Ready course. The game had already played this scene.',
+          'A study group played command bingo weekly. At a job interview, one member recognised the questions as their own bingo cards — “see my address” → ipconfig, half a second. Day 6 of Uneek Academy’s Zero to IT-Ready course. The game had already played this scene. The ground covered today: The week’s vocabulary under playful pressure: component matching, command bingo, and binary blitz. Names matter: Vocabulary recall, Command fluency, Playful speed are working words now, not just definitions. The short version: Game day turns words into reflexes. Which game exposed your biggest gap — and did the teach rule close it?',
       },
     },
   },
@@ -745,11 +745,11 @@ export const itInfraWeek1: Lesson[] = [
       question: 'What is your one confusing thing going into networking week?',
       posts: {
         reflective:
-          'Week 1 recap (Uneek Academy’s Zero to IT-Ready): what IT is, what is inside a computer, binary, Windows commands, users and permissions, and the six-step method with my first ticket note. Explained it all to a friend in three minutes. “Computers do four jobs; people use six steps; everything is written down.” The foundation is poured.',
+          'Week 1 recap (Uneek Academy’s Zero to IT-Ready): what IT is, what is inside a computer, binary, Windows commands, users and permissions, and the six-step method with my first ticket note. Explained it all to a friend in three minutes. “Computers do four jobs; people use six steps; everything is written down.” The foundation is poured. The ground covered today: Five ideas: what IT is, what is inside a computer, binary and OS words, the command line, and the six steps. Today’s working words: Week 1 synthesis — used, not just defined. What is your one confusing thing going into networking week?',
         direct:
-          'Week 1 done (Zero to IT-Ready, Uneek Academy): IT foundations. Parts, binary, OS words, the command line, and the troubleshooting method. Week 2: networking — the devices, the maps, the cables, and the languages.',
+          'Week 1 done (Zero to IT-Ready, Uneek Academy): IT foundations. Parts, binary, OS words, the command line, and the troubleshooting method. Week 2: networking — the devices, the maps, the cables, and the languages. The ground covered today: Five ideas: what IT is, what is inside a computer, binary and OS words, the command line, and the six steps. Do this today: Teach-back: explain to someone what is inside a computer AND the six troubleshooting steps — in three minutes total. Names matter: Week 1 synthesis are working words now, not just definitions. What is your one confusing thing going into networking week?',
         story:
-          'Tonight I taught my sister what is inside a computer and the six troubleshooting steps. Week 1 of Uneek Academy’s Zero to IT-Ready course. She got it — which means I have it. The foundation is poured.',
+          'Tonight I taught my sister what is inside a computer and the six troubleshooting steps. Week 1 of Uneek Academy’s Zero to IT-Ready course. She got it — which means I have it. The foundation is poured. What today covered, in one line: Five ideas: what IT is, what is inside a computer, binary and OS words, the command line, and the six steps. Names matter: Week 1 synthesis are working words now, not just definitions. The short version: Seven days ago IT was a vague word. What is your one confusing thing going into networking week?',
       },
     },
   },

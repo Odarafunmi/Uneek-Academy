@@ -114,11 +114,11 @@ export const itInfraWeek3: Lesson[] = [
       question: 'What did your own IP teach you today?',
       posts: {
         reflective:
-          'Day 15 of Uneek Academy’s Zero to IT-Ready: IP addresses — street and house number, private ranges (10 / 172.16–31 / 192.168) vs public, and the default gateway as the door out. Found my own: 192.168.x behind the router. The printer-with-a-public-ip story: private addressing is a wall, not a cage. The three-question habit starts now.',
+          'Day 15 of Uneek Academy’s Zero to IT-Ready: IP addresses — street and house number, private ranges (10 / 172.16–31 / 192.168) vs public, and the default gateway as the door out. Found my own: 192.168.x behind the router. The printer-with-a-public-ip story: private addressing is a wall, not a cage. The three-question habit starts now. My try-on: The three-question habit starts now — ask it of every network you touch: “What is my address? What is my gateway? Who answers names?”. The short version: Without addresses, a network is shouting in the dark. What did your own IP teach you today?',
         direct:
-          'Day 15 of Uneek Academy’s IT course: IP addressing for beginners. Read an address as street + house; know the three private ranges; know the gateway. Your home hides behind one public address — the trick that saved the internet. Simple, and it sticks.',
+          'Day 15 of Uneek Academy’s IT course: IP addressing for beginners. Read an address as street + house; know the three private ranges; know the gateway. Your home hides behind one public address — the trick that saved the internet. Simple, and it sticks. What I can now do after today: read an IP address like a sentence — street and house number — and say why your home hides behind one public address. The day’s vocabulary, now mine to use: IP address structure, Public vs private, The default gateway. What did your own IP teach you today?',
         story:
-          'A small office put a printer on a public IP “so guests could print”. Day 15 of Uneek Academy’s Zero to IT-Ready course. The scanners found it within a day. Private range, ten-minute fix. Walls matter.',
+          'A small office put a printer on a public IP “so guests could print”. Day 15 of Uneek Academy’s Zero to IT-Ready course. The scanners found it within a day. Private range, ten-minute fix. Walls matter. The outcome is concrete — read an IP address like a sentence — street and house number — and say why your home hides behind one public address. The drill I ran: The three-question habit starts now — ask it of every network you touch: “What is my address? What is my gateway? Who answers names?”. What did your own IP teach you today?',
       },
     },
   },
@@ -231,11 +231,11 @@ export const itInfraWeek3: Lesson[] = [
       question: 'What is your one-line “why we subnet”?',
       posts: {
         reflective:
-          'Day 16 of Uneek Academy’s Zero to IT-Ready: subnetting demystified — masks as where the street/house line falls, CIDR counting ones, and the /24 ladder (24→25→26→27→30). The flat-network-of-forty story: one torrent box froze the tills. Rooms exist so trouble stays in them. The ladder is now my tea-time chant.',
+          'Day 16 of Uneek Academy’s Zero to IT-Ready: subnetting demystified — masks as where the street/house line falls, CIDR counting ones, and the /24 ladder (24→25→26→27→30). The flat-network-of-forty story: one torrent box froze the tills. Rooms exist so trouble stays in them. The ladder is now my tea-time chant. What I can now do after today: say what a subnet mask does and split a small network into rooms — the skill interviews test most. The drill I ran: The /24 ladder, said aloud three times: /24 = 254 usable · /25 = 126 ·. What is your one-line “why we subnet”?',
         direct:
-          'Day 16 of Uneek Academy’s IT course: subnet masks and CIDR. /24 = 254 hosts, /26 = 62, /30 = 2. The mask is just where the line falls. Why subnet? Control, security, containment. The most-tested interview skill — and it is interior design.',
+          'Day 16 of Uneek Academy’s IT course: subnet masks and CIDR. /24 = 254 hosts, /26 = 62, /30 = 2. The mask is just where the line falls. Why subnet? Control, security, containment. The most-tested interview skill — and it is interior design. The mission today: The /24 ladder, said aloud three times: /24 = 254 usable · /25 = 126 ·. Today’s working words: Subnet masks & CIDR, Network vs host bits, Why we subnet — used, not just defined. The short version: Subnetting is interior design for address space. What is your one-line “why we subnet”?',
         story:
-          'A forty-person office, one flat network, one intern’s torrent box — tills frozen at lunch rush. Day 16 of Uneek Academy’s Zero to IT-Ready course. The fix: three rooms, one afternoon. Subnetting is not maths — it is drawing lines so problems stay in their rooms.',
+          'A forty-person office, one flat network, one intern’s torrent box — tills frozen at lunch rush. Day 16 of Uneek Academy’s Zero to IT-Ready course. The fix: three rooms, one afternoon. Subnetting is not maths — it is drawing lines so problems stay in their rooms. The outcome is concrete — say what a subnet mask does and split a small network into rooms — the skill interviews test most. The drill I ran: The /24 ladder, said aloud three times: /24 = 254 usable · /25 = 126 ·. What is your one-line “why we subnet”?',
       },
     },
   },
@@ -347,11 +347,11 @@ export const itInfraWeek3: Lesson[] = [
       question: 'Which of the three signatures have you already seen in real life?',
       posts: {
         reflective:
-          'Day 17 of Uneek Academy’s Zero to IT-Ready: DNS (names→addresses), DHCP (DORA in four packets), and NAT (one public address, many devices). Ran my first nslookup queries and acted out DORA with my hands. The three signatures: “works by IP not name” = DNS, 169.254 = DHCP silence, shared public IP = NAT. The wrong-period story: invisible servants fail invisibly.',
+          'Day 17 of Uneek Academy’s Zero to IT-Ready: DNS (names→addresses), DHCP (DORA in four packets), and NAT (one public address, many devices). Ran my first nslookup queries and acted out DORA with my hands. The three signatures: “works by IP not name” = DNS, 169.254 = DHCP silence, shared public IP = NAT. The wrong-period story: invisible servants fail invisibly. What I can now do after today: describe how names become addresses, how devices get their addresses automatically, and how one public address serves a whole home. Which of the three signatures have you already seen in real life?',
         direct:
-          'Day 17 of Uneek Academy’s IT course: the quiet services — DNS, DHCP, NAT. Names translated, addresses handed out (DORA), the house hidden behind one door (NAT). Learn the three fault signatures and half of help-desk triage is yours.',
+          'Day 17 of Uneek Academy’s IT course: the quiet services — DNS, DHCP, NAT. Names translated, addresses handed out (DORA), the house hidden behind one door (NAT). Learn the three fault signatures and half of help-desk triage is yours. What I can now do after today: describe how names become addresses, how devices get their addresses automatically, and how one public address serves a whole home. Do this today: Run two lookups today: nslookup google.com (the default resolver answers) and nslookup google.com 8.8.8.8 (ask Google directly). Which of the three signatures have you already seen in real life?',
         story:
-          'A migration went live with one misplaced full stop in DNS. Two hours of “the server is down” tickets — then one nslookup found it in three seconds. Day 17 of Uneek Academy’s Zero to IT-Ready course. The quiet servants fail in quiet ways; the tools make them speak.',
+          'A migration went live with one misplaced full stop in DNS. Two hours of “the server is down” tickets — then one nslookup found it in three seconds. Day 17 of Uneek Academy’s Zero to IT-Ready course. The quiet servants fail in quiet ways; the tools make them speak. My try-on: Run two lookups today: nslookup google.com (the default resolver answers) and nslookup google.com 8.8.8.8 (ask Google directly). Names matter: DNS lookups, DHCP & DORA, NAT & the border are working words now, not just definitions. Which of the three signatures have you already seen in real life?',
       },
     },
   },
@@ -441,11 +441,11 @@ export const itInfraWeek3: Lesson[] = [
       question: 'How many of the five problems were right first time?',
       posts: {
         reflective:
-          'Day 18 of Uneek Academy’s Zero to IT-Ready: subnetting drills — five problems, one five-step method, and the ladder at two-second speed. 192.168.1.40/27 → .32–.63. The /30 lesson: the answer felt too small but was exactly right. Pattern confidence beats second-guessing. Checkpoint tomorrow.',
+          'Day 18 of Uneek Academy’s Zero to IT-Ready: subnetting drills — five problems, one five-step method, and the ladder at two-second speed. 192.168.1.40/27 → .32–.63. The /30 lesson: the answer felt too small but was exactly right. Pattern confidence beats second-guessing. Checkpoint tomorrow. The ground covered today: The arithmetic made boring — five subnet problems, the ladder at speed, and the addressing quiz from memory. The drill I ran: The block-size eye: /25=128, /26=64, /27=32, /28=16, /29=8, /30=4. If you remember one line: Today subnetting becomes boring — that is where skill lives. How many of the five problems were right first time?',
         direct:
-          'Day 18 of Uneek Academy’s IT course: make the subnetting arithmetic boring. Five steps, eight block sizes, two seconds per boundary. Tomorrow’s Checkpoint 1 measures it — today’s wall sheet is the study guide.',
+          'Day 18 of Uneek Academy’s IT course: make the subnetting arithmetic boring. Five steps, eight block sizes, two seconds per boundary. Tomorrow’s Checkpoint 1 measures it — today’s wall sheet is the study guide. What today covered, in one line: The arithmetic made boring — five subnet problems, the ladder at speed, and the addressing quiz from memory. Today’s task, if you are following along: The block-size eye: /25=128, /26=64, /27=32, /28=16, /29=8, /30=4. Today’s working words: The five-step method, Block sizes, Speed through pattern — used, not just defined. How many of the five problems were right first time?',
         story:
-          '“How many usable hosts in a /30?” The room calculated 2 — then doubted itself. Day 18 of Uneek Academy’s Zero to IT-Ready course. The doubt, not the arithmetic, costs the marks. Today I drilled until small answers feel certain.',
+          '“How many usable hosts in a /30?” The room calculated 2 — then doubted itself. Day 18 of Uneek Academy’s Zero to IT-Ready course. The doubt, not the arithmetic, costs the marks. Today I drilled until small answers feel certain. The ground covered today: The arithmetic made boring — five subnet problems, the ladder at speed, and the addressing quiz from memory. Today’s hands-on: The block-size eye: /25=128, /26=64, /27=32, /28=16, /29=8, /30=4. Today’s working words: The five-step method, Block sizes, Speed through pattern — used, not just defined. How many of the five problems were right first time?',
       },
     },
   },
@@ -570,11 +570,11 @@ export const itInfraWeek3: Lesson[] = [
       question: 'What did the checkpoint map say about your next two days?',
       posts: {
         reflective:
-          'Checkpoint 1 at Uneek Academy’s Zero to IT-Ready — the quiz, my flashcards, and the four-department IP plan in Packet Tracer (Sales /26, the rest /27, DHCP verified with ipconfig, names with nslookup). The score matters less than the map: [topic] goes back on the drill list. The verification habit: “it looks fine” is not verification.',
+          'Checkpoint 1 at Uneek Academy’s Zero to IT-Ready — the quiz, my flashcards, and the four-department IP plan in Packet Tracer (Sales /26, the rest /27, DHCP verified with ipconfig, names with nslookup). The score matters less than the map: [topic] goes back on the drill list. The verification habit: “it looks fine” is not verification. Today’s territory, mapped: First scored checkpoint: a cumulative quiz on addressing and services, plus the four-department IP plan lab. The day’s vocabulary, now mine to use: Checkpoint assessment, IP planning, Verification tools. What did the checkpoint map say about your next two days?',
         direct:
-          'First checkpoint done (Uneek Academy): addressing and services quiz + a real IP plan lab with DHCP and DNS verification. 70% for the badge, retries allowed, nothing blocks. The four-department plan is now portfolio artefact #3.',
+          'First checkpoint done (Uneek Academy): addressing and services quiz + a real IP plan lab with DHCP and DNS verification. 70% for the badge, retries allowed, nothing blocks. The four-department plan is now portfolio artefact #3. Today’s task, if you are following along: The verification habit: after every fix, PROVE it — ipconfig shows the address arriving, nslookup shows the name resolving. Names matter: Checkpoint assessment, IP planning, Verification tools are working words now, not just definitions. The short version: Checkpoint day: three weeks of building, measured. What did the checkpoint map say about your next two days?',
         story:
-          'A learner scored 60% on their first checkpoint, drilled the ladder two days, retried at 90% — and months later the same speed earned 850+ on a cert practice exam. Today was my Checkpoint 1. The map matters more than the mark.',
+          'A learner scored 60% on their first checkpoint, drilled the ladder two days, retried at 90% — and months later the same speed earned 850+ on a cert practice exam. Today was my Checkpoint 1. The map matters more than the mark. The drill I ran: The verification habit: after every fix, PROVE it — ipconfig shows the address arriving, nslookup shows the name resolving. The day’s vocabulary, now mine to use: Checkpoint assessment, IP planning, Verification tools. The short version: Checkpoint day: three weeks of building, measured. What did the checkpoint map say about your next two days?',
       },
     },
   },
@@ -670,11 +670,11 @@ export const itInfraWeek3: Lesson[] = [
       question: 'What was your best subnet sprint time?',
       posts: {
         reflective:
-          'Game day, week 3 of Uneek Academy’s Zero to IT-Ready: subnet sprint (twenty cards, two seconds each), DORA relay races, and signature triage at five seconds per fault. My wobbles: /29 blocks and broadcast edges — drilled until dull. “169.254 → DHCP never answered” is now reflex, not recall.',
+          'Game day, week 3 of Uneek Academy’s Zero to IT-Ready: subnet sprint (twenty cards, two seconds each), DORA relay races, and signature triage at five seconds per fault. My wobbles: /29 blocks and broadcast edges — drilled until dull. “169.254 → DHCP never answered” is now reflex, not recall. The ground covered today: The week’s hardest skill and quietest services at game speed: timed subnetting, DORA relay, and signature triage. Names matter: Timed recall, Service stories, Triage reflexes are working words now, not just definitions. The short version: Pressure makes reflexes — sprint day. What was your best subnet sprint time?',
         direct:
-          'Day 20 of Uneek Academy’s IT course: game day. Timed subnetting, the DORA handshake relay, and fault-signature triage. Checkpoints and job tests run in seconds — so practice with a stopwatch.',
+          'Day 20 of Uneek Academy’s IT course: game day. Timed subnetting, the DORA handshake relay, and fault-signature triage. Checkpoints and job tests run in seconds — so practice with a stopwatch. What today covered, in one line: The week’s hardest skill and quietest services at game speed: timed subnetting, DORA relay, and signature triage. The mission today: Keep a stopwatch visible. Today’s working words: Timed recall, Service stories, Triage reflexes — used, not just defined. If you remember one line: Pressure makes reflexes — sprint day. What was your best subnet sprint time?',
         story:
-          'A study group raced DORA relays weekly. At a help-desk interview: “laptop has 169.254, cannot browse” — four-second answer, fastest of the day. Day 20 of Uneek Academy’s Zero to IT-Ready course. The relay had already played that room.',
+          'A study group raced DORA relays weekly. At a help-desk interview: “laptop has 169.254, cannot browse” — four-second answer, fastest of the day. Day 20 of Uneek Academy’s Zero to IT-Ready course. The relay had already played that room. The ground covered today: The week’s hardest skill and quietest services at game speed: timed subnetting, DORA relay, and signature triage. My try-on: Keep a stopwatch visible. Names matter: Timed recall, Service stories, Triage reflexes are working words now, not just definitions. If you remember one line: Pressure makes reflexes — sprint day. What was your best subnet sprint time?',
       },
     },
   },
@@ -776,11 +776,11 @@ export const itInfraWeek3: Lesson[] = [
       question: 'What is your one confusing thing for switching week?',
       posts: {
         reflective:
-          'Week 3 recap (Uneek Academy’s Zero to IT-Ready): IP addressing, subnetting ladders, DNS/DHCP/NAT, and Checkpoint 1 — quiz plus the four-department IP plan. Explained NAT to my brother (“one door, many rooms”) and he got it. Addresses, rooms, and quiet services: named and usable.',
+          'Week 3 recap (Uneek Academy’s Zero to IT-Ready): IP addressing, subnetting ladders, DNS/DHCP/NAT, and Checkpoint 1 — quiz plus the four-department IP plan. Explained NAT to my brother (“one door, many rooms”) and he got it. Addresses, rooms, and quiet services: named and usable. My try-on: Teach-back: explain to someone why their home has ONE public address but many devices — NAT, in two minutes. Today’s working words: Week 3 synthesis — used, not just defined. The short version: Small networks no longer intimidate you — they invite you. What is your one confusing thing for switching week?',
         direct:
-          'Week 3 done (Zero to IT-Ready, Uneek Academy): addressing and core services — plus my first scored checkpoint (quiz + real IP plan lab). Week 4: switching, VLANs, and routing — the network starts moving.',
+          'Week 3 done (Zero to IT-Ready, Uneek Academy): addressing and core services — plus my first scored checkpoint (quiz + real IP plan lab). Week 4: switching, VLANs, and routing — the network starts moving. What today covered, in one line: Five ideas: IP addresses, subnetting, DNS, DHCP, NAT — and Checkpoint 1 in the log. Today’s task, if you are following along: Teach-back: explain to someone why their home has ONE public address but many devices — NAT, in two minutes. The day’s vocabulary, now mine to use: Week 3 synthesis. What is your one confusing thing for switching week?',
         story:
-          'Checkpoint 1 done: the quiz, the plan, the verification. Week 3 of Uneek Academy’s Zero to IT-Ready course. The score matters less than the map — and the map says: ladders strong, [topic] to revisit. Measured and moving on.',
+          'Checkpoint 1 done: the quiz, the plan, the verification. Week 3 of Uneek Academy’s Zero to IT-Ready course. The score matters less than the map — and the map says: ladders strong, [topic] to revisit. Measured and moving on. What today covered, in one line: Five ideas: IP addresses, subnetting, DNS, DHCP, NAT — and Checkpoint 1 in the log. The drill I ran: Teach-back: explain to someone why their home has ONE public address but many devices — NAT, in two minutes. Names matter: Week 3 synthesis are working words now, not just definitions. What is your one confusing thing for switching week?',
       },
     },
   },

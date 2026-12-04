@@ -115,11 +115,11 @@ export const itInfraWeek6: Lesson[] = [
       question: 'What did your phishing hunt find?',
       posts: {
         reflective:
-          'Day 36 of Uneek Academy’s Zero to IT-Ready: security fundamentals — the CIA triad (confidentiality, integrity, availability), threat actors (motive predicts method), and the phishing tells. Hunted my spam folder and listed a real lure’s tells. The almost-invoice story: verify unusual requests by a second channel. A pause, not suspicion.',
+          'Day 36 of Uneek Academy’s Zero to IT-Ready: security fundamentals — the CIA triad (confidentiality, integrity, availability), threat actors (motive predicts method), and the phishing tells. Hunted my spam folder and listed a real lure’s tells. The almost-invoice story: verify unusual requests by a second channel. A pause, not suspicion. What I can now do after today: name the three goals of security, describe who attacks systems and why, and spot the classic phishing tells. The drill I ran: The phishing hunt: open your email today’s spam/promotions folder and find ONE suspicious message. What did your phishing hunt find?',
         direct:
-          'Day 36 of Uneek Academy’s IT course: security fundamentals. CIA triad as the measuring stick, who attacks and why, and the six phishing tells — hover before click, never give the password, report and verify. Cheapest control in security: a habit.',
+          'Day 36 of Uneek Academy’s IT course: security fundamentals. CIA triad as the measuring stick, who attacks and why, and the six phishing tells — hover before click, never give the password, report and verify. Cheapest control in security: a habit. Today’s promise, kept: name the three goals of security, describe who attacks systems and why, and spot the classic phishing tells. Names matter: The CIA triad, Threat actors, Phishing & social engineering are working words now, not just definitions. The short version: Security is three goals, defended by people who know the playbook. What did your phishing hunt find?',
         story:
-          'A finance officer got “the CEO’s” urgent wire request — real name, real logo, real urgency. Day 36 of Uneek Academy’s Zero to IT-Ready course. One habit saved it: they called the CEO. It was not the CEO. Second-channel verification is now one of my habits too.',
+          'A finance officer got “the CEO’s” urgent wire request — real name, real logo, real urgency. Day 36 of Uneek Academy’s Zero to IT-Ready course. One habit saved it: they called the CEO. It was not the CEO. Second-channel verification is now one of my habits too. My try-on: The phishing hunt: open your email today’s spam/promotions folder and find ONE suspicious message. Names matter: The CIA triad, Threat actors, Phishing & social engineering are working words now, not just definitions. The short version: Security is three goals, defended by people who know the playbook. What did your phishing hunt find?',
       },
     },
   },
@@ -237,11 +237,11 @@ export const itInfraWeek6: Lesson[] = [
       question: 'Did you set up MFA on a real account today?',
       posts: {
         reflective:
-          'Day 37 of Uneek Academy’s Zero to IT-Ready: firewalls (top-down, default-deny), ACLs (the router’s permit/deny list), encryption (TLS and at-rest locks), and MFA — set up on my email today. Read my own firewall rulebook aloud; found one “temporary” port from a year ago. Owner and expiry on every hole.',
+          'Day 37 of Uneek Academy’s Zero to IT-Ready: firewalls (top-down, default-deny), ACLs (the router’s permit/deny list), encryption (TLS and at-rest locks), and MFA — set up on my email today. Read my own firewall rulebook aloud; found one “temporary” port from a year ago. Owner and expiry on every hole. My try-on: Read your own firewall tonight: open Windows Firewall (wf.msc) or your router’s security page and read five rules aloud with their verdicts. Today’s working words: Firewall rules & order, ACLs, Encryption & MFA — used, not just defined. Did you set up MFA on a real account today?',
         direct:
-          'Day 37 of Uneek Academy’s IT course: the four controls — firewall, ACL, encryption, MFA. Order is policy; default-deny is the posture; MFA is the double-check nobody skips. Read your own firewall rules tonight — the practice is free.',
+          'Day 37 of Uneek Academy’s IT course: the four controls — firewall, ACL, encryption, MFA. Order is policy; default-deny is the posture; MFA is the double-check nobody skips. Read your own firewall rules tonight — the practice is free. The skill added today: read a firewall rule’s order, explain what an ACL does, and say why MFA and encryption are non-negotiable. The day’s vocabulary, now mine to use: Firewall rules & order, ACLs, Encryption & MFA. If you remember one line: The bouncer, the list, the locks, and the double-check. Did you set up MFA on a real account today?',
         story:
-          'A contractor needed RDP for one weekend. The port was still open two years later. Day 37 of Uneek Academy’s Zero to IT-Ready course. The audit found it; the lesson stuck: temporary openings are the firewall’s most common lie.',
+          'A contractor needed RDP for one weekend. The port was still open two years later. Day 37 of Uneek Academy’s Zero to IT-Ready course. The audit found it; the lesson stuck: temporary openings are the firewall’s most common lie. Today’s promise, kept: read a firewall rule’s order, explain what an ACL does, and say why MFA and encryption are non-negotiable. Names matter: Firewall rules & order, ACLs, Encryption & MFA are working words now, not just definitions. If you remember one line: The bouncer, the list, the locks, and the double-check. Did you set up MFA on a real account today?',
       },
     },
   },
@@ -354,11 +354,11 @@ export const itInfraWeek6: Lesson[] = [
       question: 'Which workplace custom surprised you most?',
       posts: {
         reflective:
-          'Day 38 of Uneek Academy’s Zero to IT-Ready: the four-command triage in order (ipconfig → ping → nslookup → tracert, narrated live) and the customs of IT work — tickets, SLAs, escalation, change management. The undocumented-change story: four hours for one missing rule. Tools change; the order is the asset. Wireshark next on my list.',
+          'Day 38 of Uneek Academy’s Zero to IT-Ready: the four-command triage in order (ipconfig → ping → nslookup → tracert, narrated live) and the customs of IT work — tickets, SLAs, escalation, change management. The undocumented-change story: four hours for one missing rule. Tools change; the order is the asset. Wireshark next on my list. The skill added today: run the four-command triage in order and describe how real IT teams work — tickets, SLAs, escalation, documentation. If you remember one line: Finding faults and holding the job — the Core track’s two halves meet. Which workplace custom surprised you most?',
         direct:
-          'Day 38 of Uneek Academy’s IT course: troubleshooting tools and working in IT. The four commands in isolation order, Wireshark as the microscope, and the workplace vocabulary — SLA, escalation, change management. This is the job, described honestly.',
+          'Day 38 of Uneek Academy’s IT course: troubleshooting tools and working in IT. The four commands in isolation order, Wireshark as the microscope, and the workplace vocabulary — SLA, escalation, change management. This is the job, described honestly. The skill added today: run the four-command triage in order and describe how real IT teams work — tickets, SLAs, escalation, documentation. Names matter: The four commands, The isolation order, IT operations at work are working words now, not just definitions. The short version: Finding faults and holding the job — the Core track’s two halves meet. Which workplace custom surprised you most?',
         story:
-          'A firewall rule changed at 4pm “to fix one user”; payments were unreachable by 6pm. Day 38 of Uneek Academy’s Zero to IT-Ready course. Four hours to find one undocumented change. The customs exist because of evenings like that.',
+          'A firewall rule changed at 4pm “to fix one user”; payments were unreachable by 6pm. Day 38 of Uneek Academy’s Zero to IT-Ready course. Four hours to find one undocumented change. The customs exist because of evenings like that. What I can now do after today: run the four-command triage in order and describe how real IT teams work — tickets, SLAs, escalation, documentation. Today’s hands-on: Run the full triad sequence on live traffic with narration: ipconfig /all → ping gateway → ping 8.8.8.8 → nslookup site → tracert site. Which workplace custom surprised you most?',
       },
     },
   },
@@ -460,11 +460,11 @@ export const itInfraWeek6: Lesson[] = [
       question: 'Which drill set humbled you most before the checkpoint?',
       posts: {
         reflective:
-          'Day 39 of Uneek Academy’s Zero to IT-Ready: final Core drills — phishing spot (ten lures), ACL allow-or-deny (the order bug!), and the complete decision tree on the wall. LINK → ADDRESS → PATH → DNS → SERVICE, each fork with its command. The tree-in-anger story: one question found the dead router in the cupboard. Checkpoint tomorrow.',
+          'Day 39 of Uneek Academy’s Zero to IT-Ready: final Core drills — phishing spot (ten lures), ACL allow-or-deny (the order bug!), and the complete decision tree on the wall. LINK → ADDRESS → PATH → DNS → SERVICE, each fork with its command. The tree-in-anger story: one question found the dead router in the cupboard. Checkpoint tomorrow. The ground covered today: The Core track’s final drills: spot the phish, rule the ACL, and walk the “network is down” decision tree. If you remember one line: The baddies spotted, the rules ordered, the tree walked. Which drill set humbled you most before the checkpoint?',
         direct:
-          'Day 39 of Uneek Academy’s IT course: practice day — phishing spotting, ACL ordering, and the full “network is down” decision tree. Every fork has a command; every command has an expected output. Predict, then run. Core Final Checkpoint tomorrow.',
+          'Day 39 of Uneek Academy’s IT course: practice day — phishing spotting, ACL ordering, and the full “network is down” decision tree. Every fork has a command; every command has an expected output. Predict, then run. Core Final Checkpoint tomorrow. The ground covered today: The Core track’s final drills: spot the phish, rule the ACL, and walk the “network is down” decision tree. Do this today: The tree on the wall, final form: LINK? → ADDRESS/GATEWAY? → PATH? → DNS? → SERVICE? — with the command for each fork. Which drill set humbled you most before the checkpoint?',
         story:
-          'A real outage: “nobody can work!” One question from the tree — “can you ping your gateway?” Day 39 of Uneek Academy’s Zero to IT-Ready course. Five minutes later: the router in the cupboard had died. Not the ISP. The tree finds the box in the cupboard.',
+          'A real outage: “nobody can work!” One question from the tree — “can you ping your gateway?” Day 39 of Uneek Academy’s Zero to IT-Ready course. Five minutes later: the router in the cupboard had died. Not the ISP. The tree finds the box in the cupboard. The ground covered today: The Core track’s final drills: spot the phish, rule the ACL, and walk the “network is down” decision tree. My try-on: The tree on the wall, final form: LINK? → ADDRESS/GATEWAY? → PATH? → DNS? → SERVICE? — with the command for each fork. Which drill set humbled you most before the checkpoint?',
       },
     },
   },
@@ -594,11 +594,11 @@ export const itInfraWeek6: Lesson[] = [
       question: 'Which planted fault took you longest — and which tree fork found it?',
       posts: {
         reflective:
-          'Core Final Checkpoint at Uneek Academy’s Zero to IT-Ready — the cumulative quiz and the four-fault broken network: addressing overlap, wrong VLAN, missing route, order-bug ACL. Five-line log entries (symptom → fork → command → fix → proof) for each. “IT Foundations Ready” unlocked. The first repair that stopped being theory. On to the Extension.',
+          'Core Final Checkpoint at Uneek Academy’s Zero to IT-Ready — the cumulative quiz and the four-fault broken network: addressing overlap, wrong VLAN, missing route, order-bug ACL. Five-line log entries (symptom → fork → command → fix → proof) for each. “IT Foundations Ready” unlocked. The first repair that stopped being theory. On to the Extension. The drill I ran: The log entry format for each fault: SYMPTOM → FORK → COMMAND → FIX → PROOF. The short version: The Core summit: a broken network that needs YOU. Which planted fault took you longest — and which tree fork found it?',
         direct:
-          'Core track COMPLETE (Uneek Academy, Zero to IT-Ready): six weeks — foundations, networking, addressing, building, systems, security — and the final checkpoint passed with a repaired small-office network. IT Foundations Ready. The Extension (Windows Server, cloud, automation, capstone) starts next.',
+          'Core track COMPLETE (Uneek Academy, Zero to IT-Ready): six weeks — foundations, networking, addressing, building, systems, security — and the final checkpoint passed with a repaired small-office network. IT Foundations Ready. The Extension (Windows Server, cloud, automation, capstone) starts next. Do this today: The log entry format for each fault: SYMPTOM → FORK → COMMAND → FIX → PROOF. Names matter: Cumulative assessment, Fault diagnosis, Repair & verification are working words now, not just definitions. If you remember one line: The Core summit: a broken network that needs YOU. Which planted fault took you longest — and which tree fork found it?',
         story:
-          'Every tech remembers their first complete repair — symptom to proof, alone. Day 40 of Uneek Academy’s Zero to IT-Ready course. Mine was tonight: forty minutes, four faults, one clean log. It stopped being theory.',
+          'Every tech remembers their first complete repair — symptom to proof, alone. Day 40 of Uneek Academy’s Zero to IT-Ready course. Mine was tonight: forty minutes, four faults, one clean log. It stopped being theory. Today’s territory, mapped: The Core track’s final assessment: a cumulative quiz and a deliberately broken small-office network to diagnose and repair. Today’s hands-on: The log entry format for each fault: SYMPTOM → FORK → COMMAND → FIX → PROOF. If you remember one line: The Core summit: a broken network that needs YOU. Which planted fault took you longest — and which tree fork found it?',
       },
     },
   },
@@ -699,11 +699,11 @@ export const itInfraWeek6: Lesson[] = [
       question: 'Which ticket’s plain-language version was hardest to write?',
       posts: {
         reflective:
-          'Game day closing the Core track (Uneek Academy’s Zero to IT-Ready): the help-desk floor — ticket triage relay (60 seconds per card), tool bingo, and jargon-free explainers. The plain-language constraint trained what the desk is judged on. The relay-that-became-a-job story: “you sound like someone who has worked the desk.” The game scripted the calm.',
+          'Game day closing the Core track (Uneek Academy’s Zero to IT-Ready): the help-desk floor — ticket triage relay (60 seconds per card), tool bingo, and jargon-free explainers. The plain-language constraint trained what the desk is judged on. The relay-that-became-a-job story: “you sound like someone who has worked the desk.” The game scripted the calm. The ground covered today: Core track celebration with purpose: ticket triage relay, layer-and-tool bingo, and the “explain it to the user” rounds. Today’s working words: Triage under pressure, Whole-method recall, Plain-language skill — used, not just defined. Which ticket’s plain-language version was hardest to write?',
         direct:
-          'Day 41 of Uneek Academy’s IT course: game day at the help desk. Ticket triage, tool bingo, and explain-it-without-jargon rounds. Core track play, job-grade rehearsal — and the deck returns at the final olympiad.',
+          'Day 41 of Uneek Academy’s IT course: game day at the help desk. Ticket triage, tool bingo, and explain-it-without-jargon rounds. Core track play, job-grade rehearsal — and the deck returns at the final olympiad. Today’s territory, mapped: Core track celebration with purpose: ticket triage relay, layer-and-tool bingo, and the “explain it to the user” rounds. Today’s task, if you are following along: Game rule: the “explain it” sentence must contain NO jargon — no “DNS”, no “layer 3”. The short version: Tickets flying, tools called, every fix explained like a human. Which ticket’s plain-language version was hardest to write?',
         story:
-          'A study group’s triage relays produced one member’s interview answers verbatim. Day 41 of Uneek Academy’s Zero to IT-Ready course. “Your answers sounded like someone who had already worked the desk.” Play scripts calm.',
+          'A study group’s triage relays produced one member’s interview answers verbatim. Day 41 of Uneek Academy’s Zero to IT-Ready course. “Your answers sounded like someone who had already worked the desk.” Play scripts calm. The ground covered today: Core track celebration with purpose: ticket triage relay, layer-and-tool bingo, and the “explain it to the user” rounds. My try-on: Game rule: the “explain it” sentence must contain NO jargon — no “DNS”, no “layer 3”. Names matter: Triage under pressure, Whole-method recall, Plain-language skill are working words now, not just definitions. Which ticket’s plain-language version was hardest to write?',
       },
     },
   },
@@ -812,11 +812,11 @@ export const itInfraWeek6: Lesson[] = [
       question: 'Who will you tell the five-minute journey to first?',
       posts: {
         reflective:
-          'Core complete — Uneek Academy’s Zero to IT-Ready: IT Foundations Ready unlocked. Six weeks: from “what is inside a computer” to diagnosing four planted faults in a small-office network. The artefact folder: home map, IP plan, two-office design, server lab, checkpoint logs. The five-minute teach-back happened at the kitchen table. Next: the Extension — or the cert plan. Either way, the method travels.',
+          'Core complete — Uneek Academy’s Zero to IT-Ready: IT Foundations Ready unlocked. Six weeks: from “what is inside a computer” to diagnosing four planted faults in a small-office network. The artefact folder: home map, IP plan, two-office design, server lab, checkpoint logs. The five-minute teach-back happened at the kitchen table. Next: the Extension — or the cert plan. Either way, the method travels. Names matter: Core completion, The foundations map, What’s next are working words now, not just definitions. The short version: From opening a box to repairing a network. Who will you tell the five-minute journey to first?',
         direct:
-          'CORE TRACK DONE (Uneek Academy, Zero to IT-Ready): IT Foundations Ready. Hardware, networking, addressing, building, systems, security — six weeks, daily practice, a repaired broken network as the final. The Extension track (Windows Server, cloud, automation, capstone) is next.',
+          'CORE TRACK DONE (Uneek Academy, Zero to IT-Ready): IT Foundations Ready. Hardware, networking, addressing, building, systems, security — six weeks, daily practice, a repaired broken network as the final. The Extension track (Windows Server, cloud, automation, capstone) is next. Today’s task, if you are following along: The celebration teach-back: tell ONE person the whole Core journey in five minutes — parts to repaired networks. Today’s working words: Core completion, The foundations map, What’s next — used, not just defined. The short version: From opening a box to repairing a network. Who will you tell the five-minute journey to first?',
         story:
-          'A learner’s five-minute teach-back was to their uncle. An email followed: “my company’s IT guy is retiring — send me your folder.” Day 42 of Uneek Academy’s Zero to IT-Ready course. I told my own journey tonight. Campaigns start in conversations.',
+          'A learner’s five-minute teach-back was to their uncle. An email followed: “my company’s IT guy is retiring — send me your folder.” Day 42 of Uneek Academy’s Zero to IT-Ready course. I told my own journey tonight. Campaigns start in conversations. What today covered, in one line: The Core track, closed and certified: six weeks from “what is inside a computer” to a. Today’s working words: Core completion, The foundations map, What’s next — used, not just defined. The short version: From opening a box to repairing a network. Who will you tell the five-minute journey to first?',
       },
     },
   },

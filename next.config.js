@@ -4,6 +4,12 @@ const nextConfig = {
   // Allows production builds alongside the dev server (set NEXT_DIST_DIR=.next-build)
   distDir: process.env.NEXT_DIST_DIR || '.next',
   images: { unoptimized: true },
+  // Proxy the AI chat box to the local FastAPI chat backend (chat-backend/)
+  // so browser code only ever calls same-origin /api/chat/* — never localhost.
+  async rewrites() {
+    const backend = process.env.CHAT_BACKEND_URL || 'http://127.0.0.1:8000';
+    return [{ source: '/api/chat/:path*', destination: `${backend}/chat/:path*` }];
+  },
 };
 
 module.exports = nextConfig;

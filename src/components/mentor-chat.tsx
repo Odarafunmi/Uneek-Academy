@@ -2,16 +2,25 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { MessageCircle, Send, X, Sparkles } from 'lucide-react';
+import { MessageCircle, Send, X, Sparkles, ThumbsUp, ThumbsDown, Globe, BookOpen, Loader2 } from 'lucide-react';
 import { Arrow } from '@/components/ui';
 import {
   STANDARD_ASSISTANT,
   getMentor,
   mentorsFor,
-  askMentor,
+  type HistoryEntry,
   type MentorSource,
   type SubjectId,
+  SUBJECTS,
 } from '@/lib/mentor';
+import {
+  sendGeneralChat,
+  sendCourseChat,
+  sendFeedback,
+  type ChatBadge,
+} from '@/lib/chat-api';
+
+type Mode = 'general' | 'course';
 
 interface ChatMsg {
   from: 'user' | 'mentor';
@@ -19,6 +28,12 @@ interface ChatMsg {
   sources?: MentorSource[];
   /** which mentor wrote it (for the accent bar) */
   mentorId?: string;
+  badges?: ChatBadge[];
+  personaLabel?: string;
+  usedLessons?: string[];
+  messageId?: string;
+  feedback?: 'up' | 'down' | null;
+  offline?: boolean;
 }
 
 /** tiny renderer for **bold** + line breaks */
@@ -41,8 +56,26 @@ function Rich({ text }: { text: string }) {
   );
 }
 
+function BadgePill({ badge }: { badge: ChatBadge }) {
+  const isCourse = badge === 'course';
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 t-label"
+      style={{
+        background: isCourse ? '#12B88622' : '#0EA5E922',
+        color: isCourse ? '#0E9F6E' : '#0284C7',
+        fontWeight: 600,
+      }}
+    >
+      {isCourse ? <BookOpen size={10} /> : <Globe size={10} />}
+      {isCourse ? 'Used course material' : 'Used web'}
+    </span>
+  );
+}
+
 export function MentorChat() {
   const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<Mode>('general');
   const [subject, setSubject] = useState<SubjectId>('all');
   const [mentorId, setMentorId] = useState<string>('assistant');
   /** 'pick' = show the mentor list (only when the subject has dedicated mentors) */
@@ -56,10 +89,11 @@ export function MentorChat() {
   const inputRef = useRef<HTMLInputElement>(null);
   const greeted = useRef<Set<string>>(new Set());
 
-  const mentor = getMentor(mentorId);
-  const sessionKey = `${subject}:${mentorId}`;
+  const mentor = getMentor(mode === 'general' ? 'assistant' : mentorId);
+  const sessionKey = mode === 'general' ? 'general' : `c:${subject}:${mentorId}`;
   const msgs = sessions[sessionKey] ?? [];
   const subjectMentors = mentorsFor(subject);
+  const isCourse = mode === 'course';
 
   // subject change → mentor-selection step when dedicated mentors exist
   function chooseSubject(next: SubjectId) {
@@ -73,10 +107,20 @@ export function MentorChat() {
     }
   }
 
+  function switchMode(next: Mode) {
+    setMode(next);
+    if (next === 'general') {
+      setStage('chat');
+    } else {
+      const list = mentorsFor(subject);
+      setStage(list.length > 0 ? 'pick' : 'chat');
+    }
+  }
+
   function startWith(id: string) {
     setMentorId(id);
     setStage('chat');
-    const key = `${subject}:${id}`;
+    const key = `c:${subject}:${id}`;
     if (!greeted.current.has(key)) {
       greeted.current.add(key);
       const g = getMentor(id).greeting;
@@ -84,18 +128,21 @@ export function MentorChat() {
     }
   }
 
-  // standard-assistant greeting when a mentor-less subject is opened directly
+  // greeting when a session opens directly
   useEffect(() => {
     if (!open || stage !== 'chat') return;
     const key = sessionKey;
     if (!greeted.current.has(key)) {
       greeted.current.add(key);
-      const g = getMentor(mentorId).greeting;
-      setSessions((s) => ({ ...s, [key]: [...(s[key] ?? []), { from: 'mentor', text: g, mentorId }] }));
+      const g = mode === 'general' ? STANDARD_ASSISTANT.greeting : getMentor(mentorId).greeting;
+      setSessions((s) => ({
+        ...s,
+        [key]: [...(s[key] ?? []), { from: 'mentor', text: g, mentorId: mode === 'general' ? 'assistant' : mentorId }],
+      }));
     }
     inputRef.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, stage, sessionKey]);
+  }, [open, stage, sessionKey, mode]);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
@@ -105,7 +152,10 @@ export function MentorChat() {
     const q = text.trim();
     if (!q || typing) return;
     const key = sessionKey;
-    const history = (sessions[key] ?? []).map((m) => ({ from: m.from, text: m.text }));
+    const history: HistoryEntry[] = (sessions[key] ?? []).map((m) => ({
+      from: m.from,
+      text: m.text,
+    }));
     setSessions((s) => ({ ...s, [key]: [...(s[key] ?? []), { from: 'user', text: q }] }));
     setInput('');
     setTyping(true);
@@ -113,13 +163,17 @@ export function MentorChat() {
     // if it takes a beat (live lookups), show that we're fetching — feels honest
     if (hintTimer.current) window.clearTimeout(hintTimer.current);
     hintTimer.current = window.setTimeout(() => setTypingHint('looking'), 1300);
-    let reply: { text: string; sources?: MentorSource[] };
+    let reply;
     try {
-      reply = await askMentor(q, mentorId, subject, history);
+      reply =
+        mode === 'general'
+          ? await sendGeneralChat(q, history)
+          : await sendCourseChat(q, subject, mentorId, history);
     } catch {
       reply = {
         text: 'Oops — something glitched on my end just then. Say that again for me?',
         sources: [],
+        badges: [] as ChatBadge[],
       };
     }
     if (hintTimer.current) window.clearTimeout(hintTimer.current);
@@ -131,10 +185,30 @@ export function MentorChat() {
         ...s,
         [key]: [
           ...(s[key] ?? []),
-          { from: 'mentor', text: reply.text, sources: reply.sources, mentorId },
+          {
+            from: 'mentor',
+            text: reply.text,
+            sources: reply.sources,
+            badges: reply.badges,
+            personaLabel: reply.persona_label,
+            usedLessons: reply.used_lessons,
+            messageId: reply.message_id,
+            offline: reply.offline_demo,
+            mentorId: mode === 'general' ? 'assistant' : mentorId,
+          },
         ],
       }));
     }, delay);
+  }
+
+  function rate(m: ChatMsg, i: number, rating: 'up' | 'down') {
+    if (!m.messageId || m.feedback) return;
+    sendFeedback(m.messageId, rating);
+    setSessions((s) => {
+      const list = [...(s[sessionKey] ?? [])];
+      list[i] = { ...list[i], feedback: rating };
+      return { ...s, [sessionKey]: list };
+    });
   }
 
   return (
@@ -172,30 +246,62 @@ export function MentorChat() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="t-label truncate" style={{ fontWeight: 700 }}>
-                {stage === 'pick' ? 'Choose your mentor' : mentor.name}
+                {stage === 'pick' && isCourse ? 'Choose your mentor' : mentor.name}
               </p>
               <p className="t-label truncate" style={{ color: 'var(--muted)' }}>
-                {stage === 'pick' ? 'Dedicated tutors for this subject' : mentor.title}
+                {stage === 'pick' && isCourse
+                  ? 'Dedicated tutors for this subject'
+                  : isCourse
+                    ? `AI assistant in the style of ${mentor.name}`
+                    : mentor.title}
               </p>
             </div>
-            <select
-              value={subject}
-              onChange={(e) => chooseSubject(e.target.value as SubjectId)}
-              className="t-label rounded-full border border-line px-2 py-1"
-              style={{ background: 'var(--bg)', color: 'var(--text)' }}
-              aria-label="Subject"
-            >
-              <option value="all">General</option>
-              <option value="psychology">Psychology</option>
-              <option value="communication">Communication</option>
-            </select>
+            {isCourse && (
+              <select
+                value={subject}
+                onChange={(e) => chooseSubject(e.target.value as SubjectId)}
+                className="t-label rounded-full border border-line px-2 py-1"
+                style={{ background: 'var(--bg)', color: 'var(--text)' }}
+                aria-label="Course"
+              >
+                {SUBJECTS.filter((s) => s.id !== 'all').map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
 
-          {stage === 'pick' ? (
+          {/* mode tabs — General | Course */}
+          <div className="flex gap-2 border-b border-line px-4 py-2">
+            {(
+              [
+                ['general', 'General'],
+                ['course', 'Course'],
+              ] as [Mode, string][]
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                onClick={() => switchMode(id)}
+                className="rounded-full border px-3.5 py-1.5 t-label tr-micro"
+                style={{
+                  borderColor: mode === id ? 'var(--primary)' : 'var(--line)',
+                  background: mode === id ? 'var(--primary-tint)' : 'transparent',
+                  color: mode === id ? 'var(--primary)' : 'var(--muted)',
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {isCourse && stage === 'pick' ? (
             /* ---------- mentor selection (only when mentors exist) ---------- */
             <div className="flex-1 space-y-2.5 overflow-y-auto px-4 py-4 nice-scroll">
               <p className="t-small" style={{ color: 'var(--muted)' }}>
                 Pick the mentor you’d like to learn with — each has their own style.
+                <span style={{ color: 'var(--soft)' }}> (AI tutor assistant in their teaching style.)</span>
               </p>
               {subjectMentors.map((m) => (
                 <button
@@ -235,7 +341,7 @@ export function MentorChat() {
           ) : (
             /* ---------- conversation ---------- */
             <>
-              {subjectMentors.length > 0 && (
+              {isCourse && subjectMentors.length > 0 && (
                 <button
                   onClick={() => setStage('pick')}
                   className="t-label flex items-center gap-1.5 border-b border-line px-4 py-2 tr-micro"
@@ -256,11 +362,54 @@ export function MentorChat() {
                               background: 'var(--surface)',
                               color: 'var(--text)',
                               borderBottomLeftRadius: 6,
-                              borderLeft: `3px solid ${getMentor(m.mentorId ?? mentorId).accent}`,
+                              borderLeft: `3px solid ${getMentor(m.mentorId ?? (mode === 'general' ? 'assistant' : mentorId)).accent}`,
                             }
                       }
                     >
                       <Rich text={m.text} />
+
+                      {/* badges + persona label */}
+                      {m.from === 'mentor' && (m.badges?.length || m.offline) ? (
+                        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                          {m.badges?.map((b) => (
+                            <BadgePill key={b} badge={b} />
+                          ))}
+                          {m.offline && (
+                            <span
+                              className="rounded-full px-2 py-0.5 t-label"
+                              style={{ background: 'var(--line)', color: 'var(--muted)' }}
+                              title="The AI backend is offline — this reply comes from the built-in demo tutor."
+                            >
+                              offline demo
+                            </span>
+                          )}
+                        </div>
+                      ) : null}
+
+                      {/* course lessons used */}
+                      {m.usedLessons && m.usedLessons.length > 0 && (
+                        <div className="mt-1.5 space-y-0.5">
+                          {m.usedLessons.map((l) => {
+                            const day = /day\s*(\d+)/i.exec(l)?.[1];
+                            return day ? (
+                              <Link
+                                key={l}
+                                href={`/app/courses/${subject}/day/${day}`}
+                                className="block t-label underline tr-micro"
+                                style={{ color: 'var(--primary)' }}
+                              >
+                                → {l}
+                              </Link>
+                            ) : (
+                              <span key={l} className="block t-label" style={{ color: 'var(--muted)' }}>
+                                → {l}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {/* web sources */}
                       {m.sources && m.sources.length > 0 && (
                         <div className="mt-2 space-y-1 border-t pt-2" style={{ borderColor: 'var(--line)' }}>
                           {m.sources.map((s) =>
@@ -289,11 +438,41 @@ export function MentorChat() {
                           )}
                         </div>
                       )}
+
+                      {/* thumbs up/down — feeds the admin review queue */}
+                      {m.from === 'mentor' && m.messageId && (
+                        <div className="mt-2 flex items-center gap-2 border-t pt-1.5" style={{ borderColor: 'var(--line)' }}>
+                          <button
+                            onClick={() => rate(m, i, 'up')}
+                            className="rounded-full p-1 tr-micro"
+                            style={{ color: m.feedback === 'up' ? '#12B886' : 'var(--soft)' }}
+                            aria-label="Helpful"
+                            title="Helpful"
+                          >
+                            <ThumbsUp size={13} />
+                          </button>
+                          <button
+                            onClick={() => rate(m, i, 'down')}
+                            className="rounded-full p-1 tr-micro"
+                            style={{ color: m.feedback === 'down' ? '#E5484D' : 'var(--soft)' }}
+                            aria-label="Not helpful"
+                            title="Not helpful"
+                          >
+                            <ThumbsDown size={13} />
+                          </button>
+                          {m.feedback && (
+                            <span className="t-label" style={{ color: 'var(--soft)' }}>
+                              Thanks — this helps improve the tutor.
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
                 {typing && (
-                  <p className="t-label" style={{ color: 'var(--muted)' }}>
+                  <p className="t-label flex items-center gap-1.5" style={{ color: 'var(--muted)' }}>
+                    <Loader2 size={12} className="animate-spin" />
                     {typingHint === 'looking' ? `${mentor.name} is looking that up…` : `${mentor.name} is typing…`}
                   </p>
                 )}
@@ -324,7 +503,7 @@ export function MentorChat() {
                   ref={inputRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder={`Talk to ${mentor.name}…`}
+                  placeholder={isCourse ? `Ask ${mentor.name} about this course…` : `Talk to ${mentor.name}…`}
                   className="t-body min-w-0 flex-1 rounded-full border border-line px-4 py-2.5"
                   style={{ background: 'var(--bg)', color: 'var(--text)' }}
                   aria-label="Message"
@@ -340,7 +519,10 @@ export function MentorChat() {
                 </button>
               </form>
               <p className="flex items-center gap-1 px-4 pb-2 t-label" style={{ color: 'var(--soft)' }}>
-                <Sparkles size={11} /> A little companion — not a therapist
+                <Sparkles size={11} />
+                {isCourse
+                  ? `AI tutor assistant — in the style of ${mentor.name}, not the real person`
+                  : 'A little companion — not a therapist'}
               </p>
             </>
           )}

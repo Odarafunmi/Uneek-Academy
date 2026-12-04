@@ -59,7 +59,16 @@ const MINIMALIST_PRESETS = [
  * Each photo illustrates a theme the card text is usually about; `keys` power
  * the wording matcher so the default photo aligns with what the card says.
  */
-const PHOTOS = [
+type Photo = {
+  id: string;
+  src: string;
+  name: string;
+  keys: string[];
+  /** owning course slug — course-tailored card imagery */
+  course?: string;
+};
+
+const PHOTOS: Photo[] = [
   {
     id: 'courage',
     src: '/images/card-courage.jpg',
@@ -144,22 +153,186 @@ const PHOTOS = [
     name: 'Milestone moment',
     keys: ['done', 'complete', 'finish', 'final', 'win', 'won', 'celebrat', 'olympic', 'medal', 'achievement', 'success', 'proud', 'capstone', 'graduat', 'shipped', 'passed'],
   },
+  // ——— IT & Network Infrastructure (course-tailored) ———
+  {
+    id: 'it-cables',
+    src: '/images/card-it-cables.jpg',
+    name: 'Patch panel & cables',
+    keys: ['cable', 'ethernet', 'patch', 'rj45', 'connector', 'fiber', 'fibre', 'wire', 'plug', 'cat6', 'cat5', 'twisted pair', 'punch', 'panel', 'crimp', 'straight-through', 'crossover', 'physical', 'media', 'strand', 'copper', 'utp', 'stp'],
+    course: 'it-infrastructure',
+  },
+  {
+    id: 'it-servers',
+    src: '/images/card-it-servers.jpg',
+    name: 'Servers & hardware',
+    keys: ['server', 'rack', 'hardware', 'component', 'motherboard', 'cpu', 'ram', 'memory', 'storage', 'disk', 'drive', 'raid', 'backup', 'nas', 'boot', 'bios', 'form factor', 'spec', 'power', 'machine', 'upgrade', 'slot', 'memory', 'gb', 'ssd', 'hdd', 'virtuali', 'vm', 'container', 'hypervisor', 'proxmox', 'esxi', 'ubuntu', 'debian', 'linux'],
+    course: 'it-infrastructure',
+  },
+  {
+    id: 'it-desk',
+    src: '/images/card-it-desk.jpg',
+    name: 'Home lab & troubleshooting',
+    keys: ['router', 'switch', 'access point', 'modem', 'wifi', 'wi-fi', 'wireless', 'terminal', 'command', 'cli', 'prompt', 'troubleshoot', 'ping', 'ipconfig', 'ifconfig', 'diagnose', 'home lab', 'homelab', 'ssh', 'laptop', 'desktop', 'monitor', 'keyboard', 'help desk', 'helpdesk', 'ticket', 'support', 'fix', 'repair', 'os', 'operating system', 'windows', 'macos', 'file', 'folder', 'desktop', 'cmd', 'powershell', 'bash', 'shell', 'script', 'automation', 'command line'],
+    course: 'it-infrastructure',
+  },
+  {
+    id: 'it-cloud',
+    src: '/images/card-it-cloud.jpg',
+    name: 'Cloud & data centre',
+    keys: ['cloud', 'aws', 'azure', 'gcp', 'iaas', 'paas', 'saas', 'vpc', 'region', 'elastic', 'scale', 'hosting', 'provider', 'data centre', 'datacenter', 'server room', 'network', 'subnet', 'ip address', 'addressing', 'binary', 'dhcp', 'dns', 'packet', 'protocol', 'tcp', 'udp', 'port', 'routing', 'route', 'vlan', 'vpn', 'gateway', 'nat', 'encapsulation', 'osi', 'layer', 'bandwidth', 'latency', 'traffic', 'wireshark', 'capture', 'packet tracer'],
+    course: 'it-infrastructure',
+  },
+  {
+    id: 'it-security',
+    src: '/images/card-it-security.jpg',
+    name: 'Security & trust',
+    keys: ['security', 'firewall', 'privacy', 'encrypt', 'lock', 'hacker', 'phishing', 'password', 'permission', 'acl', 'trust', 'threat', 'vulnerability', 'malware', 'virus', 'risk', 'safe', 'protect', 'cia', 'authentication', 'mfa', 'identity', 'access', 'incident', 'zero trust', 'social engineering', 'attack', 'breach', 'audit', 'rule', 'default-deny', 'allow', 'deny', 'filter'],
+    course: 'it-infrastructure',
+  },
+  {
+    id: 'it-capstone',
+    src: '/images/card-it-capstone.jpg',
+    name: 'Design & the road ahead',
+    keys: ['topology', 'diagram', 'design', 'plan', 'office network', 'capstone', 'spec', 'blueprint', 'map', 'documentation', 'portfolio', 'interview', 'certification', 'cert', 'career', 'job', 'resume', 'checkpoint', 'exam', 'final', 'review', 'recap', 'olympiad', 'celebrat', 'graduat', 'achievement', 'done', 'complete', '90-day', 'roadmap', 'milestone', 'lab log', 'artefact', 'artifact', 'one-pager', 'budget', 'bill of materials'],
+    course: 'it-infrastructure',
+  },
+  // ——— Networking: Connecting with Purpose (course-tailored) ———
+  {
+    id: 'net-cafe',
+    src: '/images/card-net-cafe.jpg',
+    name: 'Real conversation',
+    keys: ['conversation', 'talk', 'coffee', 'chat', 'listen', 'question', 'friend', 'approach', 'small talk', 'warm', 'eye contact', 'smile', 'stranger', 'anxiety', 'spotlight', 'rejection', 'brave', 'courage', 'nervous', 'first step', 'quiet', 'introvert', 'shy', 'presence', 'rapport'],
+    course: 'networking',
+  },
+  {
+    id: 'net-event',
+    src: '/images/card-net-event.jpg',
+    name: 'The networking event',
+    keys: ['event', 'mixer', 'room', 'group', 'community', 'circle', 'crowd', 'attend', 'gather', 'meet', 'opportunity', 'visibility', 'reputation', 'follow up', 'follow-up', 'outreach', 'pitch', 'client', 'professional', 'industry', 'career', 'job', 'work', 'colleague', 'mentor', 'sponsor', 'introduction', 'introduct'],
+    course: 'networking',
+  },
+  {
+    id: 'net-intro',
+    src: '/images/card-net-intro.jpg',
+    name: 'The warm introduction',
+    keys: ['introduc', 'referral', 'connect', 'contact', 'handshake', 'trust', 'relationship', 'rapport', 'help', 'give', 'value', 'generous', 'reciprocity', 'ask', 'favor', 'favour', 'bridge', 'mention', 'recommend', 'vouch', 'contract', 'negotiat', 'rate', 'deal', 'renewal', 'usage', 'client', 'follow up'],
+    course: 'networking',
+  },
+  // ——— Psychology (course-tailored) ———
+  {
+    id: 'psy-journal',
+    src: '/images/card-psy-journal.jpg',
+    name: 'Journaling the mind',
+    keys: ['journal', 'write', 'reflect', 'memory', 'recall', 'forget', 'learn', 'study', 'attention', 'focus', 'encode', 'retrieve', 'note', 'habit', 'practice', 'daily', 'routine', 'growth', 'progress', 'week', 'streak'],
+    course: 'psychology',
+  },
+  {
+    id: 'psy-walk',
+    src: '/images/card-psy-walk.jpg',
+    name: 'The quiet walk',
+    keys: ['rest', 'calm', 'emotion', 'feel', 'mood', 'tired', 'battery', 'energy', 'stress', 'anxious', 'sad', 'happy', 'wellbeing', 'self-', 'confidence', 'regulate', 'pause', 'break', 'breath', 'quiet', 'slow', 'settle'],
+    course: 'psychology',
+  },
+  {
+    id: 'psy-mind',
+    src: '/images/card-psy-mind.jpg',
+    name: 'The thinking mind',
+    keys: ['psychology', 'mental', 'brain', 'cognitive', 'perception', 'aware', 'identity', 'motive', 'attitude', 'belief', 'bias', 'decision', 'think', 'mind', 'autopilot', 'automatic', 'conscious', 'pattern', 'behaviour', 'behavior', 'mindset', 'inner', 'intelligence', 'iq', 'smart'],
+    course: 'psychology',
+  },
+  // ——— Communication (course-tailored) ———
+  {
+    id: 'com-group',
+    src: '/images/card-com-group.jpg',
+    name: 'Speaking to the room',
+    keys: ['meeting', 'team', 'group', 'roundtable', 'workplace', 'office', 'colleague', 'explain', 'teach', 'training', 'workshop', 'seminar', 'class', 'presentation', 'slide', 'briefing', 'facilitat', 'whiteboard', 'jargon', 'concise', 'clarity', 'clear', 'simple', 'rambling', 'point', 'structure', 'agenda', 'update', 'email', 'write'],
+    course: 'communication',
+  },
+  {
+    id: 'com-listen',
+    src: '/images/card-com-listen.jpg',
+    name: 'The deep listen',
+    keys: ['listen', 'active listening', 'empathy', 'conversation', 'talk', 'rapport', 'question', 'pause', 'silence', 'interrupt', 'feedback', 'respond', 'understand', 'attention', 'hearing', 'tone', 'nonverbal', 'body language', 'eye contact', 'conflict', 'difficult', 'assertive', 'say no', 'boundary', 'disagree', 'criticism', 'repair', 'misunderstand', 'feel', 'emotion'],
+    course: 'communication',
+  },
+  {
+    id: 'com-stage',
+    src: '/images/card-com-stage.jpg',
+    name: 'The bigger room',
+    keys: ['stage', 'audience', 'keynote', 'speech', 'public speaking', 'present', 'spotlight', 'mic', 'microphone', 'podium', 'conference', 'storytelling', 'story', 'narrative', 'voice', 'projection', 'confidence', 'fear', 'anxiety', 'panic', 'improv', 'impromptu', 'camera', 'virtual', 'video call', 'presence', 'charisma', 'warm-up', 'warm up', 'breath'],
+    course: 'communication',
+  },
+  // ——— Voiceover (course-tailored) ———
+  {
+    id: 'vo-mic',
+    src: '/images/card-vo-mic.jpg',
+    name: 'In the booth',
+    keys: ['voice', 'mic', 'microphone', 'booth', 'vocal', 'warm-up', 'warm up', 'breath', 'breathing', 'diaphragm', 'resonance', 'pitch', 'tone', 'articulation', 'plosive', 'twister', 'tongue', 'read', 'script', 'voiceover', 'narrat', 'record', 'demo', 'character', 'announcer', 'conversational', 'natural', 'pace', 'whisper', 'energy', 'acting', 'audition', 'genre', 'ads', 'animation', 'audiobook', 'e-learning', 'dubbing'],
+    course: 'voiceover',
+  },
+  {
+    id: 'vo-engineer',
+    src: '/images/card-vo-engineer.jpg',
+    name: 'The studio chain',
+    keys: ['studio', 'edit', 'editing', 'export', 'file', 'engineer', 'master', 'mix', 'chain', 'noise', 'level', 'gain', 'punch', 'compress', 'eq', 'audacity', 'daw', 'reaper', 'spec', 'sample rate', 'bit depth', 'wav', 'mp3', 'wave', 'waveform', 'acoustic', 'treatment', 'pop filter', 'shock', 'interface', 'headphone', 'monitor', 'usb', 'xlr', 'setup', 'home studio', 'remote', 'directed session', 'quality', 'denoise', 'room', 'clip', 'peak'],
+    course: 'voiceover',
+  },
+  {
+    id: 'vo-script',
+    src: '/images/card-vo-script.jpg',
+    name: 'The script & the read',
+    keys: ['script', 'cold read', 'sight', 'mark', 'pacing', 'emphasis', 'word', 'copy', 'pronunciation', 'dialect', 'accent', 'story', 'chapter', 'pfh', 'direct', 'note', 'direction', 'slate', 'take', 'session', 'performance', 'emotion', 'dynamic', 'range', 'interpret', 'subtext', 'intention', 'beat', 'pause', 'comma', 'ellipsis'],
+    course: 'voiceover',
+  },
+  // ——— Voiceover Advanced (course-tailored) ———
+  {
+    id: 'va-session',
+    src: '/images/card-va-session.jpg',
+    name: 'The professional session',
+    keys: ['premium', 'professional', 'broadcast', 'radio', 'imaging', 'promo', 'trailer', 'game', 'localization', 'dub', 'series', 'studio session', 'directed session', 'client session', 'signature', 'brand', 'niche', 'masterclass', 'polish', 'refine', 'consistency', 'stamina', 'vocal health', 'maintenance', 'union', 'roster', 'agent', 'callback', 'booking', 'repeat'],
+    course: 'voiceover-advanced',
+  },
+  {
+    id: 'va-perform',
+    src: '/images/card-va-perform.jpg',
+    name: 'The performance edge',
+    keys: ['perform', 'performance', 'character', 'emotion', 'dynamic', 'acting', 'audition', 'cold read', 'impression', 'video game', 'protagonist', 'animation', 'cartoon', 'documentary', 'medical', 'technical', 'pronunciation', 'range', 'improv', 'scene', 'partner', 'chemistry', 'direction', 'note', 'take', 'slate', 'callback', 'booked', 'win', 'growth', 'edge', 'craft'],
+    course: 'voiceover-advanced',
+  },
 ];
 
 /** Course-level imagery bias — keeps cards on-theme when the wording is generic. */
 const COURSE_BIAS: Record<string, string[]> = {
-  psychology: ['mind', 'feelings', 'reflection', 'habits'],
-  communication: ['stage', 'conversation'],
-  networking: ['network', 'conversation'],
-  voiceover: ['voice', 'studio'],
-  'voiceover-advanced': ['voice', 'studio', 'money'],
-  'it-infrastructure': ['learning', 'growth', 'network', 'money'],
+  psychology: ['psy-journal', 'psy-walk', 'psy-mind'],
+  communication: ['com-group', 'com-listen', 'com-stage'],
+  networking: ['net-cafe', 'net-event', 'net-intro'],
+  voiceover: ['vo-mic', 'vo-engineer', 'vo-script'],
+  'voiceover-advanced': ['va-session', 'va-perform'],
+  'it-infrastructure': ['it-cables', 'it-servers', 'it-desk', 'it-cloud', 'it-security', 'it-capstone'],
   finance: ['money', 'growth'],
 };
 
-/** Best-matching photo for the current card wording (default: reflection). */
+/**
+ * Best-matching photo for the current card wording.
+ * Courses with their own tailored images ALWAYS default within that set —
+ * the downloaded excerpt stays on-theme for the course; the general pool
+ * remains available for manual picks.
+ */
 function suggestPhotoId(text: string, concept?: string, course?: string): string {
   const hay = `${text} ${concept ?? ''}`.toLowerCase();
+  const owned = PHOTOS.filter((p) => p.course === course);
+  if (course && owned.length) {
+    let best = owned[0];
+    let bestScore = 0;
+    for (const p of owned) {
+      const score = p.keys.reduce((n, k) => n + (hay.includes(k) ? 1 : 0), 0);
+      if (score > bestScore) {
+        bestScore = score;
+        best = p;
+      }
+    }
+    return best.id;
+  }
   const bias = new Set(COURSE_BIAS[course ?? ''] ?? []);
   let best = 'reflection';
   let bestScore = 0;
@@ -234,6 +407,9 @@ export function HookCardEditor({
 
   const preset = MINIMALIST_PRESETS.find((p) => p.id === presetId) ?? MINIMALIST_PRESETS[0];
   const photo = PHOTOS.find((p) => p.id === photoId) ?? PHOTOS[0];
+  // course-tailored set first; the general pool stays available below it
+  const ownedPhotos = PHOTOS.filter((p) => p.course === course);
+  const generalPhotos = PHOTOS.filter((p) => !p.course);
   const isInteractive = style === 'interactive';
   const fg = isInteractive ? '#FFFFFF' : preset.fg;
   const sub = isInteractive ? 'rgba(255,255,255,0.75)' : preset.sub;
@@ -388,10 +564,37 @@ export function HookCardEditor({
         ) : (
           <>
             <h4 className="t-label mt-6" style={{ color: 'var(--muted)' }}>
-              Photo
+              {ownedPhotos.length ? 'Photo — for this course' : 'Photo'}
             </h4>
+            {ownedPhotos.length > 0 && (
+              <div className="mt-2 grid grid-cols-3 gap-2">
+                {ownedPhotos.map((p) => (
+                  <button
+                    key={p.id}
+                    onClick={() => {
+                      setPhotoId(p.id);
+                      setPhotoTouched(true);
+                    }}
+                    aria-label={p.name}
+                    title={p.name}
+                    className="h-11 overflow-hidden rounded-[10px] border tr-micro"
+                    style={{
+                      borderColor: photoId === p.id ? 'var(--primary)' : 'var(--line)',
+                      boxShadow: photoId === p.id ? '0 0 0 2px var(--primary)' : 'none',
+                    }}
+                  >
+                    <img src={p.src} alt="" className="h-full w-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
+            {ownedPhotos.length > 0 && (
+              <h4 className="t-label mt-4" style={{ color: 'var(--muted)' }}>
+                General images
+              </h4>
+            )}
             <div className="mt-2 grid grid-cols-3 gap-2">
-              {PHOTOS.map((p) => (
+              {generalPhotos.map((p) => (
                 <button
                   key={p.id}
                   onClick={() => {

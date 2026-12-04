@@ -108,11 +108,11 @@ export const itInfraWeek4: Lesson[] = [
       question: 'Can you tell the learn/forward/flood story at speed yet?',
       posts: {
         reflective:
-          'Day 22 of Uneek Academy’s Zero to IT-Ready: how switches work — the MAC table learned from source addresses, forward-or-flood delivery, and the loop danger (layer 2 has no stop-watch). The intern-and-the-cable story is permanent now. Wired traffic is private because the switch delivers one door at a time.',
+          'Day 22 of Uneek Academy’s Zero to IT-Ready: how switches work — the MAC table learned from source addresses, forward-or-flood delivery, and the loop danger (layer 2 has no stop-watch). The intern-and-the-cable story is permanent now. Wired traffic is private because the switch delivers one door at a time. The drill I ran: The switch story aloud: a frame arrives → switch reads the SOURCE mac and learns the. Names matter: The MAC table, Learning & forwarding, Broadcast & the loop danger are working words now, not just definitions. Can you tell the learn/forward/flood story at speed yet?',
         direct:
-          'Day 22 of Uneek Academy’s IT course: switching. Learn (source mac → port), forward (known destination), flood (unknown). Private local delivery in milliseconds, zero config. And never plug both ends of a cable into the same switch — Spanning Tree exists because someone did.',
+          'Day 22 of Uneek Academy’s IT course: switching. Learn (source mac → port), forward (known destination), flood (unknown). Private local delivery in milliseconds, zero config. And never plug both ends of a cable into the same switch — Spanning Tree exists because someone did. The outcome is concrete — explain how a switch learns which device is on which port — and why that makes local traffic fast and private. If you remember one line: The quietest hero: it learns who lives where and delivers one door at a time. Can you tell the learn/forward/flood story at speed yet?',
         story:
-          'An intern plugged both ends of a cable into the same switch “for redundancy”. Day 22 of Uneek Academy’s Zero to IT-Ready course. The LAN collapsed in seconds — layer 2 has no stop-watch. “Redundancy has a protocol,” said the senior. Its name is Spanning Tree.',
+          'An intern plugged both ends of a cable into the same switch “for redundancy”. Day 22 of Uneek Academy’s Zero to IT-Ready course. The LAN collapsed in seconds — layer 2 has no stop-watch. “Redundancy has a protocol,” said the senior. Its name is Spanning Tree. The outcome is concrete — explain how a switch learns which device is on which port — and why that makes local traffic fast and private. Today’s working words: The MAC table, Learning & forwarding, Broadcast & the loop danger — used, not just defined. Can you tell the learn/forward/flood story at speed yet?',
       },
     },
   },
@@ -224,11 +224,11 @@ export const itInfraWeek4: Lesson[] = [
       question: 'What are your three rooms — and what goes in each?',
       posts: {
         reflective:
-          'Day 23 of Uneek Academy’s Zero to IT-Ready: VLANs — one switch, many rooms. Access ports vs trunks (802.1Q tags), inter-VLAN routing through the router, and design by purpose. Drew my three rooms: Family, Guest, IoT. The guest-and-the-till story: the wall was invisible; its absence was almost very visible.',
+          'Day 23 of Uneek Academy’s Zero to IT-Ready: VLANs — one switch, many rooms. Access ports vs trunks (802.1Q tags), inter-VLAN routing through the router, and design by purpose. Drew my three rooms: Family, Guest, IoT. The guest-and-the-till story: the wall was invisible; its absence was almost very visible. Today’s promise, kept: explain what a VLAN is — one physical switch behaving as several separated networks — and what a trunk does. Today’s hands-on: The three-room plan for YOUR world: label home devices into VLANs on paper. What are your three rooms — and what goes in each?',
         direct:
-          'Day 23 of Uneek Academy’s IT course: VLANs and trunking. Software walls on shared hardware — staff, guests, cameras in separate rooms; tagged trunks between switches; the router as the only door between rooms. VLANs = security, containment, policy.',
+          'Day 23 of Uneek Academy’s IT course: VLANs and trunking. Software walls on shared hardware — staff, guests, cameras in separate rooms; tagged trunks between switches; the router as the only door between rooms. VLANs = security, containment, policy. What I can now do after today: explain what a VLAN is — one physical switch behaving as several separated networks — and what a trunk does. Today’s working words: VLANs, Trunking & tagging, VLAN design — used, not just defined. The short version: One switch can be many rooms. What are your three rooms — and what goes in each?',
         story:
-          'A café ran guest Wi-Fi and the card till on one flat network. Day 23 of Uneek Academy’s Zero to IT-Ready course. An audit found the till reachable from the guest VLAN. Two VLANs and one router rule later, the invisible wall existed. Almost-breaches teach best.',
+          'A café ran guest Wi-Fi and the card till on one flat network. Day 23 of Uneek Academy’s Zero to IT-Ready course. An audit found the till reachable from the guest VLAN. Two VLANs and one router rule later, the invisible wall existed. Almost-breaches teach best. The outcome is concrete — explain what a VLAN is — one physical switch behaving as several separated networks — and what a trunk does. The drill I ran: The three-room plan for YOUR world: label home devices into VLANs on paper. What are your three rooms — and what goes in each?',
       },
     },
   },
@@ -346,11 +346,11 @@ export const itInfraWeek4: Lesson[] = [
       question: 'What is your one-liner for switch vs router?',
       posts: {
         reflective:
-          'Day 24 of Uneek Academy’s Zero to IT-Ready: routing — tables (network → next hop, longest match), static and default routes, and WAN/VPN as a private road through public land. The route-reading drill made tables readable. The missing-road story: networking is a two-way conversation — plan both directions.',
+          'Day 24 of Uneek Academy’s Zero to IT-Ready: routing — tables (network → next hop, longest match), static and default routes, and WAN/VPN as a private road through public land. The route-reading drill made tables readable. The missing-road story: networking is a two-way conversation — plan both directions. The outcome is concrete — read a simple routing table entry and say how two offices connect — and what a VPN does about the distance. The day’s vocabulary, now mine to use: Routing tables, Static & default routes, WAN & VPN overview. What is your one-liner for switch vs router?',
         direct:
-          'Day 24 of Uneek Academy’s IT course: routers and routing. Static routes hand-written, dynamic learned, default the door out — and a routing table is just a list of roads. Switches look at names; routers look at addresses.',
+          'Day 24 of Uneek Academy’s IT course: routers and routing. Static routes hand-written, dynamic learned, default the door out — and a routing table is just a list of roads. Switches look at names; routers look at addresses. What I can now do after today: read a simple routing table entry and say how two offices connect — and what a VPN does about the distance. The mission today: Route-reading drill: from the table “192.168.2.0/24 via 10.0.0.2 · 0.0.0.0/0 via 10.0.0.1”, say aloud where a packet to 192.168.2.5 goes, and where one to 8.8.8.8 goes. What is your one-liner for switch vs router?',
         story:
-          'Two offices linked fine — except one app timed out in one direction only. No route back. Day 24 of Uneek Academy’s Zero to IT-Ready course. One static line fixed it. Networking is a two-way conversation — both directions need roads.',
+          'Two offices linked fine — except one app timed out in one direction only. No route back. Day 24 of Uneek Academy’s Zero to IT-Ready course. One static line fixed it. Networking is a two-way conversation — both directions need roads. The skill added today: read a simple routing table entry and say how two offices connect — and what a VPN does about the distance. Today’s hands-on: Route-reading drill: from the table “192.168.2.0/24 via 10.0.0.2 · 0.0.0.0/0 via 10.0.0.1”, say aloud where a packet to 192.168.2.5 goes, and where one to 8.8.8.8 goes. What is your one-liner for switch vs router?',
       },
     },
   },
@@ -451,11 +451,11 @@ export const itInfraWeek4: Lesson[] = [
       question: 'Which VLAN scenario taught you the most?',
       posts: {
         reflective:
-          'Day 25 of Uneek Academy’s Zero to IT-Ready: VLAN scenarios (ten plans, each with a spoken why) and routing-table drills (longest match at three-second speed). The two-office lab plan is drawn with BOTH directions of every static route — lesson learned from the missing-road story. Design is not the drawing; it is the reason.',
+          'Day 25 of Uneek Academy’s Zero to IT-Ready: VLAN scenarios (ten plans, each with a spoken why) and routing-table drills (longest match at three-second speed). The two-office lab plan is drawn with BOTH directions of every static route — lesson learned from the missing-road story. Design is not the drawing; it is the reason. Today’s territory, mapped: The week’s two big ideas under drill conditions: assign VLANs like an engineer and read routing tables like a sat-nav. The drill I ran: The “why” rule: every VLAN and every route line gets a spoken reason. Which VLAN scenario taught you the most?',
         direct:
-          'Day 25 of Uneek Academy’s IT course: practice day — VLAN planning and routing-table reading under drill conditions. Tomorrow I build the two-office network in Packet Tracer from today’s sheet. The whiteboard test is now imaginable.',
+          'Day 25 of Uneek Academy’s IT course: practice day — VLAN planning and routing-table reading under drill conditions. Tomorrow I build the two-office network in Packet Tracer from today’s sheet. The whiteboard test is now imaginable. Today’s territory, mapped: The week’s two big ideas under drill conditions: assign VLANs like an engineer and read routing tables like a sat-nav. The mission today: The “why” rule: every VLAN and every route line gets a spoken reason. Today’s working words: VLAN assignment, Table reading, Design reasoning — used, not just defined. Which VLAN scenario taught you the most?',
         story:
-          'A junior network interview was one whiteboard: two offices, three VLANs each. Day 25 of Uneek Academy’s Zero to IT-Ready course. The candidate who had drilled today’s scenarios filled the board in ten minutes. Not the most experienced — the most practised.',
+          'A junior network interview was one whiteboard: two offices, three VLANs each. Day 25 of Uneek Academy’s Zero to IT-Ready course. The candidate who had drilled today’s scenarios filled the board in ten minutes. Not the most experienced — the most practised. Today’s territory, mapped: The week’s two big ideas under drill conditions: assign VLANs like an engineer and read routing tables like a sat-nav. The drill I ran: The “why” rule: every VLAN and every route line gets a spoken reason. If you remember one line: Rooms assigned, roads read, reasons spoken. Which VLAN scenario taught you the most?',
       },
     },
   },
@@ -551,11 +551,11 @@ export const itInfraWeek4: Lesson[] = [
       question: 'What broke in your build — and what taught you to look at the return path?',
       posts: {
         reflective:
-          'Lab day at Uneek Academy’s Zero to IT-Ready: two branch offices in Packet Tracer — department VLANs, routers linked, static routes BOTH ways, and end-to-end pings logged. My bug: the missing return route (one-way conversations look exactly like “the network is down”). Portfolio artefact #4: the design page. This is what job ads call “a small company network”.',
+          'Lab day at Uneek Academy’s Zero to IT-Ready: two branch offices in Packet Tracer — department VLANs, routers linked, static routes BOTH ways, and end-to-end pings logged. My bug: the missing return route (one-way conversations look exactly like “the network is down”). Portfolio artefact #4: the design page. This is what job ads call “a small company network”. What today covered, in one line: The build: two offices, department VLANs, a link between them, static routes both ways — and a full connectivity test. What broke in your build — and what taught you to look at the return path?',
         direct:
-          'Built a two-office network today: VLANs, static routes in both directions, full ping verification — in Cisco Packet Tracer, free. Uneek Academy’s Zero to IT-Ready, week 4. The topology is dated, logged, and portfolio-ready.',
+          'Built a two-office network today: VLANs, static routes in both directions, full ping verification — in Cisco Packet Tracer, free. Uneek Academy’s Zero to IT-Ready, week 4. The topology is dated, logged, and portfolio-ready. Today’s task, if you are following along: Narrate as you build: “VLAN 10 tag on the trunk, static route out of s0/0/0…”. The day’s vocabulary, now mine to use: Multi-site topology, Static routes in practice, End-to-end testing. The short version: Today the lab grows up — two offices, roads between them. What broke in your build — and what taught you to look at the return path?',
         story:
-          'A career-changer’s interview packet: home map, IP plan, two-office design — three pages. “Walk me through this,” the manager said. Day 26 of Uneek Academy’s Zero to IT-Ready course. The interview became a design conversation they had rehearsed. My page exists as of today.',
+          'A career-changer’s interview packet: home map, IP plan, two-office design — three pages. “Walk me through this,” the manager said. Day 26 of Uneek Academy’s Zero to IT-Ready course. The interview became a design conversation they had rehearsed. My page exists as of today. Today’s territory, mapped: The build: two offices, department VLANs, a link between them, static routes both ways — and a full connectivity test. My try-on: Narrate as you build: “VLAN 10 tag on the trunk, static route out of s0/0/0…”. What broke in your build — and what taught you to look at the return path?',
       },
     },
   },
@@ -651,11 +651,11 @@ export const itInfraWeek4: Lesson[] = [
       question: 'Which hop name took you longest to recall under the clock?',
       posts: {
         reflective:
-          'Game day, week 4 of Uneek Academy’s Zero to IT-Ready: route-the-packet races (every hop named — “learn, forward, translate”), VLAN sorting, and 90-second design duels. The naming rule trained the path backwards — exactly how faults will be traced. The duel-that-beat-the-CV story: hands remember what CVs cannot say.',
+          'Game day, week 4 of Uneek Academy’s Zero to IT-Ready: route-the-packet races (every hop named — “learn, forward, translate”), VLAN sorting, and 90-second design duels. The naming rule trained the path backwards — exactly how faults will be traced. The duel-that-beat-the-CV story: hands remember what CVs cannot say. The ground covered today: The month’s building skills at game speed: hop-by-hop packet races, VLAN sorting, and a timed design duel. Today’s hands-on: Game rule: every hop must be NAMED (layer, device, or verb — “learn”, “forward”, “translate”). Which hop name took you longest to recall under the clock?',
         direct:
-          'Day 27 of Uneek Academy’s IT course: game day. Packet races across a topology, VLAN sorts, timed design duels. Troubleshooting is knowing where the packet should be — so we race it until the path is reflex.',
+          'Day 27 of Uneek Academy’s IT course: game day. Packet races across a topology, VLAN sorts, timed design duels. Troubleshooting is knowing where the packet should be — so we race it until the path is reflex. The ground covered today: The month’s building skills at game speed: hop-by-hop packet races, VLAN sorting, and a timed design duel. Names matter: Path reflexes, Design under time, Vocabulary at speed are working words now, not just definitions. If you remember one line: Packet races and design duels — where reflexes are forged. Which hop name took you longest to recall under the clock?',
         story:
-          'At a study group’s game night, the design duel winner had no IT job history. Day 27 of Uneek Academy’s Zero to IT-Ready course. Three months later, the same 90-second sketch on an interview whiteboard won the role. Their hands remembered everything the game drilled.',
+          'At a study group’s game night, the design duel winner had no IT job history. Day 27 of Uneek Academy’s Zero to IT-Ready course. Three months later, the same 90-second sketch on an interview whiteboard won the role. Their hands remembered everything the game drilled. Today’s hands-on: Game rule: every hop must be NAMED (layer, device, or verb — “learn”, “forward”, “translate”). Names matter: Path reflexes, Design under time, Vocabulary at speed are working words now, not just definitions. The short version: Packet races and design duels — where reflexes are forged. Which hop name took you longest to recall under the clock?',
       },
     },
   },
@@ -756,11 +756,11 @@ export const itInfraWeek4: Lesson[] = [
       question: 'What is your one confusing thing heading into servers week?',
       posts: {
         reflective:
-          'Week 4 recap (Uneek Academy’s Zero to IT-Ready): switching, VLANs, routing, VPNs, and the two-office build with end-to-end proof. Three-minute teach-back to my sister: rooms, trunks, routers, return paths. Halfway through the Core track — and the network is no longer something I use; it is something I make.',
+          'Week 4 recap (Uneek Academy’s Zero to IT-Ready): switching, VLANs, routing, VPNs, and the two-office build with end-to-end proof. Three-minute teach-back to my sister: rooms, trunks, routers, return paths. Halfway through the Core track — and the network is no longer something I use; it is something I make. My try-on: The halfway teach-back: explain to someone how a message gets from one office to another — rooms, trunks, routers, routes. Today’s working words: Week 4 synthesis — used, not just defined. If you remember one line: Four weeks ago network was a word. What is your one confusing thing heading into servers week?',
         direct:
-          'Week 4 done (Zero to IT-Ready, Uneek Academy): building networks. MAC tables, VLAN walls, routing tables, static routes both ways — built and tested a two-office topology in Packet Tracer. Week 5: Linux, servers, and the machines behind the services.',
+          'Week 4 done (Zero to IT-Ready, Uneek Academy): building networks. MAC tables, VLAN walls, routing tables, static routes both ways — built and tested a two-office topology in Packet Tracer. Week 5: Linux, servers, and the machines behind the services. What today covered, in one line: Five ideas: switching, VLANs, routing, WAN/VPN, and the two-office build. The mission today: The halfway teach-back: explain to someone how a message gets from one office to another — rooms, trunks, routers, routes. Today’s working words: Week 4 synthesis — used, not just defined. What is your one confusing thing heading into servers week?',
         story:
-          'Tonight I explained how a message crosses between two offices — and watched it land. Week 4 of Uneek Academy’s Zero to IT-Ready course. Halfway through the Core track: I can build AND explain. That combination is the job.',
+          'Tonight I explained how a message crosses between two offices — and watched it land. Week 4 of Uneek Academy’s Zero to IT-Ready course. Halfway through the Core track: I can build AND explain. That combination is the job. What today covered, in one line: Five ideas: switching, VLANs, routing, WAN/VPN, and the two-office build. My try-on: The halfway teach-back: explain to someone how a message gets from one office to another — rooms, trunks, routers, routes. If you remember one line: Four weeks ago network was a word. What is your one confusing thing heading into servers week?',
       },
     },
   },

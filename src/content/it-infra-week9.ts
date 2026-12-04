@@ -108,11 +108,11 @@ export const itInfraWeek9: Lesson[] = [
       question: 'What repetitive task would YOU give to a script first?',
       posts: {
         reflective:
-          'Day 57 of Uneek Academy’s Zero to IT-Ready (Extension): PowerShell — cmdlets with verb-noun names, pipelines read like sentences, and objects flowing instead of text. The ninety-day cleanup story: three lines replacing an hour of clicking, then a team habit. My first one-liner drafts target my week-7 repetitive task.',
+          'Day 57 of Uneek Academy’s Zero to IT-Ready (Extension): PowerShell — cmdlets with verb-noun names, pipelines read like sentences, and objects flowing instead of text. The ninety-day cleanup story: three lines replacing an hour of clicking, then a team habit. My first one-liner drafts target my week-7 repetitive task. The skill added today: run cmdlets, read pipelines, and write a one-liner that answers a real help-desk question. Today’s working words: Cmdlets & pipelines, Objects, not text, The help desk one-liner — used, not just defined. What repetitive task would YOU give to a script first?',
         direct:
-          'Day 57 of Uneek Academy’s IT course: PowerShell fundamentals. Verb-noun cmdlets, pipelines as sentences, objects with properties. The help desk’s superpower: recognising the one-liner inside the ticket.',
+          'Day 57 of Uneek Academy’s IT course: PowerShell fundamentals. Verb-noun cmdlets, pipelines as sentences, objects with properties. The help desk’s superpower: recognising the one-liner inside the ticket. The outcome is concrete — run cmdlets, read pipelines, and write a one-liner that answers a real help-desk question. Do this today: The pipeline read aloud: Get-Service | Where-Object {$_.Status -eq “Running”} | Select-Object Name. Today’s working words: Cmdlets & pipelines, Objects, not text, The help desk one-liner — used, not just defined. The short version: The questions you answered by hand — answered by scripts. What repetitive task would YOU give to a script first?',
         story:
-          'A help-desk analyst scripted the weekly dormant-account check — three lines where an hour of clicking used to live. Day 57 of Uneek Academy’s Zero to IT-Ready course. The hour became the lesson they taught the desk. Automation compounds.',
+          'A help-desk analyst scripted the weekly dormant-account check — three lines where an hour of clicking used to live. Day 57 of Uneek Academy’s Zero to IT-Ready course. The hour became the lesson they taught the desk. Automation compounds. Today’s promise, kept: run cmdlets, read pipelines, and write a one-liner that answers a real help-desk question. Names matter: Cmdlets & pipelines, Objects, not text, The help desk one-liner are working words now, not just definitions. If you remember one line: The questions you answered by hand — answered by scripts. What repetitive task would YOU give to a script first?',
       },
     },
   },
@@ -219,11 +219,11 @@ export const itInfraWeek9: Lesson[] = [
       question: 'PowerShell or Bash — which reads more naturally to you, and why?',
       posts: {
         reflective:
-          'Day 58 of Uneek Academy’s Zero to IT-Ready: Bash scripting — the shebang, variables, loops, and the three shapes that cover most beginner scripts. The server-report script = week 5’s five checks, automated. The 3 a.m. story: “Good script.” — two words, one career.',
+          'Day 58 of Uneek Academy’s Zero to IT-Ready: Bash scripting — the shebang, variables, loops, and the three shapes that cover most beginner scripts. The server-report script = week 5’s five checks, automated. The 3 a.m. story: “Good script.” — two words, one career. The skill added today: read a simple Bash script, explain variables and loops, and write a script that reports on a Linux server. Today’s hands-on: The anatomy read: for a five-line Bash script, name the shebang, the variable, the command, the output line. PowerShell or Bash — which reads more naturally to you, and why?',
         direct:
-          'Day 58 of Uneek Academy’s IT course: Bash basics. Shebang, variables, for-loops, conditionals — and the classic first project: a server health-report script. Linux runs the internet; its scripts run Linux.',
+          'Day 58 of Uneek Academy’s IT course: Bash basics. Shebang, variables, for-loops, conditionals — and the classic first project: a server health-report script. Linux runs the internet; its scripts run Linux. Today’s task, if you are following along: The anatomy read: for a five-line Bash script, name the shebang, the variable, the command, the output line. Names matter: Scripts & shebang, Variables & loops, The server report script are working words now, not just definitions. If you remember one line: Linux runs the internet; Bash runs Linux. PowerShell or Bash — which reads more naturally to you, and why?',
         story:
-          'A junior’s first Bash script mailed a disk warning at 80%. Six months later it arrived at 3 a.m., before users noticed. Day 58 of Uneek Academy’s Zero to IT-Ready course. The on-call senior replied: “Good script.” Small automations protect real systems.',
+          'A junior’s first Bash script mailed a disk warning at 80%. Six months later it arrived at 3 a.m., before users noticed. Day 58 of Uneek Academy’s Zero to IT-Ready course. The on-call senior replied: “Good script.” Small automations protect real systems. The skill added today: read a simple Bash script, explain variables and loops, and write a script that reports on a Linux server. The drill I ran: The anatomy read: for a five-line Bash script, name the shebang, the variable, the command, the output line. PowerShell or Bash — which reads more naturally to you, and why?',
       },
     },
   },
@@ -325,11 +325,11 @@ export const itInfraWeek9: Lesson[] = [
       question: 'Which line of your first Python read-aloud surprised you most?',
       posts: {
         reflective:
-          'Day 59 of Uneek Academy’s Zero to IT-Ready: Python for IT tasks — the first shelf (indentation, variables, loops, functions), why IT work is data work, and the reading rule: predict each line before running. The portfolio story: one readable script got the job. Readable beats clever.',
+          'Day 59 of Uneek Academy’s Zero to IT-Ready: Python for IT tasks — the first shelf (indentation, variables, loops, functions), why IT work is data work, and the reading rule: predict each line before running. The portfolio story: one readable script got the job. Readable beats clever. The outcome is concrete — read a Python script line by line and explain why Python is the IT generalist’s tool of choice. Today’s hands-on: The read-aloud rule: take a ten-line Python script and read each line in plain English before running it. Which line of your first Python read-aloud surprised you most?',
         direct:
-          'Day 59 of Uneek Academy’s IT course: Python first steps. Blocks by indentation, lists, functions — and the rule that dissolves code fear: read each line aloud before you run it. Python is the IT generalist’s tool of choice.',
+          'Day 59 of Uneek Academy’s IT course: Python first steps. Blocks by indentation, lists, functions — and the rule that dissolves code fear: read each line aloud before you run it. Python is the IT generalist’s tool of choice. The skill added today: read a Python script line by line and explain why Python is the IT generalist’s tool of choice. The day’s vocabulary, now mine to use: Python basics, Why Python for IT, Reading code. If you remember one line: Coding is instructions, read top to bottom. Which line of your first Python read-aloud surprised you most?',
         story:
-          'A candidate’s portfolio held one Python script: CSV in, “who lacks MFA?” out. “That script is our Tuesday,” the interviewer said. Day 59 of Uneek Academy’s Zero to IT-Ready course. Not elegant — read, run, useful.',
+          'A candidate’s portfolio held one Python script: CSV in, “who lacks MFA?” out. “That script is our Tuesday,” the interviewer said. Day 59 of Uneek Academy’s Zero to IT-Ready course. Not elegant — read, run, useful. The outcome is concrete — read a Python script line by line and explain why Python is the IT generalist’s tool of choice. Today’s hands-on: The read-aloud rule: take a ten-line Python script and read each line in plain English before running it. If you remember one line: Coding is instructions, read top to bottom. Which line of your first Python read-aloud surprised you most?',
       },
     },
   },
@@ -430,11 +430,11 @@ export const itInfraWeek9: Lesson[] = [
       question: 'Which mismatch taught you the most today?',
       posts: {
         reflective:
-          'Day 60 of Uneek Academy’s Zero to IT-Ready: the script-reading drill — six scripts annotated line by line, outputs predicted before running, 60-second explanations spoken. The reading group story: four learners, weekly, became literate — not developers. Literacy was the requirement.',
+          'Day 60 of Uneek Academy’s Zero to IT-Ready: the script-reading drill — six scripts annotated line by line, outputs predicted before running, 60-second explanations spoken. The reading group story: four learners, weekly, became literate — not developers. Literacy was the requirement. Today’s territory, mapped: The reading drill that dissolves code fear: scripts annotated line by line, predictions checked, and explanations spoken. The drill I ran: The 60-second explanation is the real skill: “this script lists locked accounts. The day’s vocabulary, now mine to use: Reading drill, Predict & verify, Explain aloud. Which mismatch taught you the most today?',
         direct:
-          'Day 60 of Uneek Academy’s IT course: practice day — read the script. Comment every line, predict the output, explain in 60 seconds. Code fear dissolves one protocol at a time.',
+          'Day 60 of Uneek Academy’s IT course: practice day — read the script. Comment every line, predict the output, explain in 60 seconds. Code fear dissolves one protocol at a time. Today’s territory, mapped: The reading drill that dissolves code fear: scripts annotated line by line, predictions checked, and explanations spoken. Today’s task, if you are following along: The 60-second explanation is the real skill: “this script lists locked accounts. The day’s vocabulary, now mine to use: Reading drill, Predict & verify, Explain aloud. If you remember one line: Read, predict, explain — the code-gym session. Which mismatch taught you the most today?',
         story:
-          'Four learners met weekly to read one script aloud — comment, predict, explain, rotate. Day 60 of Uneek Academy’s Zero to IT-Ready course. Within a month, job ads asking for “ability to read automation scripts” stopped scaring them.',
+          'Four learners met weekly to read one script aloud — comment, predict, explain, rotate. Day 60 of Uneek Academy’s Zero to IT-Ready course. Within a month, job ads asking for “ability to read automation scripts” stopped scaring them. The ground covered today: The reading drill that dissolves code fear: scripts annotated line by line, predictions checked, and explanations spoken. Today’s hands-on: The 60-second explanation is the real skill: “this script lists locked accounts. The day’s vocabulary, now mine to use: Reading drill, Predict & verify, Explain aloud. Which mismatch taught you the most today?',
       },
     },
   },
@@ -535,11 +535,11 @@ export const itInfraWeek9: Lesson[] = [
       question: 'Which script earns the top line of your portfolio — and why?',
       posts: {
         reflective:
-          'Day 61 of Uneek Academy’s Zero to IT-Ready: built two real IT scripts — a reachability checker (with exit codes, the CI-friendly shape) and a CSV users-from-file tool printing account plans. The idempotence check: run twice, survive both. The onboarding-Friday story: four minutes, third week, the script did the talking.',
+          'Day 61 of Uneek Academy’s Zero to IT-Ready: built two real IT scripts — a reachability checker (with exit codes, the CI-friendly shape) and a CSV users-from-file tool printing account plans. The idempotence check: run twice, survive both. The onboarding-Friday story: four minutes, third week, the script did the talking. What today covered, in one line: Two scripts that are Tuesdays at real jobs: a reachability checker and a user-creation tool from CSV. The day’s vocabulary, now mine to use: Reachability script, CSV user tool, Output that reports. Which script earns the top line of your portfolio — and why?',
         direct:
-          'Day 61 of Uneek Academy’s IT course: lab — two portfolio scripts. Reachability checker with proper exit codes; CSV-to-user-plan tool with derived usernames. Run-twice checked, output designed as reports. These are Tuesdays at real jobs.',
+          'Day 61 of Uneek Academy’s IT course: lab — two portfolio scripts. Reachability checker with proper exit codes; CSV-to-user-plan tool with derived usernames. Run-twice checked, output designed as reports. These are Tuesdays at real jobs. What today covered, in one line: Two scripts that are Tuesdays at real jobs: a reachability checker and a user-creation tool from CSV. Today’s task, if you are following along: The idempotence check: run each script twice. Names matter: Reachability script, CSV user tool, Output that reports are working words now, not just definitions. Which script earns the top line of your portfolio — and why?',
         story:
-          'HR’s onboarding CSV arrived Friday evening — twelve starters, one Monday. Day 61 of Uneek Academy’s Zero to IT-Ready course. The new starter’s script made account plans in four minutes. “The script did the talking.”',
+          'HR’s onboarding CSV arrived Friday evening — twelve starters, one Monday. Day 61 of Uneek Academy’s Zero to IT-Ready course. The new starter’s script made account plans in four minutes. “The script did the talking.” Today’s territory, mapped: Two scripts that are Tuesdays at real jobs: a reachability checker and a user-creation tool from CSV. My try-on: The idempotence check: run each script twice. The day’s vocabulary, now mine to use: Reachability script, CSV user tool, Output that reports. If you remember one line: Two scripts, two literal Tuesdays at real jobs. Which script earns the top line of your portfolio — and why?',
       },
     },
   },
@@ -640,11 +640,11 @@ export const itInfraWeek9: Lesson[] = [
       question: 'Which bug in the hunt would have cost YOU the most time in real life?',
       posts: {
         reflective:
-          'Game day, week 9 of Uneek Academy’s Zero to IT-Ready: bug hunt (five classic bugs, one-sentence diagnoses), output puzzles (the technical screen, rehearsed), and skeleton races (structure before syntax). The lunch-pair story: the game WAS the interview format. Play the test.',
+          'Game day, week 9 of Uneek Academy’s Zero to IT-Ready: bug hunt (five classic bugs, one-sentence diagnoses), output puzzles (the technical screen, rehearsed), and skeleton races (structure before syntax). The lunch-pair story: the game WAS the interview format. Play the test. Today’s hands-on: Bug-hunt scoring: the finder explains the bug in one sentence (“the test used = instead of -eq”) — diagnosis is the skill, not the fix. Names matter: Debug reflexes, Output puzzles, The skeleton race are working words now, not just definitions. Which bug in the hunt would have cost YOU the most time in real life?',
         direct:
-          'Day 62 of Uneek Academy’s IT course: scripting game day. Broken-script hunts, predict-the-output puzzles, and skeleton races. Interviews test reading and diagnosis — so we play those.',
+          'Day 62 of Uneek Academy’s IT course: scripting game day. Broken-script hunts, predict-the-output puzzles, and skeleton races. Interviews test reading and diagnosis — so we play those. The ground covered today: Scripting at game speed: broken scripts diagnosed, output puzzles solved, and the three-shape skeleton raced. The mission today: Bug-hunt scoring: the finder explains the bug in one sentence (“the test used = instead of -eq”) — diagnosis is the skill, not the fix. If you remember one line: Read, predict, diagnose — at lunch-break speed. Which bug in the hunt would have cost YOU the most time in real life?',
         story:
-          'A study pair played output puzzles over lunch for two weeks. Their first technical screen asked exactly that: “what does this script print?”. Day 62 of Uneek Academy’s Zero to IT-Ready course. They finished early. The game had been the interview.',
+          'A study pair played output puzzles over lunch for two weeks. Their first technical screen asked exactly that: “what does this script print?”. Day 62 of Uneek Academy’s Zero to IT-Ready course. They finished early. The game had been the interview. The drill I ran: Bug-hunt scoring: the finder explains the bug in one sentence (“the test used = instead of -eq”) — diagnosis is the skill, not the fix. Names matter: Debug reflexes, Output puzzles, The skeleton race are working words now, not just definitions. Which bug in the hunt would have cost YOU the most time in real life?',
       },
     },
   },
@@ -745,11 +745,11 @@ export const itInfraWeek9: Lesson[] = [
       question: 'What is your one confusing thing heading into the final week?',
       posts: {
         reflective:
-          'Week 9 recap (Uneek Academy’s Zero to IT-Ready, Extension): PowerShell pipelines, Bash’s three shapes, Python read-first, the comment-predict-explain protocol, and two real scripts — reachability and CSV users — commented and filed. “I could script that” is now a reflex. Automation is no longer a subject.',
+          'Week 9 recap (Uneek Academy’s Zero to IT-Ready, Extension): PowerShell pipelines, Bash’s three shapes, Python read-first, the comment-predict-explain protocol, and two real scripts — reachability and CSV users — commented and filed. “I could script that” is now a reflex. Automation is no longer a subject. Today’s territory, mapped: Five ideas: PowerShell pipelines, Bash’s three shapes, Python’s readability, the reading protocol, and two real scripts. The day’s vocabulary, now mine to use: Week 9 synthesis. If you remember one line: “I could script that” — the reflex is installed. What is your one confusing thing heading into the final week?',
         direct:
-          'Week 9 done (Zero to IT-Ready): scripting — PowerShell, Bash, Python; reading protocols; two portfolio scripts with exit codes and reports. Final week next: the capstone network, the interview path, and the IT Olympics.',
+          'Week 9 done (Zero to IT-Ready): scripting — PowerShell, Bash, Python; reading protocols; two portfolio scripts with exit codes and reports. Final week next: the capstone network, the interview path, and the IT Olympics. Today’s territory, mapped: Five ideas: PowerShell pipelines, Bash’s three shapes, Python’s readability, the reading protocol, and two real scripts. The mission today: Teach-back: explain to a friend what your reachability script does and why the exit code matters. If you remember one line: “I could script that” — the reflex is installed. What is your one confusing thing heading into the final week?',
         story:
-          'Teach-back day: explained my reachability script to a friend, including why the exit code matters. Week 9 of Uneek Academy’s Zero to IT-Ready course. She asked if I could script her inventory task. “I could script that” — and I meant it.',
+          'Teach-back day: explained my reachability script to a friend, including why the exit code matters. Week 9 of Uneek Academy’s Zero to IT-Ready course. She asked if I could script her inventory task. “I could script that” — and I meant it. Today’s territory, mapped: Five ideas: PowerShell pipelines, Bash’s three shapes, Python’s readability, the reading protocol, and two real scripts. My try-on: Teach-back: explain to a friend what your reachability script does and why the exit code matters. The day’s vocabulary, now mine to use: Week 9 synthesis. What is your one confusing thing heading into the final week?',
       },
     },
   },

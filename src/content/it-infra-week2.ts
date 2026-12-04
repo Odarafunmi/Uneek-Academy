@@ -109,11 +109,11 @@ export const itInfraWeek2: Lesson[] = [
       question: 'How many devices are on your home network map?',
       posts: {
         reflective:
-          'Day 8 of Uneek Academy’s Zero to IT-Ready: what a network is — the post office analogy (houses, addresses, roads, sorting offices), switches as local sorters, routers as the post office between towns, access points as Wi-Fi doors. Drew my home network map: 9 devices, one busy box. Portfolio artefact #1.',
+          'Day 8 of Uneek Academy’s Zero to IT-Ready: what a network is — the post office analogy (houses, addresses, roads, sorting offices), switches as local sorters, routers as the post office between towns, access points as Wi-Fi doors. Drew my home network map: 9 devices, one busy box. Portfolio artefact #1. The drill I ran: Map your home network on paper: the internet line in, the box (router), and every device around it. The day’s vocabulary, now mine to use: What a network is, Switches & routers, Access points & the edge. How many devices are on your home network map?',
         direct:
-          'Day 8 of Uneek Academy’s IT course: networking starts here. What a network is, and the cast — switch (local sorter), router (between networks), access point (Wi-Fi door), modem (talks to the ISP). The blinking-lights story: know which box does what before the emergency.',
+          'Day 8 of Uneek Academy’s IT course: networking starts here. What a network is, and the cast — switch (local sorter), router (between networks), access point (Wi-Fi door), modem (talks to the ISP). The blinking-lights story: know which box does what before the emergency. What I can now do after today: explain what a network is using a post-office analogy and name what switches, routers, and access points do. The mission today: Map your home network on paper: the internet line in, the box (router), and every device around it. How many devices are on your home network map?',
         story:
-          '“The network is down.” A new tech restarted software; the senior looked at one dead switch light — a cable kicked loose in meeting room 3. Day 8 of Uneek Academy’s Zero to IT-Ready course. The lights read like a sentence, once you know the cast.',
+          '“The network is down.” A new tech restarted software; the senior looked at one dead switch light — a cable kicked loose in meeting room 3. Day 8 of Uneek Academy’s Zero to IT-Ready course. The lights read like a sentence, once you know the cast. The outcome is concrete — explain what a network is using a post-office analogy and name what switches, routers, and access points do. My try-on: Map your home network on paper: the internet line in, the box (router), and every device around it. How many devices are on your home network map?',
       },
     },
   },
@@ -220,11 +220,11 @@ export const itInfraWeek2: Lesson[] = [
       question: 'Which layer is your home network’s weakest right now?',
       posts: {
         reflective:
-          'Day 9 of Uneek Academy’s Zero to IT-Ready: the seven-layer map — laid over yesterday’s boxes like labels on a city I already walked. TCP/IP as the working map, MAC addresses as hardware name-tags (found mine via ipconfig /all). The four-minute-map story: maps land after the territory. That is why we opened the box first.',
+          'Day 9 of Uneek Academy’s Zero to IT-Ready: the seven-layer map — laid over yesterday’s boxes like labels on a city I already walked. TCP/IP as the working map, MAC addresses as hardware name-tags (found mine via ipconfig /all). The four-minute-map story: maps land after the territory. That is why we opened the box first. The skill added today: put the seven-layer map on the cast you met yesterday and say what a MAC address is for. Today’s working words: The seven layers, TCP/IP in brief, MAC addresses — used, not just defined. Which layer is your home network’s weakest right now?',
         direct:
-          'Day 9 of Uneek Academy’s IT course: OSI, TCP/IP, Ethernet, and MAC addresses. Seven layers as a symptom map (“which layer is wrong?”), switches by MAC, routers by IP. Learned the map after the territory — it sticks.',
+          'Day 9 of Uneek Academy’s IT course: OSI, TCP/IP, Ethernet, and MAC addresses. Seven layers as a symptom map (“which layer is wrong?”), switches by MAC, routers by IP. Learned the map after the territory — it sticks. Today’s task, if you are following along: Say the seven layers from memory tonight (Physical, Data Link, Network, Transport, Session, Presentation, Application) — forwards once, backwards once. Names matter: The seven layers, TCP/IP in brief, MAC addresses are working words now, not just definitions. If you remember one line: Yesterday you met the boxes. Which layer is your home network’s weakest right now?',
         story:
-          'A learner watched the four-minute OSI video five times before it stopped being a list. Day 9 of Uneek Academy’s Zero to IT-Ready course. My trick: I already knew the boxes, so the layers were labels, not rules. Maps land after the territory.',
+          'A learner watched the four-minute OSI video five times before it stopped being a list. Day 9 of Uneek Academy’s Zero to IT-Ready course. My trick: I already knew the boxes, so the layers were labels, not rules. Maps land after the territory. What I can now do after today: put the seven-layer map on the cast you met yesterday and say what a MAC address is for. My try-on: Say the seven layers from memory tonight (Physical, Data Link, Network, Transport, Session, Presentation, Application) — forwards once, backwards once. Which layer is your home network’s weakest right now?',
       },
     },
   },
@@ -337,11 +337,11 @@ export const itInfraWeek2: Lesson[] = [
       question: 'What did the cable labels in your world actually say?',
       posts: {
         reflective:
-          'Day 10 of Uneek Academy’s Zero to IT-Ready: cabling and wireless — copper (CAT5e/6, RJ45) vs fibre (light, distance), and Wi-Fi as shared air. The cable ID walk found CAT5e behind my router. The 90-metre fault story: layer 1 does not announce itself — it makes everything else look unreliable.',
+          'Day 10 of Uneek Academy’s Zero to IT-Ready: cabling and wireless — copper (CAT5e/6, RJ45) vs fibre (light, distance), and Wi-Fi as shared air. The cable ID walk found CAT5e behind my router. The 90-metre fault story: layer 1 does not announce itself — it makes everything else look unreliable. The skill added today: tell copper from fibre, name the RJ45 connector and cable categories, and say why Wi-Fi is a shared road. Today’s working words: Copper & fibre, Connectors & categories, Wireless basics — used, not just defined. What did the cable labels in your world actually say?',
         direct:
-          'Day 10 of Uneek Academy’s IT course: the physical layer. Twisted pair and its categories, RJ45, fibre for distance, Wi-Fi’s shared road. Read the cable jacket, trust the tester, start at the bottom. This is where “the network is down” usually lives.',
+          'Day 10 of Uneek Academy’s IT course: the physical layer. Twisted pair and its categories, RJ45, fibre for distance, Wi-Fi’s shared road. Read the cable jacket, trust the tester, start at the bottom. This is where “the network is down” usually lives. The skill added today: tell copper from fibre, name the RJ45 connector and cable categories, and say why Wi-Fi is a shared road. Names matter: Copper & fibre, Connectors & categories, Wireless basics are working words now, not just definitions. The short version: Before the clever stuff: the wire. What did the cable labels in your world actually say?',
         story:
-          'An office ran 110 metres of copper over a fluorescent light to a far room. The link dropped constantly — nothing looked broken. Day 10 of Uneek Academy’s Zero to IT-Ready course. A cable tester told the truth: length and noise. The fix was fibre. Layer-1 faults are quiet like that.',
+          'An office ran 110 metres of copper over a fluorescent light to a far room. The link dropped constantly — nothing looked broken. Day 10 of Uneek Academy’s Zero to IT-Ready course. A cable tester told the truth: length and noise. The fix was fibre. Layer-1 faults are quiet like that. The skill added today: tell copper from fibre, name the RJ45 connector and cable categories, and say why Wi-Fi is a shared road. The day’s vocabulary, now mine to use: Copper & fibre, Connectors & categories, Wireless basics. What did the cable labels in your world actually say?',
       },
     },
   },
@@ -449,11 +449,11 @@ export const itInfraWeek2: Lesson[] = [
       question: 'Which port pair took you over two seconds?',
       posts: {
         reflective:
-          'Day 11 of Uneek Academy’s Zero to IT-Ready: ports and protocols by play — TCP (registered post) vs UDP (shout across the room), twenty doors of the internet matched at speed. The web-request walk-through now uses real words: address, door, language. The interview-that-was-only-ports story: consistent beats clever.',
+          'Day 11 of Uneek Academy’s Zero to IT-Ready: ports and protocols by play — TCP (registered post) vs UDP (shout across the room), twenty doors of the internet matched at speed. The web-request walk-through now uses real words: address, door, language. The interview-that-was-only-ports story: consistent beats clever. Today’s territory, mapped: The languages of the network — TCP vs UDP and the everyday ports — installed through matching drills rather than memorisation. My try-on: The 2-second rule applies to ports now: flash a number, name the service in two seconds. Which port pair took you over two seconds?',
         direct:
-          'Day 11 of Uneek Academy’s IT course: TCP, UDP, and the everyday ports — learned by matching drills. 22/53/80/443/25/3306… drilled to two-second recall. Why DNS uses UDP (speed, no handshake) is now part of my answer set.',
+          'Day 11 of Uneek Academy’s IT course: TCP, UDP, and the everyday ports — learned by matching drills. 22/53/80/443/25/3306… drilled to two-second recall. Why DNS uses UDP (speed, no handshake) is now part of my answer set. The ground covered today: The languages of the network — TCP vs UDP and the everyday ports — installed through matching drills rather than memorisation. Today’s working words: TCP vs UDP, Ports & doors, The everyday twenty — used, not just defined. The short version: If addresses are houses, protocols are languages and ports are doors. Which port pair took you over two seconds?',
         story:
-          'A first interview ran on three questions: HTTPS’s port, why DNS uses UDP, switch vs router. Day 11 of Uneek Academy’s Zero to IT-Ready course. The candidate had drilled the parade every morning for a week. The questions were not hard. The preparation was consistent.',
+          'A first interview ran on three questions: HTTPS’s port, why DNS uses UDP, switch vs router. Day 11 of Uneek Academy’s Zero to IT-Ready course. The candidate had drilled the parade every morning for a week. The questions were not hard. The preparation was consistent. My try-on: The 2-second rule applies to ports now: flash a number, name the service in two seconds. Names matter: TCP vs UDP, Ports & doors, The everyday twenty are working words now, not just definitions. The short version: If addresses are houses, protocols are languages and ports are doors. Which port pair took you over two seconds?',
       },
     },
   },
@@ -549,11 +549,11 @@ export const itInfraWeek2: Lesson[] = [
       question: 'What broke first in your lab — and how did you find it?',
       posts: {
         reflective:
-          'Day 12 of Uneek Academy’s Zero to IT-Ready: built my first network in Packet Tracer — router, switch, PCs, AP, straight-through cables, 192.168.1.x addressing, pings green. And simulation mode: watched the frame wrap and unwrap at each hop. Encapsulation is no longer a definition. The narrated lab (“MAC on the frame, IP on the packet”) installed the vocabulary in my hands.',
+          'Day 12 of Uneek Academy’s Zero to IT-Ready: built my first network in Packet Tracer — router, switch, PCs, AP, straight-through cables, 192.168.1.x addressing, pings green. And simulation mode: watched the frame wrap and unwrap at each hop. Encapsulation is no longer a definition. The narrated lab (“MAC on the frame, IP on the packet”) installed the vocabulary in my hands. What today covered, in one line: First simulator lab: build a home and small-office network in Cisco Packet Tracer and watch a request travel in simulation mode. What broke first in your lab — and how did you find it?',
         direct:
-          'Lab day at Uneek Academy: Cisco Packet Tracer — a home and small-office topology built, addressed, pinged, and watched in simulation mode. Free tool, real vocabulary, portfolio screenshot #2. The interview-with-a-laptop story is now imaginable.',
+          'Lab day at Uneek Academy: Cisco Packet Tracer — a home and small-office topology built, addressed, pinged, and watched in simulation mode. Free tool, real vocabulary, portfolio screenshot #2. The interview-with-a-laptop story is now imaginable. The ground covered today: First simulator lab: build a home and small-office network in Cisco Packet Tracer and watch a request travel in simulation mode. Do this today: While building, narrate each step with this week’s words: “straight-through cable to the switch, MAC on the frame, IP on the packet…”. What broke first in your lab — and how did you find it?',
         story:
-          'A candidate was asked “have you ever configured a network?”. They opened Packet Tracer and walked through their home topology — four minutes. Day 12 of Uneek Academy’s Zero to IT-Ready course. The interviewer stopped the quiz. Today I built the topology that could do the same.',
+          'A candidate was asked “have you ever configured a network?”. They opened Packet Tracer and walked through their home topology — four minutes. Day 12 of Uneek Academy’s Zero to IT-Ready course. The interviewer stopped the quiz. Today I built the topology that could do the same. The ground covered today: First simulator lab: build a home and small-office network in Cisco Packet Tracer and watch a request travel in simulation mode. Today’s working words: Packet Tracer, Topology building, Simulation mode — used, not just defined. What broke first in your lab — and how did you find it?',
       },
     },
   },
@@ -649,11 +649,11 @@ export const itInfraWeek2: Lesson[] = [
       question: 'Which game’s deck will you keep on the wall?',
       posts: {
         reflective:
-          'Game day, week 2 of Uneek Academy’s Zero to IT-Ready: OSI drag-and-drop (twenty cards, five seconds each), cable ID sketches, and the port parade at round 2 (123 NTP, 161 SNMP, 993 IMAPS…). The stalled-card rule — say the layer out loud — closed my gaps fastest. The two-second candidates are built in weeks like this.',
+          'Game day, week 2 of Uneek Academy’s Zero to IT-Ready: OSI drag-and-drop (twenty cards, five seconds each), cable ID sketches, and the port parade at round 2 (123 NTP, 161 SNMP, 993 IMAPS…). The stalled-card rule — say the layer out loud — closed my gaps fastest. The two-second candidates are built in weeks like this. What today covered, in one line: The three big vocabularies of the week in game form: OSI drag-and-drop, cable ID, and the port parade — timed. The day’s vocabulary, now mine to use: Layer reflexes, Physical ID, Port recall. Which game’s deck will you keep on the wall?',
         direct:
-          'Day 13 of Uneek Academy’s IT course: game day. Layers at five seconds, cables named fast, ports both directions under the clock. Interviews and incidents run on recognition speed — games train exactly that.',
+          'Day 13 of Uneek Academy’s IT course: game day. Layers at five seconds, cables named fast, ports both directions under the clock. Interviews and incidents run on recognition speed — games train exactly that. What today covered, in one line: The three big vocabularies of the week in game form: OSI drag-and-drop, cable ID, and the port parade — timed. The day’s vocabulary, now mine to use: Layer reflexes, Physical ID, Port recall. If you remember one line: Three vocabularies, one afternoon — by sunset they answer before you think. Which game’s deck will you keep on the wall?',
         story:
-          'A hiring manager flashed six port cards with a stopwatch beside them. Day 13 of Uneek Academy’s Zero to IT-Ready course. Today I ran the same game at home: three vocabularies, two rounds each. The job of the game is to make me the two-second candidate.',
+          'A hiring manager flashed six port cards with a stopwatch beside them. Day 13 of Uneek Academy’s Zero to IT-Ready course. Today I ran the same game at home: three vocabularies, two rounds each. The job of the game is to make me the two-second candidate. The drill I ran: Game rule: when a card stalls you, say its LAYER or CATEGORY out loud before moving on — the pause teaches the reflex. Names matter: Layer reflexes, Physical ID, Port recall are working words now, not just definitions. Which game’s deck will you keep on the wall?',
       },
     },
   },
@@ -754,11 +754,11 @@ export const itInfraWeek2: Lesson[] = [
       question: 'What is your one confusing thing heading into addressing week?',
       posts: {
         reflective:
-          'Week 2 recap (Uneek Academy’s Zero to IT-Ready): the postal system, the seven-layer map, cables and connectors, TCP/UDP and ports, and my first Packet Tracer build. Explained a message’s journey to my cousin — houses, roads, sorting offices, doors, languages — and she followed it. The network is no longer magic.',
+          'Week 2 recap (Uneek Academy’s Zero to IT-Ready): the postal system, the seven-layer map, cables and connectors, TCP/UDP and ports, and my first Packet Tracer build. Explained a message’s journey to my cousin — houses, roads, sorting offices, doors, languages — and she followed it. The network is no longer magic. Today’s hands-on: Final teach-back of the week: describe how a message travels from your laptop to a friend’s — houses, roads, sorting offices, doors, languages. The short version: Two weeks ago a network was a cloud icon. What is your one confusing thing heading into addressing week?',
         direct:
-          'Week 2 done (Zero to IT-Ready, Uneek Academy): networking fundamentals. Devices, models, cabling, protocols — plus a built topology in Packet Tracer. Week 3: IP addressing, subnetting, and DNS/DHCP/NAT. Checkpoint 1 at the end of it.',
+          'Week 2 done (Zero to IT-Ready, Uneek Academy): networking fundamentals. Devices, models, cabling, protocols — plus a built topology in Packet Tracer. Week 3: IP addressing, subnetting, and DNS/DHCP/NAT. Checkpoint 1 at the end of it. What today covered, in one line: Five ideas: what a network is, the maps, the cables, the languages, and your first built topology. Do this today: Final teach-back of the week: describe how a message travels from your laptop to a friend’s — houses, roads, sorting offices, doors, languages. What is your one confusing thing heading into addressing week?',
         story:
-          'Tonight I described how a message travels to my friend’s phone — and watched the “aha”. Week 2 of Uneek Academy’s Zero to IT-Ready course. The postal system is mine now. Next: addresses.',
+          'Tonight I described how a message travels to my friend’s phone — and watched the “aha”. Week 2 of Uneek Academy’s Zero to IT-Ready course. The postal system is mine now. Next: addresses. Today’s territory, mapped: Five ideas: what a network is, the maps, the cables, the languages, and your first built topology. My try-on: Final teach-back of the week: describe how a message travels from your laptop to a friend’s — houses, roads, sorting offices, doors, languages. The short version: Two weeks ago a network was a cloud icon. What is your one confusing thing heading into addressing week?',
       },
     },
   },

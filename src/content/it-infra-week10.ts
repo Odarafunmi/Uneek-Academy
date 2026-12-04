@@ -103,11 +103,11 @@ export const itInfraWeek10: Lesson[] = [
       question: 'What did the paper draft teach you that the tool could not?',
       posts: {
         reflective:
-          'Day 64 of Uneek Academy’s Zero to IT-Ready: the capstone opens on paper — a small-office topology with three departments, five subnets, a full IP plan, and a draw.io diagram with legend and title block. The interview-diagram story: the capstone IS the whiteboard answer. The standard: a stranger can read the plan at 2 a.m.',
+          'Day 64 of Uneek Academy’s Zero to IT-Ready: the capstone opens on paper — a small-office topology with three departments, five subnets, a full IP plan, and a draw.io diagram with legend and title block. The interview-diagram story: the capstone IS the whiteboard answer. The standard: a stranger can read the plan at 2 a.m. Today’s promise, kept: design a full small-office network on paper — topology, IP plan, and a clear diagram a stranger can read. If you remember one line: Real projects open on paper. What did the paper draft teach you that the tool could not?',
         direct:
-          'Day 64 of Uneek Academy’s IT course: capstone week begins. Small-office network design — topology, IP plan (DHCP vs static per subnet), and a professional diagram. Paper first, draw.io second.',
+          'Day 64 of Uneek Academy’s IT course: capstone week begins. Small-office network design — topology, IP plan (DHCP vs static per subnet), and a professional diagram. Paper first, draw.io second. Today’s promise, kept: design a full small-office network on paper — topology, IP plan, and a clear diagram a stranger can read. The mission today: Draw on paper FIRST (15 minutes), then redraw in draw.io (app.diagrams.net, free). Today’s working words: Topology design, The complete IP plan, Diagram as deliverable — used, not just defined. What did the paper draft teach you that the tool could not?',
         story:
-          'A candidate was asked to design a small network on a whiteboard. Day 64 of Uneek Academy’s Zero to IT-Ready course. They drew the capstone — legend, title block, plan intact. “Where did you learn to draw like that?” The answer: a course capstone.',
+          'A candidate was asked to design a small network on a whiteboard. Day 64 of Uneek Academy’s Zero to IT-Ready course. They drew the capstone — legend, title block, plan intact. “Where did you learn to draw like that?” The answer: a course capstone. The outcome is concrete — design a full small-office network on paper — topology, IP plan, and a clear diagram a stranger can read. The day’s vocabulary, now mine to use: Topology design, The complete IP plan, Diagram as deliverable. What did the paper draft teach you that the tool could not?',
       },
     },
   },
@@ -208,11 +208,11 @@ export const itInfraWeek10: Lesson[] = [
       question: 'Which redundancy choice earned its cost — and which did not?',
       posts: {
         reflective:
-          'Day 65 of Uneek Academy’s Zero to IT-Ready: the capstone grows security and resilience — segmentation with default-deny rules, 3-2-1 backups with restore tests, redundancy costed choice by choice. The restore-test story: the tape was never readable; the ritual found the flaw before the fire. Diagram v2, in red.',
+          'Day 65 of Uneek Academy’s Zero to IT-Ready: the capstone grows security and resilience — segmentation with default-deny rules, 3-2-1 backups with restore tests, redundancy costed choice by choice. The restore-test story: the tape was never readable; the ritual found the flaw before the fire. Diagram v2, in red. Today’s promise, kept: add security and resilience layers to a network design — segmentation, backups, and failover — turning a diagram into a system. If you remember one line: From a diagram to a system — the red-line pass. Which redundancy choice earned its cost — and which did not?',
         direct:
-          'Day 65 of Uneek Academy’s IT course: capstone, resilient edition. Firewall rule tables, backup schedules (3-2-1 with restore tests), and costed redundancy. The difference between a diagram and a system.',
+          'Day 65 of Uneek Academy’s IT course: capstone, resilient edition. Firewall rule tables, backup schedules (3-2-1 with restore tests), and costed redundancy. The difference between a diagram and a system. Today’s promise, kept: add security and resilience layers to a network design — segmentation, backups, and failover — turning a diagram into a system. Today’s working words: Segmentation & security, Backup & restore plan, Redundancy where it counts — used, not just defined. If you remember one line: From a diagram to a system — the red-line pass. Which redundancy choice earned its cost — and which did not?',
         story:
-          'A small office’s monthly restore test failed — the backup tape had never been readable. Day 65 of Uneek Academy’s Zero to IT-Ready course. Test restores, not backups. The red lines went on that weekend.',
+          'A small office’s monthly restore test failed — the backup tape had never been readable. Day 65 of Uneek Academy’s Zero to IT-Ready course. Test restores, not backups. The red lines went on that weekend. The outcome is concrete — add security and resilience layers to a network design — segmentation, backups, and failover — turning a diagram into a system. My try-on: The security pass on your diagram: add a firewall rule table. The short version: From a diagram to a system — the red-line pass. Which redundancy choice earned its cost — and which did not?',
       },
     },
   },
@@ -313,11 +313,11 @@ export const itInfraWeek10: Lesson[] = [
       question: 'What is the first checkbox of YOUR 90-day plan?',
       posts: {
         reflective:
-          'Day 66 of Uneek Academy’s Zero to IT-Ready: interview formats decoded (phone, technical, hands-on — my drills rehearse each), the certification roadmap mapped (A+, Network+, Security+ → branches), and my 90-day plan written and dated. The launch-document story: “Every Monday I checked three boxes.” Launch documents survive tired weeks.',
+          'Day 66 of Uneek Academy’s Zero to IT-Ready: interview formats decoded (phone, technical, hands-on — my drills rehearse each), the certification roadmap mapped (A+, Network+, Security+ → branches), and my 90-day plan written and dated. The launch-document story: “Every Monday I checked three boxes.” Launch documents survive tired weeks. What I can now do after today: decode IT interview formats, map the certification ladder, and write your own dated 90-day plan — the path after day 70. Names matter: Interview formats, Certification roadmap, The 90-day plan are working words now, not just definitions. What is the first checkbox of YOUR 90-day plan?',
         direct:
-          'Day 66 of Uneek Academy’s IT course: interview prep, the certification roadmap (CompTIA → CCNA/Azure/Linux/cloud), and a dated 90-day plan. Seventy days built the skills; tonight built the doorway.',
+          'Day 66 of Uneek Academy’s IT course: interview prep, the certification roadmap (CompTIA → CCNA/Azure/Linux/cloud), and a dated 90-day plan. Seventy days built the skills; tonight built the doorway. The skill added today: decode IT interview formats, map the certification ladder, and write your own dated 90-day plan — the path after day 70. The mission today: Write your 90-day plan tonight: days 1–30 (cert study + apply), 31–60 (lab + interview practice), 61–90 (apply seriously + first role). The short version: Skills built; today builds the doorway. What is the first checkbox of YOUR 90-day plan?',
         story:
-          'A learner wrote their 90-day plan on day 66 of Uneek Academy’s Zero to IT-Ready course. Day 84: the offer. “The plan made the chaos navigable.” Mine is dated as of tonight.',
+          'A learner wrote their 90-day plan on day 66 of Uneek Academy’s Zero to IT-Ready course. Day 84: the offer. “The plan made the chaos navigable.” Mine is dated as of tonight. What I can now do after today: decode IT interview formats, map the certification ladder, and write your own dated 90-day plan — the path after day 70. Today’s hands-on: Write your 90-day plan tonight: days 1–30 (cert study + apply), 31–60 (lab + interview practice), 61–90 (apply seriously + first role). The short version: Skills built; today builds the doorway. What is the first checkbox of YOUR 90-day plan?',
       },
     },
   },
@@ -412,11 +412,11 @@ export const itInfraWeek10: Lesson[] = [
       question: 'Which station of the circuit are you proudest of?',
       posts: {
         reflective:
-          'Day 67 of Uneek Academy’s Zero to IT-Ready: the cumulative circuit — ten stations, three minutes each, from parts to scripts. My gap map circles [your two], targeted tonight. The two-weak-stations story: the map made the revision small — small and aimed. Final quiz tomorrow.',
+          'Day 67 of Uneek Academy’s Zero to IT-Ready: the cumulative circuit — ten stations, three minutes each, from parts to scripts. My gap map circles [your two], targeted tonight. The two-weak-stations story: the map made the revision small — small and aimed. Final quiz tomorrow. The ground covered today: The full course under drill: one circuit through every skill station — hardware to cloud to scripts — timed and scored. The drill I ran: The gap-map ritual: circle the two weakest stations, and tonight review ONLY those flashcard sets. Which station of the circuit are you proudest of?',
         direct:
-          'Day 67 of Uneek Academy’s IT course: cumulative drill day. Every reflex in one timed circuit — hardware, OSI, subnetting, security, server, cloud, scripts. The gap map IS the product. Final checkpoint next.',
+          'Day 67 of Uneek Academy’s IT course: cumulative drill day. Every reflex in one timed circuit — hardware, OSI, subnetting, security, server, cloud, scripts. The gap map IS the product. Final checkpoint next. The ground covered today: The full course under drill: one circuit through every skill station — hardware to cloud to scripts — timed and scored. Do this today: The gap-map ritual: circle the two weakest stations, and tonight review ONLY those flashcard sets. Today’s working words: Cumulative recall, The timed circuit, Gap map — used, not just defined. Which station of the circuit are you proudest of?',
         story:
-          'A learner’s circuit revealed two weak stations. Two evenings of targeted drill — not a reread — and their final quiz score jumped fourteen points. Day 67 of Uneek Academy’s Zero to IT-Ready course. “The map made the revision small.”',
+          'A learner’s circuit revealed two weak stations. Two evenings of targeted drill — not a reread — and their final quiz score jumped fourteen points. Day 67 of Uneek Academy’s Zero to IT-Ready course. “The map made the revision small.” The drill I ran: The gap-map ritual: circle the two weakest stations, and tonight review ONLY those flashcard sets. Today’s working words: Cumulative recall, The timed circuit, Gap map — used, not just defined. The short version: Sixty-seven days, ten stations — and a map of what to sharpen. Which station of the circuit are you proudest of?',
       },
     },
   },
@@ -545,11 +545,11 @@ export const itInfraWeek10: Lesson[] = [
       question: 'Which portfolio artefact are you proudest of presenting?',
       posts: {
         reflective:
-          'Final checkpoint at Uneek Academy’s Zero to IT-Ready: the comprehensive quiz (70% for certification), the capstone defence (“why this subnetting?”, “what fails first?”), and the portfolio audit — lab log, maps, scripts, capstone, scores. The portfolio-answered-first story: evidence before questions. The IT-Ready certification: [your result].',
+          'Final checkpoint at Uneek Academy’s Zero to IT-Ready: the comprehensive quiz (70% for certification), the capstone defence (“why this subnetting?”, “what fails first?”), and the portfolio audit — lab log, maps, scripts, capstone, scores. The portfolio-answered-first story: evidence before questions. The IT-Ready certification: [your result]. What today covered, in one line: The final checkpoint: a comprehensive quiz over all ten weeks, the capstone evaluated, and the IT-Ready certification earned. The day’s vocabulary, now mine to use: Final assessment, Capstone defence, IT-Ready certification. If you remember one line: Everything the course promised, measured. Which portfolio artefact are you proudest of presenting?',
         direct:
-          'FINAL CHECKPOINT done (Uneek Academy): comprehensive quiz across ten weeks, capstone defended in writing, portfolio audited. The IT-Ready certification is earned — and the 90-day plan starts Monday.',
+          'FINAL CHECKPOINT done (Uneek Academy): comprehensive quiz across ten weeks, capstone defended in writing, portfolio audited. The IT-Ready certification is earned — and the 90-day plan starts Monday. What today covered, in one line: The final checkpoint: a comprehensive quiz over all ten weeks, the capstone evaluated, and the IT-Ready certification earned. Today’s task, if you are following along: The artefact list: lab log (days 12, 17, 23, 26, 35, 40, 47, 54), home-network map, tool docs, two scripts, capstone package, checkpoint scores. If you remember one line: Everything the course promised, measured. Which portfolio artefact are you proudest of presenting?',
         story:
-          'A graduate’s portfolio answered the interviewer’s questions before they were asked. Day 68 of Uneek Academy’s Zero to IT-Ready course. “The design defence was just confirming it was yours.” Mine is defended as of today.',
+          'A graduate’s portfolio answered the interviewer’s questions before they were asked. Day 68 of Uneek Academy’s Zero to IT-Ready course. “The design defence was just confirming it was yours.” Mine is defended as of today. What today covered, in one line: The final checkpoint: a comprehensive quiz over all ten weeks, the capstone evaluated, and the IT-Ready certification earned. Today’s hands-on: The artefact list: lab log (days 12, 17, 23, 26, 35, 40, 47, 54), home-network map, tool docs, two scripts, capstone package, checkpoint scores. The short version: Everything the course promised, measured. Which portfolio artefact are you proudest of presenting?',
       },
     },
   },
@@ -644,11 +644,11 @@ export const itInfraWeek10: Lesson[] = [
       question: 'Who did you invite to the ceremony — and what did the pledge say?',
       posts: {
         reflective:
-          'Day 69 of Uneek Academy’s Zero to IT-Ready: the IT Olympics (six rounds: subnet sprint, OSI relay, command match, security lightning, cloud Jeopardy, bug hunt) and the graduation ceremony — scores read, certificate earned, capstone presented in 90 seconds, 90-day pledge spoken and dated. The invite story: witnesses make commitments real. The video is my confidence on bad days.',
+          'Day 69 of Uneek Academy’s Zero to IT-Ready: the IT Olympics (six rounds: subnet sprint, OSI relay, command match, security lightning, cloud Jeopardy, bug hunt) and the graduation ceremony — scores read, certificate earned, capstone presented in 90 seconds, 90-day pledge spoken and dated. The invite story: witnesses make commitments real. The video is my confidence on bad days. What today covered, in one line: The grand finale: the best games of all ten weeks, the final scores, the certificate, and the pledge to the 90-day plan. Who did you invite to the ceremony — and what did the pledge say?',
         direct:
-          'Day 69 of Uneek Academy’s IT course: the IT Olympics and graduation. Six game rounds from ten weeks, the IT-Ready certificate, and a dated pledge to the 90-day plan. Seventy days: officially complete tomorrow.',
+          'Day 69 of Uneek Academy’s IT course: the IT Olympics and graduation. Six game rounds from ten weeks, the IT-Ready certificate, and a dated pledge to the 90-day plan. Seventy days: officially complete tomorrow. The ground covered today: The grand finale: the best games of all ten weeks, the final scores, the certificate, and the pledge to the 90-day plan. Today’s working words: Olympiad rounds, The certificate, The launch — used, not just defined. The short version: Six rounds, one certificate, a pledge dated. Who did you invite to the ceremony — and what did the pledge say?',
         story:
-          'Invited my sibling to my graduation ceremony — six games, a certificate read aloud, a pledge spoken. Day 69 of Uneek Academy’s Zero to IT-Ready course. She recorded it. “That video is my confidence on bad days.”',
+          'Invited my sibling to my graduation ceremony — six games, a certificate read aloud, a pledge spoken. Day 69 of Uneek Academy’s Zero to IT-Ready course. She recorded it. “That video is my confidence on bad days.” Today’s territory, mapped: The grand finale: the best games of all ten weeks, the final scores, the certificate, and the pledge to the 90-day plan. Today’s working words: Olympiad rounds, The certificate, The launch — used, not just defined. The short version: Six rounds, one certificate, a pledge dated. Who did you invite to the ceremony — and what did the pledge say?',
       },
     },
   },
@@ -760,11 +760,11 @@ export const itInfraWeek10: Lesson[] = [
       question: 'What was the moment it all clicked for you?',
       posts: {
         reflective:
-          'Day 70 — COURSE COMPLETE (Uneek Academy’s Zero to IT-Ready): seventy days from “what is a network?” to a defended capstone, two scripts, nine lab builds, and an IT-Ready certification. The message story: “The capstone diagram hangs in my cube.” My portfolio is inventoried; my 90-day plan’s first checkbox starts this week. The road goes on.',
+          'Day 70 — COURSE COMPLETE (Uneek Academy’s Zero to IT-Ready): seventy days from “what is a network?” to a defended capstone, two scripts, nine lab builds, and an IT-Ready certification. The message story: “The capstone diagram hangs in my cube.” My portfolio is inventoried; my 90-day plan’s first checkbox starts this week. The road goes on. The drill I ran: The final teach-back: tell someone the whole journey in three minutes — from parts to capstone — and name the moment it clicked. The short version: “Network” was a big word. What was the moment it all clicked for you?',
         direct:
-          'COURSE COMPLETE (Uneek Academy): IT & Network Infrastructure: Zero to IT-Ready — 70 days, ten weeks, five months. Parts to networks to domains to cloud to scripts to a defended capstone. IT-Ready — and the 90-day plan starts now.',
+          'COURSE COMPLETE (Uneek Academy): IT & Network Infrastructure: Zero to IT-Ready — 70 days, ten weeks, five months. Parts to networks to domains to cloud to scripts to a defended capstone. IT-Ready — and the 90-day plan starts now. The ground covered today: Seventy days, from “what is a network?” to IT-Ready: the complete journey revisited, the artefacts inventoried, and the road ahead mapped. Today’s task, if you are following along: The final teach-back: tell someone the whole journey in three minutes — from parts to capstone — and name the moment it clicked. What was the moment it all clicked for you?',
         story:
-          'A graduate’s message: “One year since day 1. I am a network technician now. The capstone diagram hangs in my cube.” Day 70 of my Uneek Academy’s Zero to IT-Ready course. Seventy days of structure beat seven months of wandering. The road goes on — my turn.',
+          'A graduate’s message: “One year since day 1. I am a network technician now. The capstone diagram hangs in my cube.” Day 70 of my Uneek Academy’s Zero to IT-Ready course. Seventy days of structure beat seven months of wandering. The road goes on — my turn. The ground covered today: Seventy days, from “what is a network?” to IT-Ready: the complete journey revisited, the artefacts inventoried, and the road ahead mapped. Today’s working words: Course complete — used, not just defined. If you remember one line: “Network” was a big word. What was the moment it all clicked for you?',
       },
     },
   },
