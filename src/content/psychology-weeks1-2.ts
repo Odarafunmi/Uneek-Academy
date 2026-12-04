@@ -652,7 +652,11 @@ export const weeks1to2: Lesson[] = [
       'Your brain consolidates learning while it rests. Today: no lesson, no quiz. Step outside, nap, or do nothing on purpose. Tick rest below and your streak stays alive.',
     share: {
       hook: 'Rest is where learning settles.',
-      posts: { reflective: '', direct: '', story: '' },
+      posts: {
+        reflective: 'Tick rest — the streak counts it, and so should the plan itself. Rest is where learning settles. No lesson today, and that absence is the design: the brain consolidates in quiet, not in more input. I walked without headphones and let the week arrange itself without me. By evening the ideas felt like mine rather than notes I had read, and the week felt solid in a way cramming never manages. What does rest look like when you take it seriously?',
+        direct: 'Do nothing today. On purpose. Rest is where learning settles. Learning consolidates in rest the way strength grows between gym days, and the streak marks rest as work because the pause is where the gains land. I took the walk, skipped the notes, and the week felt solid by evening. The chain is heavier tomorrow for the pause you protect today. Doing nothing on schedule is a serious skill. It is on the plan because it works. Where in your week does scheduled rest live?',
+        story: 'A friend asked why I was doing nothing at all. “It is on the plan,” I said, and meant it. Rest is where learning settles. The pause is part of the method — the same way sleep is part of training, or rain is part of the garden. Nothing grows by being pulled. It was the easiest yes of the week, and the streak continued. The friend now wants a rest day too. What does rest on purpose look like in your week?',
+      },
     },
   },
 
@@ -839,7 +843,7 @@ export const weeks1to2: Lesson[] = [
         reflective:
           'Day 9 of Uneek Academy’s psychology course: forgetting has three doors — decay (unused memories fade), interference (new learning jostles old), and retrieval failure (the memory is there, the cue is not). Forgetting is housekeeping, not a defect. Today I classified my forgets instead of feeling bad about them: an actor’s name was retrieval failure; my old password was interference. The reframe is kind and useful. If forgetting has structure, remembering can too — cues, spacing, and sleep. Which kind of forgetting has caught you this week?',
         direct:
-          'Forgetting is a feature, not a failure. Day 9 of Uneek Academy’s psychology course. Three mechanisms: decay (unused memories fade), interference (new learning jostles old), retrieval failure (memory present, cue missing). Tip-of-the-tongue? Retrieval failure. Mixing up French and Spanish? Interference. The exercise: classify your forgets instead of judging them. It takes the shame out and points to the fix — better cues, spacing, sleep. Which kind of forgetting has caught you this week?',
+          'Forgetting is a feature, not a failure. Day 9 of Uneek Academy’s psychology course. Three mechanisms: decay (unused memories fade), interference (new learning jostles old), retrieval failure (memory present, cue missing). Tip-of-the-tongue? Retrieval failure. Mixing up French and Spanish? Interference. The exercise: classify your forgets instead of judging them. It takes the shame out and points to the fix — better cues, spacing, sleep. Which kind of forgetting has caught you this week? The ground covered today: Forgetting is not a defect. Today’s task, if you are following along: When you forget something today, name the door: decay, interference, or retrieval failure.',
         story:
           'I forgot a client’s name mid-intro today. Old me: panic and self-blame. New me (day 9 of a psychology course): that is retrieval failure — the memory is stored, the cue is missing. I asked about the project they mentioned last month and the name arrived instantly. Forgetting, it turns out, has three doors: decay, interference, retrieval failure. It is housekeeping, not a defect. Classifying my forgets is already less stressful than fearing them. Which kind of forgetting has caught you this week?',
       },
@@ -1241,7 +1245,7 @@ export const weeks1to2: Lesson[] = [
         reflective:
           'Two weeks of Uneek Academy’s psychology course. This week: memory is a rebuild, forgetting is housekeeping, encoding demands attention, thoughts are sentences, and feelings are body-states — not the same thing. The feelings–thoughts split alone is worth the time; "I feel disrespected" suddenly has two parts, and two parts means two handles. I am catching sentences mid-air now and checking memories before I use them as evidence. Slowly, the machinery becomes visible. Which of this week’s ideas showed up in your own life?',
         direct:
-          'Week 2 of Uneek Academy’s psychology course done. Five tools: reconstructive memory, three doors of forgetting, encoding with attention, catching automatic thoughts, splitting feelings from thoughts. The split is the one to steal: "I feel disrespected" = feeling (anger) + thought ("they don’t respect me"). Feelings get soothed; thoughts get checked. That is a real upgrade in how you handle hard conversations. Which of these five ideas showed up in your life this week?',
+          'Week 2 of Uneek Academy’s psychology course done. Five tools: reconstructive memory, three doors of forgetting, encoding with attention, catching automatic thoughts, splitting feelings from thoughts. The split is the one to steal: “I feel disrespected” = feeling (anger) + thought (“they don’t respect me”). Feelings get soothed; thoughts get checked. That is a real upgrade in how you handle hard conversations. Which of these five ideas showed up in your life this week? Do this today: Explain the feelings-vs-thoughts split to one person this week using your own example. Today’s working words: Week 2 synthesis — used, not just defined.',
         story:
           'Tonight I caught myself mid-sentence — "I feel like no one values my work" — and, courtesy of week 2 of Uneek Academy’s psychology course, split it. Feeling: sadness. Thought: "no one values my work." The sadness needed a walk. The thought needed evidence, and evidence was thin. Two weeks in, the theme is clear: memory is a rebuild, thoughts are sentences, feelings are weather. You can work with each — once you can tell them apart. Which of this week’s ideas showed up in your life?',
       },
@@ -1264,7 +1268,11 @@ export const weeks1to2: Lesson[] = [
       'Two weeks done. Today the only task is to rest on purpose — walk, nap, or stare at the ceiling. Memories consolidate in rest. Tick the box and keep the streak.',
     share: {
       hook: 'Rest is where learning settles.',
-      posts: { reflective: '', direct: '', story: '' },
+      posts: {
+        reflective: 'Tick rest — the streak counts it, and so should the plan itself. Rest is where learning settles. No lesson today, and that absence is the design: the brain consolidates in quiet, not in more input. I walked without headphones and let the week arrange itself without me. By evening the ideas felt like mine rather than notes I had read, and the week felt solid in a way cramming never manages. What does rest look like when you take it seriously?',
+        direct: 'Do nothing today. On purpose. Rest is where learning settles. Learning consolidates in rest the way strength grows between gym days, and the streak marks rest as work because the pause is where the gains land. I took the walk, skipped the notes, and the week felt solid by evening. The chain is heavier tomorrow for the pause you protect today. Doing nothing on schedule is a serious skill. It is on the plan because it works. Where in your week does scheduled rest live?',
+        story: 'I almost studied on rest day. The notes were right there on the desk, open and patient. Then I remembered the promise: Rest is where learning settles. So I closed the laptop and walked instead — and the week’s ideas kept arriving, uninvited and welcome, somewhere past the second block. Rest is where the learning actually settles, like sediment in still water that only clears when you stop stirring it. The desk will still be there tomorrow, but the week will not come around again. How do you rest on purpose?',
+      },
     },
   },
 ];

@@ -114,11 +114,11 @@ export const itInfraWeek8: Lesson[] = [
       question: 'What does the cloud take off the IT job — and put on it?',
       posts: {
         reflective:
-          'Day 50 of Uneek Academy’s Zero to IT-Ready (Extension): cloud concepts — IaaS/PaaS/SaaS as three lease lengths, public/private/hybrid as whose-building, and the meter that never stops. The three-rents test named real products for each. The four-figure story: cloud fluency includes the bill. Billing alarms first.',
+          'Day 50 of Uneek Academy’s Zero to IT-Ready (Extension): cloud concepts — IaaS/PaaS/SaaS as three lease lengths, public/private/hybrid as whose-building, and the meter that never stops. The three-rents test named real products for each. The four-figure story: cloud fluency includes the bill. Billing alarms first. The outcome is concrete — name the three ways to rent cloud computing and the four deployment models — and say why the cloud is not magic. Names matter: IaaS/PaaS/SaaS, Public/private/hybrid, Why cloud at all are working words now, not just definitions. What does the cloud take off the IT job — and put on it?',
         direct:
-          'Cloud week begins (Uneek Academy): IaaS, PaaS, SaaS — who patches what decides the model. Public, private, hybrid — hybrid is the real-world answer. And the meter: pay per use, never stops. The same computers, new economics.',
+          'Cloud week begins (Uneek Academy): IaaS, PaaS, SaaS — who patches what decides the model. Public, private, hybrid — hybrid is the real-world answer. And the meter: pay per use, never stops. The same computers, new economics. Today’s task, if you are following along: The three-rents test: name one real product for each of IaaS, PaaS, SaaS (e.g. Names matter: IaaS/PaaS/SaaS, Public/private/hybrid, Why cloud at all are working words now, not just definitions. If you remember one line: The same machines, rented by the minute. What does the cloud take off the IT job — and put on it?',
         story:
-          'A learner’s lab script kept running after the experiment — the cloud bill hit four figures. Day 50 of Uneek Academy’s Zero to IT-Ready course. It became their best interview story: “I learned the meter with my own money.” Billing alarms first.',
+          'A learner’s lab script kept running after the experiment — the cloud bill hit four figures. Day 50 of Uneek Academy’s Zero to IT-Ready course. It became their best interview story: “I learned the meter with my own money.” Billing alarms first. The outcome is concrete — name the three ways to rent cloud computing and the four deployment models — and say why the cloud is not magic. Today’s hands-on: The three-rents test: name one real product for each of IaaS, PaaS, SaaS (e.g. What does the cloud take off the IT job — and put on it?',
       },
     },
   },
@@ -225,11 +225,11 @@ export const itInfraWeek8: Lesson[] = [
       question: 'What is your six-mapping version of the cloud?',
       posts: {
         reflective:
-          'Day 51 of Uneek Academy’s Zero to IT-Ready: AWS and Azure fundamentals — EC2/S3/VPC/IAM and VMs/Blob/VNet/Entra ID, all mapped onto my weeks 2–5 machines. The mapping drill made job ads readable: a security group is a firewall rule in cloud clothes. The interview-that-was-a-mapping-test: two questions, two mappings.',
+          'Day 51 of Uneek Academy’s Zero to IT-Ready: AWS and Azure fundamentals — EC2/S3/VPC/IAM and VMs/Blob/VNet/Entra ID, all mapped onto my weeks 2–5 machines. The mapping drill made job ads readable: a security group is a firewall rule in cloud clothes. The interview-that-was-a-mapping-test: two questions, two mappings. Today’s hands-on: The mapping drill aloud: “my VM is EC2 / Azure VM; my disk is EBS /. Today’s working words: AWS core services, Azure core services, The mapping — used, not just defined. The short version: Two marketplaces, one trade — renamed and rented. What is your six-mapping version of the cloud?',
         direct:
-          'Day 51 of Uneek Academy’s IT course: the big two clouds, in fundamentals. AWS’s shelf (EC2, S3, VPC, IAM) and Azure’s (VMs, Blob, VNet, Entra ID) — renamed versions of the equipment I already know. The mapping is the skill.',
+          'Day 51 of Uneek Academy’s IT course: the big two clouds, in fundamentals. AWS’s shelf (EC2, S3, VPC, IAM) and Azure’s (VMs, Blob, VNet, Entra ID) — renamed versions of the equipment I already know. The mapping is the skill. What I can now do after today: name the core services of AWS and Azure and map them onto the machines, disks, and networks from earlier weeks. Today’s working words: AWS core services, Azure core services, The mapping — used, not just defined. The short version: Two marketplaces, one trade — renamed and rented. What is your six-mapping version of the cloud?',
         story:
-          '“What is a security group?” — “A firewall rule, in cloud clothes.” Day 51 of Uneek Academy’s Zero to IT-Ready course. “And IAM?” — “The cloud’s directory.” Two questions, two mappings. The vocabulary game had prepared both.',
+          '“What is a security group?” — “A firewall rule, in cloud clothes.” Day 51 of Uneek Academy’s Zero to IT-Ready course. “And IAM?” — “The cloud’s directory.” Two questions, two mappings. The vocabulary game had prepared both. The outcome is concrete — name the core services of AWS and Azure and map them onto the machines, disks, and networks from earlier weeks. My try-on: The mapping drill aloud: “my VM is EC2 / Azure VM; my disk is EBS /. The short version: Two marketplaces, one trade — renamed and rented. What is your six-mapping version of the cloud?',
       },
     },
   },
@@ -347,11 +347,11 @@ export const itInfraWeek8: Lesson[] = [
       question: 'Where would YOU draw the line — and can you defend it in one breath?',
       posts: {
         reflective:
-          'Day 52 of Uneek Academy’s Zero to IT-Ready: the shared responsibility line (OF the cloud vs IN the cloud), cloud networking as my office plan migrated (VPC = subnets, SGs = firewall rules), and IAM with least privilege + the five nevers. The open-bucket story: most cloud breaches are unchecked boxes. The line has the customer’s name on configuration.',
+          'Day 52 of Uneek Academy’s Zero to IT-Ready: the shared responsibility line (OF the cloud vs IN the cloud), cloud networking as my office plan migrated (VPC = subnets, SGs = firewall rules), and IAM with least privilege + the five nevers. The open-bucket story: most cloud breaches are unchecked boxes. The line has the customer’s name on configuration. Names matter: Shared responsibility, Cloud networking, IAM & least privilege are working words now, not just definitions. The short version: One question defines cloud security: who secures what?. Where would YOU draw the line — and can you defend it in one breath?',
         direct:
-          'Day 52 of Uneek Academy’s IT course: cloud security. The shared responsibility model — provider secures the building, you secure what you put in it. IAM least privilege, default-deny security groups, MFA on root, billing alarms on. The line is where the job lives.',
+          'Day 52 of Uneek Academy’s IT course: cloud security. The shared responsibility model — provider secures the building, you secure what you put in it. IAM least privilege, default-deny security groups, MFA on root, billing alarms on. The line is where the job lives. Do this today: The responsibility split aloud, three service models: for IaaS, PaaS, and SaaS, say what the provider secures and what you secure. Today’s working words: Shared responsibility, Cloud networking, IAM & least privilege — used, not just defined. Where would YOU draw the line — and can you defend it in one breath?',
         story:
-          'A company’s S3 bucket of backups was “public read”. Found by a scanner in days. Day 52 of Uneek Academy’s Zero to IT-Ready course. No hack — an unchecked box. Cloud security is mostly configuration, and configuration is mostly your job.',
+          'A company’s S3 bucket of backups was “public read”. Found by a scanner in days. Day 52 of Uneek Academy’s Zero to IT-Ready course. No hack — an unchecked box. Cloud security is mostly configuration, and configuration is mostly your job. The outcome is concrete — draw the shared responsibility line and name the security controls a cloud beginner must configure. The drill I ran: The responsibility split aloud, three service models: for IaaS, PaaS, and SaaS, say what the provider secures and what you secure. Where would YOU draw the line — and can you defend it in one breath?',
       },
     },
   },
@@ -453,11 +453,11 @@ export const itInfraWeek8: Lesson[] = [
       question: 'Which drill set exposed the most gaps before the checkpoint?',
       posts: {
         reflective:
-          'Day 53 of Uneek Academy’s Zero to IT-Ready: cloud drills — service matching (AWS and Azure twins), responsibility splits scored, and bills read like stories. The weekend-VM story: $90 of “was that intended?”. Price shapes now spoken aloud per card. Checkpoint tomorrow — deck ready.',
+          'Day 53 of Uneek Academy’s Zero to IT-Ready: cloud drills — service matching (AWS and Azure twins), responsibility splits scored, and bills read like stories. The weekend-VM story: $90 of “was that intended?”. Price shapes now spoken aloud per card. Checkpoint tomorrow — deck ready. Today’s territory, mapped: The cloud vocabulary under drill: services matched to jobs, responsibility splits scored, and bills read like stories. The drill I ran: The cost sentence: every service card gets its price shape said aloud (“per hour”, “per GB stored”, “per request”). Which drill set exposed the most gaps before the checkpoint?',
         direct:
-          'Day 53 of Uneek Academy’s IT course: practice day — cloud-service matching, shared-responsibility scenarios, and cost literacy (bills as stories, alarms as habits). Cloud Checkpoint 2 tomorrow.',
+          'Day 53 of Uneek Academy’s IT course: practice day — cloud-service matching, shared-responsibility scenarios, and cost literacy (bills as stories, alarms as habits). Cloud Checkpoint 2 tomorrow. The ground covered today: The cloud vocabulary under drill: services matched to jobs, responsibility splits scored, and bills read like stories. Do this today: The cost sentence: every service card gets its price shape said aloud (“per hour”, “per GB stored”, “per request”). Names matter: Service matching, Responsibility splits, Cost literacy are working words now, not just definitions. Which drill set exposed the most gaps before the checkpoint?',
         story:
-          'A junior left a test VM running over a long weekend — $90 of surprise. Day 53 of Uneek Academy’s Zero to IT-Ready course. The fix was a Friday checklist, not technology. Cost literacy is a team sport.',
+          'A junior left a test VM running over a long weekend — $90 of surprise. Day 53 of Uneek Academy’s Zero to IT-Ready course. The fix was a Friday checklist, not technology. Cost literacy is a team sport. The ground covered today: The cloud vocabulary under drill: services matched to jobs, responsibility splits scored, and bills read like stories. Today’s hands-on: The cost sentence: every service card gets its price shape said aloud (“per hour”, “per GB stored”, “per request”). The short version: Name the service, split the responsibility, read the meter. Which drill set exposed the most gaps before the checkpoint?',
       },
     },
   },
@@ -586,11 +586,11 @@ export const itInfraWeek8: Lesson[] = [
       question: 'What did the clean-exit screenshot prove to you?',
       posts: {
         reflective:
-          'Checkpoint 2 at Uneek Academy’s Zero to IT-Ready: cloud quiz + the free-tier lab — smallest instance, security group narrowed to my IP, page served, MFA on, billing alarm armed, and the clean-exit screenshot showing zero running resources. The shut-down checklist was written BEFORE the build. The clean-exit story: discipline, not just clicking.',
+          'Checkpoint 2 at Uneek Academy’s Zero to IT-Ready: cloud quiz + the free-tier lab — smallest instance, security group narrowed to my IP, page served, MFA on, billing alarm armed, and the clean-exit screenshot showing zero running resources. The shut-down checklist was written BEFORE the build. The clean-exit story: discipline, not just clicking. The ground covered today: Second scored checkpoint: cloud concepts quiz plus the free-tier server lab — launched, secured, served, and shut down. Names matter: Checkpoint assessment, Free-tier practice, Secure and shut down are working words now, not just definitions. What did the clean-exit screenshot prove to you?',
         direct:
-          'Cloud Checkpoint 2 done (Uneek Academy): quiz plus my first real cloud lab — launched, secured (MFA, narrowed security group, billing alarm), served a page, and shut everything down with a written checklist. Free, safe, and portfolio-logged.',
+          'Cloud Checkpoint 2 done (Uneek Academy): quiz plus my first real cloud lab — launched, secured (MFA, narrowed security group, billing alarm), served a page, and shut everything down with a written checklist. Free, safe, and portfolio-logged. Today’s territory, mapped: Second scored checkpoint: cloud concepts quiz plus the free-tier server lab — launched, secured, served, and shut down. The day’s vocabulary, now mine to use: Checkpoint assessment, Free-tier practice, Secure and shut down. If you remember one line: Your first real cloud account — built, secured, torn down like a pro. What did the clean-exit screenshot prove to you?',
         story:
-          'A learner’s checkpoint ended with a rare screenshot: zero running resources, alarm still armed. Day 54 of Uneek Academy’s Zero to IT-Ready course. “It proved discipline, not just clicking.” Mine exists as of today.',
+          'A learner’s checkpoint ended with a rare screenshot: zero running resources, alarm still armed. Day 54 of Uneek Academy’s Zero to IT-Ready course. “It proved discipline, not just clicking.” Mine exists as of today. Today’s hands-on: The cost-warning ritual: before the lab, write down the expected cost (“free tier, ~$0 if shut down”) and the alarm threshold. Names matter: Checkpoint assessment, Free-tier practice, Secure and shut down are working words now, not just definitions. If you remember one line: Your first real cloud account — built, secured, torn down like a pro. What did the clean-exit screenshot prove to you?',
       },
     },
   },
@@ -685,11 +685,11 @@ export const itInfraWeek8: Lesson[] = [
       question: 'Which round of the cloud games will stick with you longest?',
       posts: {
         reflective:
-          'Game day, week 8 of Uneek Academy’s Zero to IT-Ready: Cloud Jeopardy (answers in question form), bill detective (three mysteries, three questions each), and responsibility-line debates argued both ways. The real-bill mystery round: play pays. “Who patches in PaaS?” is a reflex now.',
+          'Game day, week 8 of Uneek Academy’s Zero to IT-Ready: Cloud Jeopardy (answers in question form), bill detective (three mysteries, three questions each), and responsibility-line debates argued both ways. The real-bill mystery round: play pays. “Who patches in PaaS?” is a reflex now. Today’s territory, mapped: Cloud week at game speed: service categories on the board, mystery bills, and responsibility-line debates. Today’s hands-on: Debate rule: argue the side you disagree with at least once. Names matter: Cloud recall, Cost detective work, The line, defended are working words now, not just definitions. Which round of the cloud games will stick with you longest?',
         direct:
-          'Day 55 of Uneek Academy’s IT course: cloud game day. Jeopardy boards, mystery bills, and shared-responsibility debates. Cloud fluency = naming the service, splitting the line, reading the meter — all three at speed.',
+          'Day 55 of Uneek Academy’s IT course: cloud game day. Jeopardy boards, mystery bills, and shared-responsibility debates. Cloud fluency = naming the service, splitting the line, reading the meter — all three at speed. The ground covered today: Cloud week at game speed: service categories on the board, mystery bills, and responsibility-line debates. Today’s task, if you are following along: Debate rule: argue the side you disagree with at least once. The day’s vocabulary, now mine to use: Cloud recall, Cost detective work, The line, defended. Which round of the cloud games will stick with you longest?',
         story:
-          'A study group’s bill-detective round used a member’s real surprise invoice. Four questions found the forgotten resource. Day 55 of Uneek Academy’s Zero to IT-Ready course. The debrief became a blog post. Play, it turns out, pays.',
+          'A study group’s bill-detective round used a member’s real surprise invoice. Four questions found the forgotten resource. Day 55 of Uneek Academy’s Zero to IT-Ready course. The debrief became a blog post. Play, it turns out, pays. The ground covered today: Cloud week at game speed: service categories on the board, mystery bills, and responsibility-line debates. My try-on: Debate rule: argue the side you disagree with at least once. Names matter: Cloud recall, Cost detective work, The line, defended are working words now, not just definitions. Which round of the cloud games will stick with you longest?',
       },
     },
   },
@@ -790,11 +790,11 @@ export const itInfraWeek8: Lesson[] = [
       question: 'What is your one confusing thing heading into automation week?',
       posts: {
         reflective:
-          'Week 8 recap (Uneek Academy’s Zero to IT-Ready, Extension): the three rents, AWS and Azure mapped to my fundamentals, the shared responsibility line, cost literacy, and Checkpoint 2 — built, secured, shut down. The apartment-analogy teach-back landed. “The same machines, renamed and rented.” The cloud is named and metered.',
+          'Week 8 recap (Uneek Academy’s Zero to IT-Ready, Extension): the three rents, AWS and Azure mapped to my fundamentals, the shared responsibility line, cost literacy, and Checkpoint 2 — built, secured, shut down. The apartment-analogy teach-back landed. “The same machines, renamed and rented.” The cloud is named and metered. The ground covered today: Five ideas: the three rents, the big two providers, the shared responsibility line, cost literacy, and Checkpoint 2. The day’s vocabulary, now mine to use: Week 8 synthesis. If you remember one line: Buzzword status: revoked. What is your one confusing thing heading into automation week?',
         direct:
-          'Week 8 done (Zero to IT-Ready): cloud fundamentals — models, providers, the responsibility line, the meter, and a real free-tier lab with a clean exit. Week 9: PowerShell, Bash, and Python — the languages that run it all.',
+          'Week 8 done (Zero to IT-Ready): cloud fundamentals — models, providers, the responsibility line, the meter, and a real free-tier lab with a clean exit. Week 9: PowerShell, Bash, and Python — the languages that run it all. What today covered, in one line: Five ideas: the three rents, the big two providers, the shared responsibility line, cost literacy, and Checkpoint 2. Do this today: Teach-back: explain the shared responsibility model to someone non-technical — using a rented apartment analogy. Today’s working words: Week 8 synthesis — used, not just defined. What is your one confusing thing heading into automation week?',
         story:
-          'Explained the shared responsibility model to my cousin with a rented-apartment analogy. Week 8 of Uneek Academy’s Zero to IT-Ready course. She got it: the landlord secures the building; you lock your door. The cloud is no longer a buzzword.',
+          'Explained the shared responsibility model to my cousin with a rented-apartment analogy. Week 8 of Uneek Academy’s Zero to IT-Ready course. She got it: the landlord secures the building; you lock your door. The cloud is no longer a buzzword. The ground covered today: Five ideas: the three rents, the big two providers, the shared responsibility line, cost literacy, and Checkpoint 2. Today’s hands-on: Teach-back: explain the shared responsibility model to someone non-technical — using a rented apartment analogy. The day’s vocabulary, now mine to use: Week 8 synthesis. What is your one confusing thing heading into automation week?',
       },
     },
   },

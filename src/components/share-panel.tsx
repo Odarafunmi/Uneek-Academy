@@ -89,9 +89,9 @@ export function SharePanel({
         <div className="mt-3 flex items-center justify-between">
           <span
             className="t-label"
-            style={{ color: words >= 80 && words <= 130 ? '#12B886' : 'var(--muted)' }}
+            style={{ color: words >= 80 && words <= 120 ? '#12B886' : 'var(--muted)' }}
           >
-            {words} words {words < 80 ? '· a little short' : words > 130 ? '· a little long' : '· perfect length'}
+            {words} words {words < 80 ? '· a little short' : words > 120 ? '· a little long' : '· perfect length'}
           </span>
           <button className="btn btn-primary" onClick={copy}>
             {copied ? <Check size={15} /> : <Copy size={15} />} {copied ? 'Copied' : 'Copy post'}

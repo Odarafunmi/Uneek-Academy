@@ -102,11 +102,11 @@ export const itInfraWeek7: Lesson[] = [
       question: 'Which role would you give a company’s first server — and why?',
       posts: {
         reflective:
-          'Week 7 begins (Uneek Academy’s Zero to IT-Ready, Extension track): Windows Server — evaluation ISO, the install shape, and roles as the job menu (AD DS, DNS, DHCP, file, IIS). The first-server story: one box, four roles, one admin. ISO downloading in the background. The directory comes first because identity comes first.',
+          'Week 7 begins (Uneek Academy’s Zero to IT-Ready, Extension track): Windows Server — evaluation ISO, the install shape, and roles as the job menu (AD DS, DNS, DHCP, file, IIS). The first-server story: one box, four roles, one admin. ISO downloading in the background. The directory comes first because identity comes first. Names matter: Windows Server install, Roles & features, The evaluation lab are working words now, not just definitions. If you remember one line: The Extension opens on the machine at the heart of company IT. Which role would you give a company’s first server — and why?',
         direct:
-          'Extension track, day 1: Windows Server install and server roles. Free 180-day evaluation, Server Manager, and the job menu — AD DS first, because identity is the first job. Uneek Academy’s Zero to IT-Ready.',
+          'Extension track, day 1: Windows Server install and server roles. Free 180-day evaluation, Server Manager, and the job menu — AD DS first, because identity is the first job. Uneek Academy’s Zero to IT-Ready. The skill added today: install Windows Server in a VM and name the roles a company’s first server usually takes on. Do this today: Download the Windows Server evaluation ISO and START the VM install in the background. If you remember one line: The Extension opens on the machine at the heart of company IT. Which role would you give a company’s first server — and why?',
         story:
-          'A 20-person company’s first real server did four jobs on day one: logins, shares, printing, DNS/DHCP. Day 43 of Uneek Academy’s Zero to IT-Ready course. One box, four roles, one admin. The consolidation story is exactly what “junior sysadmin” means.',
+          'A 20-person company’s first real server did four jobs on day one: logins, shares, printing, DNS/DHCP. Day 43 of Uneek Academy’s Zero to IT-Ready course. One box, four roles, one admin. The consolidation story is exactly what “junior sysadmin” means. My try-on: Download the Windows Server evaluation ISO and START the VM install in the background. Names matter: Windows Server install, Roles & features, The evaluation lab are working words now, not just definitions. If you remember one line: The Extension opens on the machine at the heart of company IT. Which role would you give a company’s first server — and why?',
       },
     },
   },
@@ -207,11 +207,11 @@ export const itInfraWeek7: Lesson[] = [
       question: 'How would you structure the OUs for a company you know?',
       posts: {
         reflective:
-          'Day 44 of Uneek Academy’s Zero to IT-Ready (Extension): Active Directory structure — domains, OUs as the policy unit, groups carrying permissions (the golden rule at scale), and the joiner/mover/leaver lifecycle. Drew an OU design for a three-department company. The OU-matched-org-chart story: structure saves years of clicking.',
+          'Day 44 of Uneek Academy’s Zero to IT-Ready (Extension): Active Directory structure — domains, OUs as the policy unit, groups carrying permissions (the golden rule at scale), and the joiner/mover/leaver lifecycle. Drew an OU design for a three-department company. The OU-matched-org-chart story: structure saves years of clicking. Today’s promise, kept: explain the directory’s structure — domains, OUs, groups — and narrate the account lifecycle that runs every help desk. Today’s working words: Domains & OUs, Users & groups, The account lifecycle — used, not just defined. How would you structure the OUs for a company you know?',
         direct:
-          'Day 44 of Uneek Academy’s IT course: Active Directory — domains, users, groups, OUs. Permissions to groups, policy to OUs, and the joiner/mover/leaver scripts that run every help desk. Tomorrow I apply policy for real.',
+          'Day 44 of Uneek Academy’s IT course: Active Directory — domains, users, groups, OUs. Permissions to groups, policy to OUs, and the joiner/mover/leaver scripts that run every help desk. Tomorrow I apply policy for real. What I can now do after today: explain the directory’s structure — domains, OUs, groups — and narrate the account lifecycle that runs every help desk. Today’s working words: Domains & OUs, Users & groups, The account lifecycle — used, not just defined. The short version: The company’s ID-card system — boxes, people, and lifecycles. How would you structure the OUs for a company you know?',
         story:
-          'A company’s AD grew messy — users everywhere, policy user by user. One admin reorganised by department OU in an afternoon. Day 44 of Uneek Academy’s Zero to IT-Ready course. “Apply to all of Sales” became one click. Structure saves years.',
+          'A company’s AD grew messy — users everywhere, policy user by user. One admin reorganised by department OU in an afternoon. Day 44 of Uneek Academy’s Zero to IT-Ready course. “Apply to all of Sales” became one click. Structure saves years. Today’s promise, kept: explain the directory’s structure — domains, OUs, groups — and narrate the account lifecycle that runs every help desk. My try-on: The account lifecycle aloud, five beats: create user → place in OU → add to groups → permissions follow → verify by logging in. How would you structure the OUs for a company you know?',
       },
     },
   },
@@ -318,11 +318,11 @@ export const itInfraWeek7: Lesson[] = [
       question: 'Which GPO would you write first for a real company?',
       posts: {
         reflective:
-          'Day 45 of Uneek Academy’s Zero to IT-Ready: DNS inside the domain (the directory’s address book — break it and logins die), Windows DHCP with AD authorisation (the rogue-router cure), and Group Policy as the remote control. The USB-ransomware story: one GPO, twenty minutes, prevention at scale. The grandmother telling worked.',
+          'Day 45 of Uneek Academy’s Zero to IT-Ready: DNS inside the domain (the directory’s address book — break it and logins die), Windows DHCP with AD authorisation (the rogue-router cure), and Group Policy as the remote control. The USB-ransomware story: one GPO, twenty minutes, prevention at scale. The grandmother telling worked. What I can now do after today: say how DNS and DHCP run inside a Windows domain and what a Group Policy object does to a room of machines. Today’s hands-on: The GPO story aloud: “an admin creates a GPO. Which GPO would you write first for a real company?',
         direct:
-          'Day 45 of Uneek Academy’s IT course: DNS and DHCP on Windows Server + Group Policy. AD-integrated DNS, authorised scopes, and GPOs that configure once and apply to a room. This is the control panel of a company network.',
+          'Day 45 of Uneek Academy’s IT course: DNS and DHCP on Windows Server + Group Policy. AD-integrated DNS, authorised scopes, and GPOs that configure once and apply to a room. This is the control panel of a company network. Today’s promise, kept: say how DNS and DHCP run inside a Windows domain and what a Group Policy object does to a room of machines. Today’s task, if you are following along: The GPO story aloud: “an admin creates a GPO. The day’s vocabulary, now mine to use: AD-integrated DNS, Windows DHCP, Group Policy objects. Which GPO would you write first for a real company?',
         story:
-          'Ransomware arrived on an intern’s USB stick. Day 45 of Uneek Academy’s Zero to IT-Ready course. Afterward, one GPO blocked USB storage domain-wide — twenty minutes of configuration. Every future stick did nothing. Policy is prevention at scale.',
+          'Ransomware arrived on an intern’s USB stick. Day 45 of Uneek Academy’s Zero to IT-Ready course. Afterward, one GPO blocked USB storage domain-wide — twenty minutes of configuration. Every future stick did nothing. Policy is prevention at scale. What I can now do after today: say how DNS and DHCP run inside a Windows domain and what a Group Policy object does to a room of machines. The drill I ran: The GPO story aloud: “an admin creates a GPO. Today’s working words: AD-integrated DNS, Windows DHCP, Group Policy objects — used, not just defined. Which GPO would you write first for a real company?',
       },
     },
   },
@@ -425,11 +425,11 @@ export const itInfraWeek7: Lesson[] = [
       question: 'Which AD term took the most repetitions to own?',
       posts: {
         reflective:
-          'Day 46 of Uneek Academy’s Zero to IT-Ready: AD drills (terms matched two directions, one-breath definitions), role matching (file/IIS/FTP for real needs), and the ten-beat lifecycle speed-run. The ten-beat-hire story: scripts beat knowledge under pressure. Tomorrow the domain gets built for real.',
+          'Day 46 of Uneek Academy’s Zero to IT-Ready: AD drills (terms matched two directions, one-breath definitions), role matching (file/IIS/FTP for real needs), and the ten-beat lifecycle speed-run. The ten-beat-hire story: scripts beat knowledge under pressure. Tomorrow the domain gets built for real. My try-on: The one-breath definitions: every AD term said in one breath (“an OU is the folder you apply policy to”). The day’s vocabulary, now mine to use: AD terminology, File & web roles, FTP & transfers. If you remember one line: The domain’s words, installed at speed. Which AD term took the most repetitions to own?',
         direct:
-          'Day 46 of Uneek Academy’s IT course: practice day — Active Directory terminology, file/web/FTP roles, and the joiner/leaver scripts at speed. Vocabulary collected one breath at a time — tomorrow’s lab uses all of it.',
+          'Day 46 of Uneek Academy’s IT course: practice day — Active Directory terminology, file/web/FTP roles, and the joiner/leaver scripts at speed. Vocabulary collected one breath at a time — tomorrow’s lab uses all of it. What today covered, in one line: The domain’s vocabulary drilled, plus the file, web, and FTP roles that complete a company server. Today’s task, if you are following along: The one-breath definitions: every AD term said in one breath (“an OU is the folder you apply policy to”). The short version: The domain’s words, installed at speed. Which AD term took the most repetitions to own?',
         story:
-          '“Walk me through creating a new user.” Ten beats, sixty seconds, calm. Day 46 of Uneek Academy’s Zero to IT-Ready course. “Where did you learn that?” — “I drilled the script until smooth.” Today I drilled mine.',
+          '“Walk me through creating a new user.” Ten beats, sixty seconds, calm. Day 46 of Uneek Academy’s Zero to IT-Ready course. “Where did you learn that?” — “I drilled the script until smooth.” Today I drilled mine. The ground covered today: The domain’s vocabulary drilled, plus the file, web, and FTP roles that complete a company server. My try-on: The one-breath definitions: every AD term said in one breath (“an OU is the folder you apply policy to”). The day’s vocabulary, now mine to use: AD terminology, File & web roles, FTP & transfers. Which AD term took the most repetitions to own?',
       },
     },
   },
@@ -525,11 +525,11 @@ export const itInfraWeek7: Lesson[] = [
       question: 'What did the denied-account test prove about your design?',
       posts: {
         reflective:
-          'Lab day (Uneek Academy’s Zero to IT-Ready, Extension): built a mini company domain — DC promoted, client joined, users and groups in OUs, authorised DHCP, a share with group permissions and BOTH-SIDES tests. Snapshot before promotion. The domain-in-a-folder story: “most candidates describe a domain; you showed one.” My folder exists.',
+          'Lab day (Uneek Academy’s Zero to IT-Ready, Extension): built a mini company domain — DC promoted, client joined, users and groups in OUs, authorised DHCP, a share with group permissions and BOTH-SIDES tests. Snapshot before promotion. The domain-in-a-folder story: “most candidates describe a domain; you showed one.” My folder exists. What today covered, in one line: The Extension’s flagship lab: a domain controller, a joined client, users and groups, DHCP, and a shared folder — a company in miniature. If you remember one line: Today your VMs become a company. What did the denied-account test prove about your design?',
         direct:
-          'Built a small Windows domain today: domain controller, joined client, AD users and groups, DHCP, shared folder with tested permissions — in free VMs. Uneek Academy’s Zero to IT-Ready, Extension track. This is the flagship artefact of the course.',
+          'Built a small Windows domain today: domain controller, joined client, AD users and groups, DHCP, shared folder with tested permissions — in free VMs. Uneek Academy’s Zero to IT-Ready, Extension track. This is the flagship artefact of the course. What today covered, in one line: The Extension’s flagship lab: a domain controller, a joined client, users and groups, DHCP, and a shared folder — a company in miniature. Names matter: Domain build, Client join, Shares & policy are working words now, not just definitions. The short version: Today your VMs become a company. What did the denied-account test prove about your design?',
         story:
-          'One learner kept their domain lab as a single dated folder. At interview: “have you ever built a domain?” — the folder answered. Day 47 of Uneek Academy’s Zero to IT-Ready course. “Most candidates describe one. You showed one.”',
+          'One learner kept their domain lab as a single dated folder. At interview: “have you ever built a domain?” — the folder answered. Day 47 of Uneek Academy’s Zero to IT-Ready course. “Most candidates describe one. You showed one.” What today covered, in one line: The Extension’s flagship lab: a domain controller, a joined client, users and groups, DHCP, and a shared folder — a company in miniature. The day’s vocabulary, now mine to use: Domain build, Client join, Shares & policy. If you remember one line: Today your VMs become a company. What did the denied-account test prove about your design?',
       },
     },
   },
@@ -629,11 +629,11 @@ export const itInfraWeek7: Lesson[] = [
       question: 'Which mystery round taught you the most?',
       posts: {
         reflective:
-          'Game day, week 7 of Uneek Academy’s Zero to IT-Ready: OU placement puzzles, permission inheritance races, and GPO mysteries (“the interns’ desktops changed — three questions to the cause”). The groups-first rule locked in the golden rule in speech. The mystery-round-that-got-the-job story: the right three questions beat the right answer.',
+          'Game day, week 7 of Uneek Academy’s Zero to IT-Ready: OU placement puzzles, permission inheritance races, and GPO mysteries (“the interns’ desktops changed — three questions to the cause”). The groups-first rule locked in the golden rule in speech. The mystery-round-that-got-the-job story: the right three questions beat the right answer. Today’s territory, mapped: Windows Server week at game speed: OU placement puzzles, permission inheritance races, and GPO mystery rounds. Names matter: Directory reflexes, Permission logic, Policy thinking are working words now, not just definitions. The short version: Where people go, who gets what, and why the desktops changed. Which mystery round taught you the most?',
         direct:
-          'Day 48 of Uneek Academy’s IT course: game day — domain puzzles. OU sorting, effective-access races, GPO mysteries at three questions each. AD at reflex speed — and the deck joins the week-10 olympiad.',
+          'Day 48 of Uneek Academy’s IT course: game day — domain puzzles. OU sorting, effective-access races, GPO mysteries at three questions each. AD at reflex speed — and the deck joins the week-10 olympiad. The ground covered today: Windows Server week at game speed: OU placement puzzles, permission inheritance races, and GPO mystery rounds. Today’s task, if you are following along: Game rule: every permission answer names the GROUP first (“the Sales group gets read because…”). If you remember one line: Where people go, who gets what, and why the desktops changed. Which mystery round taught you the most?',
         story:
-          'An interview’s technical round was one mystery: mapped drives vanished. Three questions — which OU, which GPO, which groups — and the mislinked policy named. Day 48 of Uneek Academy’s Zero to IT-Ready course. “You asked exactly the right three.” The game deck rehearsed those questions.',
+          'An interview’s technical round was one mystery: mapped drives vanished. Three questions — which OU, which GPO, which groups — and the mislinked policy named. Day 48 of Uneek Academy’s Zero to IT-Ready course. “You asked exactly the right three.” The game deck rehearsed those questions. Today’s hands-on: Game rule: every permission answer names the GROUP first (“the Sales group gets read because…”). The day’s vocabulary, now mine to use: Directory reflexes, Permission logic, Policy thinking. If you remember one line: Where people go, who gets what, and why the desktops changed. Which mystery round taught you the most?',
       },
     },
   },
@@ -734,11 +734,11 @@ export const itInfraWeek7: Lesson[] = [
       question: 'What is your one confusing thing heading into cloud week?',
       posts: {
         reflective:
-          'Week 7 recap (Uneek Academy’s Zero to IT-Ready, Extension): Windows Server roles, AD structure and lifecycles, DNS/DHCP/GPO in the domain, and the mini company domain — built, logged, and proven with the denied-account test. Showed it to my study partner. “One identity, many machines.” The black box is opened.',
+          'Week 7 recap (Uneek Academy’s Zero to IT-Ready, Extension): Windows Server roles, AD structure and lifecycles, DNS/DHCP/GPO in the domain, and the mini company domain — built, logged, and proven with the denied-account test. Showed it to my study partner. “One identity, many machines.” The black box is opened. Today’s territory, mapped: Five ideas: Windows Server, AD structure, DNS/DHCP/GPO, the file and web roles, and the mini-domain lab. Today’s hands-on: Show the domain lab to someone — walk them through the login, the share, and the denied account. What is your one confusing thing heading into cloud week?',
         direct:
-          'Week 7 done (Zero to IT-Ready): the Windows domain — installed, joined, policed, shared, tested. Free VMs, real skills, folder-shaped evidence. Week 8: cloud fundamentals — AWS, Azure, and the shared responsibility line.',
+          'Week 7 done (Zero to IT-Ready): the Windows domain — installed, joined, policed, shared, tested. Free VMs, real skills, folder-shaped evidence. Week 8: cloud fundamentals — AWS, Azure, and the shared responsibility line. Today’s territory, mapped: Five ideas: Windows Server, AD structure, DNS/DHCP/GPO, the file and web roles, and the mini-domain lab. Do this today: Show the domain lab to someone — walk them through the login, the share, and the denied account. The short version: The domain, built and proven, is in your hands. What is your one confusing thing heading into cloud week?',
         story:
-          'Tonight my domain logged in a client, served a share, and denied the wrong account — all watched by a friend I narrated it to. Week 7 of Uneek Academy’s Zero to IT-Ready course. The company’s identity system is no longer a black box.',
+          'Tonight my domain logged in a client, served a share, and denied the wrong account — all watched by a friend I narrated it to. Week 7 of Uneek Academy’s Zero to IT-Ready course. The company’s identity system is no longer a black box. The ground covered today: Five ideas: Windows Server, AD structure, DNS/DHCP/GPO, the file and web roles, and the mini-domain lab. Today’s working words: Week 7 synthesis — used, not just defined. The short version: The domain, built and proven, is in your hands. What is your one confusing thing heading into cloud week?',
       },
     },
   },
