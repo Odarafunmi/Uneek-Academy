@@ -111,7 +111,14 @@ export function AuthForm({
     const sb = getSupabase();
     if (!sb || !sentTo) return;
     setBusy(true);
-    await sb.auth.resend({ type: 'signup', email: sentTo });
+    await sb.auth.resend({
+      type: 'signup',
+      email: sentTo,
+      options: {
+        emailRedirectTo:
+          typeof window !== 'undefined' ? `${window.location.origin}/auth` : undefined,
+      },
+    });
     setBusy(false);
     setResent(true);
   }

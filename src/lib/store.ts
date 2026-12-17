@@ -192,7 +192,13 @@ export const useApp = create<AppState>()(
           const { data, error } = await sb.auth.signUp({
             email: key,
             password,
-            options: { data: { name: name.trim() } },
+            options: {
+              data: { name: name.trim() },
+              // confirmation link returns to THIS app origin (preview or production),
+              // not the default site_url fallback
+              emailRedirectTo:
+                typeof window !== 'undefined' ? `${window.location.origin}/auth` : undefined,
+            },
           });
           if (error) return { error: friendlyAuthError(error.message) };
           if (data.user && (data.user.identities?.length ?? 1) === 0)
