@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useApp, type AuthIntent } from '@/lib/store';
+import { useApp, adoptSupabaseUser, type AuthIntent } from '@/lib/store';
+import { getSupabase, supabaseEnabled, type SbUser } from '@/lib/supabase';
 import { Logo } from './illustrations';
 import { Arrow } from './ui';
 import { X, Lock, Mail, User } from 'lucide-react';
@@ -49,7 +50,8 @@ export function authHrefFor(intent: Exclude<AuthIntent, null>): string {
 
 /**
  * Shared sign up / sign in form.
- * Local accounts only (stored in the browser) — Google sign-in arrives at v3.
+ * Supabase accounts (email + password, confirmation email, Google) when the
+ * backend is configured — device-only fallback accounts otherwise.
  */
 export function AuthForm({
   mode,
@@ -64,11 +66,14 @@ export function AuthForm({
 }) {
   const signUp = useApp((s) => s.signUp);
   const signIn = useApp((s) => s.signIn);
+  const signInWithGoogle = useApp((s) => s.signInWithGoogle);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const [resent, setResent] = useState(false);
 
   const isSignup = mode === 'signup';
 
@@ -76,16 +81,74 @@ export function AuthForm({
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const err = isSignup
+    const res = isSignup
       ? await signUp(name, email, password)
       : await signIn(email, password);
     setBusy(false);
-    if (err) {
-      setError(err);
+    if (res.error) {
+      setError(res.error);
+      return;
+    }
+    if (res.needsEmailConfirm) {
+      setSentTo(email.trim().toLowerCase());
       return;
     }
     setPassword('');
     onSuccess?.();
+  }
+
+  async function google() {
+    setBusy(true);
+    setError(null);
+    const err = await signInWithGoogle();
+    setBusy(false);
+    if (err) setError(err);
+    // on success the browser redirects to Google and back — SupabaseAuthBridge
+    // adopts the session on return
+  }
+
+  async function resend() {
+    const sb = getSupabase();
+    if (!sb || !sentTo) return;
+    setBusy(true);
+    await sb.auth.resend({ type: 'signup', email: sentTo });
+    setBusy(false);
+    setResent(true);
+  }
+
+  // ---- confirmation-email sent state ----
+  if (sentTo) {
+    return (
+      <div className="w-full">
+        <h2 className="t-h2 mt-2" style={{ fontSize: 30, lineHeight: '36px' }}>
+          Check your email
+        </h2>
+        <p className="t-small mt-3" style={{ color: 'var(--muted)' }}>
+          We sent a confirmation link to <strong style={{ color: 'var(--text)' }}>{sentTo}</strong>.
+          Click the link to activate your account — then sign in on any phone or
+          computer with your email and password.
+        </p>
+        {resent && (
+          <p className="t-small mt-3 rounded-input p-3" style={{ background: 'var(--primary-tint)', color: 'var(--primary)' }}>
+            Sent again — give it a minute to arrive (check spam too).
+          </p>
+        )}
+        <button type="button" onClick={resend} disabled={busy} className="btn btn-primary mt-5 w-full">
+          {busy ? 'One moment…' : 'Resend the email'} <Arrow />
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setSentTo(null);
+            setResent(false);
+            onModeChange('signin');
+          }}
+          className="btn btn-ghost mt-3 w-full"
+        >
+          Back to sign in
+        </button>
+      </div>
+    );
   }
 
   return (
@@ -125,8 +188,8 @@ export function AuthForm({
       </h2>
       <p className="t-small mt-2" style={{ color: 'var(--muted)' }}>
         {isSignup
-          ? 'Your profile and progress are saved in this browser for now. Google sign-in arrives at v3.'
-          : 'Sign in to pick up your streak and continue learning.'}
+          ? 'One account for every device — we email you a confirmation link, then you can sign in anywhere.'
+          : 'Sign in with your email and password on any device to pick up where you left off.'}
       </p>
 
       <div className="mt-5 space-y-4">
@@ -184,11 +247,12 @@ export function AuthForm({
 
       <button
         type="button"
-        disabled
+        onClick={google}
+        disabled={busy}
         className="btn btn-ghost mt-3 w-full"
-        title="Arriving in v3"
+        title={supabaseEnabled() ? 'Sign in with your Google account' : 'Needs the Supabase backend (see DEPLOY.md)'}
       >
-        <GoogleGlyph /> Continue with Google (v3)
+        <GoogleGlyph /> Continue with Google
       </button>
 
       <p className="t-body mt-5 text-center" style={{ color: 'var(--muted)' }}>
@@ -218,6 +282,28 @@ function Field({ icon, label, children }: { icon: React.ReactNode; label: string
       </div>
     </label>
   );
+}
+
+/**
+ * Keeps the signed-in account in the app store: restores the Supabase session
+ * on page load and adopts the user after Google OAuth returns to the app.
+ * Mount once (providers.tsx). No-op when Supabase is not configured.
+ */
+export function SupabaseAuthBridge() {
+  useEffect(() => {
+    const sb = getSupabase();
+    if (!sb) return;
+    const { data: sub } = sb.auth.onAuthStateChange((event, session) => {
+      if (session?.user && (event === 'INITIAL_SESSION' || event === 'SIGNED_IN')) {
+        void adoptSupabaseUser(session.user as SbUser);
+      }
+      if (event === 'SIGNED_OUT') {
+        useApp.setState({ account: null });
+      }
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+  return null;
 }
 
 function GoogleGlyph() {

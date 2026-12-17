@@ -3,6 +3,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { canDeleteArticle, canEditArticle, canManageContent } from './rbac';
+import { getSupabase, friendlyAuthError, type SbUser } from './supabase';
 import type {
   Article,
   CourseProgress,
@@ -24,17 +25,20 @@ function daysBetween(a: string, b: string): number {
   return Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000);
 }
 
-/* ---------- local account (device-only for now; Google sign-in at v3) ---------- */
+/* ---------- accounts (Supabase when configured, device-only fallback) ---------- */
 
 export interface LocalAccount {
   name: string;
   email: string;
-  /** SHA-256 (with per-email salt) — never a plaintext password */
+  /** SHA-256 (with per-email salt) — never a plaintext password; empty for Supabase accounts */
   passwordHash: string;
   createdAt: string;
   /** access role — content publishing is admin-only (lib/rbac.ts) */
   role: Role;
 }
+
+/** Result of a sign-up / sign-in attempt. */
+export type AuthResult = { error: string | null; needsEmailConfirm?: boolean };
 
 /** Admin-published library item stored on this device (until the backend lands). */
 export interface CustomArticle extends Article {
@@ -90,8 +94,9 @@ export interface AppState {
   weakConcepts: Record<string, string[]>;
 
   /* auth actions */
-  signUp: (name: string, email: string, password: string) => Promise<string | null>;
-  signIn: (email: string, password: string) => Promise<string | null>;
+  signUp: (name: string, email: string, password: string) => Promise<AuthResult>;
+  signIn: (email: string, password: string) => Promise<AuthResult>;
+  signInWithGoogle: () => Promise<string | null>;
   signOut: () => void;
   openAuth: (mode?: 'signup' | 'signin', intent?: AuthIntent) => void;
   closeAuth: () => void;
@@ -177,11 +182,43 @@ export const useApp = create<AppState>()(
 
       signUp: async (name, email, password) => {
         const key = email.trim().toLowerCase();
-        if (!name.trim()) return 'Please enter your name.';
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(key)) return 'Please enter a valid email.';
-        if (password.length < 6) return 'Password needs at least 6 characters.';
+        if (!name.trim()) return { error: 'Please enter your name.' };
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(key)) return { error: 'Please enter a valid email.' };
+        if (password.length < 6) return { error: 'Password needs at least 6 characters.' };
         const s = get();
-        if (s.accounts[key]) return 'An account already exists for this email — sign in instead.';
+        const sb = getSupabase();
+        if (sb) {
+          // real account — works on any device; confirmation email is sent by Supabase
+          const { data, error } = await sb.auth.signUp({
+            email: key,
+            password,
+            options: { data: { name: name.trim() } },
+          });
+          if (error) return { error: friendlyAuthError(error.message) };
+          if (data.user && (data.user.identities?.length ?? 1) === 0)
+            return { error: 'An account already exists for this email — sign in instead.' };
+          if (!data.session || !data.user) return { error: null, needsEmailConfirm: true };
+          const account: LocalAccount = {
+            name: name.trim(),
+            email: key,
+            passwordHash: '',
+            createdAt: (data.user.created_at ?? todayKey()).slice(0, 10),
+            role: 'learner',
+          };
+          const snap = snapshot(s);
+          void sb.from('profiles').upsert({ id: data.user.id, name: account.name, email: key });
+          set({
+            accounts: { ...s.accounts, [key]: account },
+            accountData: { ...s.accountData, [key]: snap },
+            account,
+            authOpen: false,
+            authIntent: null,
+            profile: snap.profile ?? { name: account.name, joinedAt: account.createdAt },
+          });
+          return { error: null };
+        }
+        // device-only fallback (no Supabase configured)
+        if (s.accounts[key]) return { error: 'An account already exists for this email — sign in instead.' };
         const account: LocalAccount = {
           name: name.trim(),
           email: key,
@@ -199,16 +236,23 @@ export const useApp = create<AppState>()(
           authIntent: null,
           profile: data.profile ?? { name: account.name, joinedAt: account.createdAt },
         });
-        return null;
+        return { error: null };
       },
 
       signIn: async (email, password) => {
         const key = email.trim().toLowerCase();
         const s = get();
+        const sb = getSupabase();
+        if (sb) {
+          const { data, error } = await sb.auth.signInWithPassword({ email: key, password });
+          if (error) return { error: friendlyAuthError(error.message) };
+          if (data.user) await adoptSupabaseUser(data.user as SbUser);
+          return { error: null };
+        }
         const account = s.accounts[key];
-        if (!account) return 'No local account for this email — sign up instead.';
+        if (!account) return { error: 'No account for this email — sign up instead.' };
         const hash = await hashPassword(key, password);
-        if (hash !== account.passwordHash) return 'That password does not match.';
+        if (hash !== account.passwordHash) return { error: 'That password does not match.' };
         // Stash current working data under the outgoing account, then load the new one.
         const accountData = { ...s.accountData };
         if (s.account) accountData[s.account.email] = snapshot(s);
@@ -221,13 +265,28 @@ export const useApp = create<AppState>()(
           authOpen: false,
           authIntent: null,
         });
-        return null;
+        return { error: null };
+      },
+
+      signInWithGoogle: async () => {
+        const sb = getSupabase();
+        if (!sb) return 'Google sign-in needs the Supabase backend configured (see DEPLOY.md).';
+        const { error } = await sb.auth.signInWithOAuth({
+          provider: 'google',
+          options: {
+            redirectTo:
+              typeof window !== 'undefined' ? `${window.location.origin}/auth` : undefined,
+          },
+        });
+        if (error) return friendlyAuthError(error.message);
+        return null; // browser redirects to Google, then back to /auth
       },
 
       signOut: () => {
         const s = get();
         const accountData = { ...s.accountData };
         if (s.account) accountData[s.account.email] = snapshot(s);
+        void getSupabase()?.auth.signOut();
         set({ account: null, accountData, authOpen: false });
       },
 
@@ -407,6 +466,57 @@ export const useApp = create<AppState>()(
 );
 
 /* ---------- selectors / helpers ---------- */
+
+/**
+ * Adopt a Supabase user as the signed-in account — used on page load and after
+ * OAuth returns, so the same email/password works on any device. The profile
+ * (name, joined) is read from the server; course progress remains device-local
+ * for now (server progress sync can ride on this later).
+ */
+export async function adoptSupabaseUser(user: SbUser): Promise<void> {
+  const s = useApp.getState();
+  const key = (user.email ?? '').trim().toLowerCase();
+  if (!key) return;
+  const account: LocalAccount = {
+    name: ((user.user_metadata as { name?: string } | null)?.name || key.split('@')[0]) as string,
+    email: key,
+    passwordHash: '',
+    createdAt: (user.created_at ?? todayKey()).slice(0, 10),
+    role: s.accounts[key]?.role ?? 'learner',
+  };
+  const accountData = { ...s.accountData };
+  if (s.account && s.account.email !== key) accountData[s.account.email] = snapshot(s);
+  const data = accountData[key] ?? blankData();
+  let profile = data.profile ?? { name: account.name, joinedAt: account.createdAt };
+  try {
+    const sb = getSupabase();
+    if (sb) {
+      const { data: row } = await sb
+        .from('profiles')
+        .select('name, joined_at')
+        .eq('id', user.id)
+        .maybeSingle();
+      if (row) {
+        profile = {
+          name: (row.name as string) || account.name,
+          joinedAt: String(row.joined_at ?? account.createdAt).slice(0, 10),
+        };
+      }
+    }
+  } catch {
+    /* offline — keep the local profile copy */
+  }
+  useApp.setState({
+    account,
+    accounts: { ...s.accounts, [key]: account },
+    accountData: { ...accountData, [key]: data },
+    ...data,
+    profile,
+    authOpen: false,
+    authIntent: null,
+  });
+}
+
 
 export function levelTitle(xp: number, course: { levelTitles: { title: string; xp: number }[] }) {
   let title = course.levelTitles[0]?.title ?? 'Observer';
