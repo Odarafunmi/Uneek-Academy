@@ -87,10 +87,23 @@ computer. The Supabase project (`uneek-academy`) already has:
 - email confirmations **on** (Supabase mails the confirmation link automatically)
 - redirect allow-list for localhost + preview hosts
 
-**Wire the web app to it:** copy `.env.example` to `.env.local` and fill in the
-project URL + **publishable** key (Supabase dashboard → Settings → API). For a
-hosted deploy, set the same two values as environment variables on the web
-service. The secret/service_role key never belongs in the app or the repo.
+**Wire the web app to it:** nothing to do — the project URL + **publishable** key
+are committed in `.env.production` and `.env.development`, so every `next build`
+(Vercel, Render, local) connects automatically. These two values are public by
+design (they ship in every visitor's browser); to point the app at a *different*
+Supabase project, override them with environment variables on the web service or
+edit those two files. The secret/service_role key never belongs in the app or
+the repo — if it ever leaks, rotate it in the Supabase dashboard.
+
+**Member approval (the door policy):** anyone can create an account (Google or
+email), but every new member starts as `access_status = 'pending'` and sees a
+"awaiting approval" screen until the academy admin approves them at
+`https://YOUR-SITE/admin` (also linked in the app menu). The admin's own email is
+auto-approved + admin on signup via the `handle_new_user` trigger (see
+`supabase/migrations/20261021_member_access_approval.sql`); every other email
+waits. Approve/deny lives in the `profiles.access_status` column; RLS lets only
+the admin read/update all rows, and a trigger stops members from granting
+themselves access.
 
 **Turn on the Google button** (one-time, needs your Google account):
 
@@ -117,8 +130,8 @@ on can be confirmed from Authentication → Users in the dashboard.
 | chat service | `EMBEDDING_PROVIDER` | `hash` (small) or `st` (sharper, needs ~1GB RAM) |
 | chat service | `AUTO_INGEST` | `1` = load course corpus when the store is empty |
 | web service | `CHAT_BACKEND_URL` | the chat service URL (Render fills this automatically) |
-| web service | `NEXT_PUBLIC_SUPABASE_URL` | `https://YOUR-PROJECT-REF.supabase.co` (accounts) |
-| web service | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the **publishable/anon** key (never the secret key) |
+| web service | `NEXT_PUBLIC_SUPABASE_URL` | accounts — baked into `.env.production`, override only for a different project |
+| web service | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | publishable/anon key — baked in the same way (never the secret key) |
 
 Keys live only in environment variables — never in code, never in git, never logged.
 

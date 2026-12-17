@@ -5,6 +5,7 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import { canDeleteArticle, canEditArticle, canManageContent } from './rbac';
 import { getSupabase, friendlyAuthError, type SbUser } from './supabase';
 import type {
+  AccessStatus,
   Article,
   CourseProgress,
   DayProgress,
@@ -35,6 +36,10 @@ export interface LocalAccount {
   createdAt: string;
   /** access role — content publishing is admin-only (lib/rbac.ts) */
   role: Role;
+  /** member access state — new sign-ups await the academy admin's approval */
+  accessStatus: AccessStatus;
+  /** can approve/deny members (from Supabase profiles.is_admin) */
+  isAdmin: boolean;
 }
 
 /** Result of a sign-up / sign-in attempt. */
@@ -98,6 +103,8 @@ export interface AppState {
   signIn: (email: string, password: string) => Promise<AuthResult>;
   signInWithGoogle: () => Promise<string | null>;
   signOut: () => void;
+  /** re-read this member's access state from the server ("Check again" button) */
+  refreshAccess: () => Promise<AccessStatus | null>;
   openAuth: (mode?: 'signup' | 'signin', intent?: AuthIntent) => void;
   closeAuth: () => void;
   /** grant / revoke admin role on the signed-in local account (demo until server RBAC) */
@@ -210,6 +217,8 @@ export const useApp = create<AppState>()(
             passwordHash: '',
             createdAt: (data.user.created_at ?? todayKey()).slice(0, 10),
             role: 'learner',
+            accessStatus: 'pending',
+            isAdmin: false,
           };
           const snap = snapshot(s);
           void sb.from('profiles').upsert({ id: data.user.id, name: account.name, email: key });
@@ -231,6 +240,10 @@ export const useApp = create<AppState>()(
           passwordHash: await hashPassword(key, password),
           createdAt: todayKey(),
           role: 'learner',
+          // device-only fallback (no Supabase configured) is the owner's own
+          // demo environment — no approval gate without a server
+          accessStatus: 'approved',
+          isAdmin: false,
         };
         // First signup on this device adopts any existing local progress.
         const data = snapshot(s);
@@ -294,6 +307,36 @@ export const useApp = create<AppState>()(
         if (s.account) accountData[s.account.email] = snapshot(s);
         void getSupabase()?.auth.signOut();
         set({ account: null, accountData, authOpen: false });
+      },
+
+      refreshAccess: async () => {
+        const s = get();
+        const acc = s.account;
+        const sb = getSupabase();
+        if (!acc || !sb) return null;
+        try {
+          const { data: row } = await sb
+            .from('profiles')
+            .select('access_status, is_admin')
+            .eq('email', acc.email)
+            .maybeSingle();
+          if (!row) return acc.accessStatus ?? 'pending';
+          const accessStatus = (row.access_status as AccessStatus) ?? 'pending';
+          const isAdmin = Boolean(row.is_admin);
+          const account: LocalAccount = {
+            ...acc,
+            accessStatus,
+            isAdmin,
+            role: isAdmin ? 'admin' : acc.role,
+          };
+          set({
+            account,
+            accounts: { ...s.accounts, [account.email]: account },
+          });
+          return accessStatus;
+        } catch {
+          return acc.accessStatus ?? 'pending';
+        }
       },
 
       setTheme: (theme) => set({ theme }),
@@ -489,6 +532,10 @@ export async function adoptSupabaseUser(user: SbUser): Promise<void> {
     passwordHash: '',
     createdAt: (user.created_at ?? todayKey()).slice(0, 10),
     role: s.accounts[key]?.role ?? 'learner',
+    // until the server says otherwise, a returning member keeps their known
+    // state; a brand-new member waits for approval
+    accessStatus: s.accounts[key]?.accessStatus ?? 'pending',
+    isAdmin: s.accounts[key]?.isAdmin ?? false,
   };
   const accountData = { ...s.accountData };
   if (s.account && s.account.email !== key) accountData[s.account.email] = snapshot(s);
@@ -499,7 +546,7 @@ export async function adoptSupabaseUser(user: SbUser): Promise<void> {
     if (sb) {
       const { data: row } = await sb
         .from('profiles')
-        .select('name, joined_at')
+        .select('name, joined_at, access_status, is_admin')
         .eq('id', user.id)
         .maybeSingle();
       if (row) {
@@ -507,6 +554,9 @@ export async function adoptSupabaseUser(user: SbUser): Promise<void> {
           name: (row.name as string) || account.name,
           joinedAt: String(row.joined_at ?? account.createdAt).slice(0, 10),
         };
+        account.accessStatus = (row.access_status as AccessStatus) ?? 'pending';
+        account.isAdmin = Boolean(row.is_admin);
+        if (account.isAdmin) account.role = 'admin';
       }
     }
   } catch {
