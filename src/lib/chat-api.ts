@@ -7,6 +7,7 @@
  * fallback replies are flagged `offline_demo` so the UI can label them honestly.
  */
 import { askMentor, type HistoryEntry, type MentorSource } from '@/lib/mentor';
+import { getSupabase } from '@/lib/supabase';
 
 export type ChatBadge = 'course' | 'web';
 
@@ -39,8 +40,15 @@ interface ApiReply {
 
 const TIMEOUT_MS = 90_000;
 
-function userId(): string {
+async function userId(): Promise<string> {
+  // signed-in Supabase accounts get their real user id — chat history and the
+  // feedback/review loop follow the account across devices
   try {
+    const sb = getSupabase();
+    if (sb) {
+      const { data } = await sb.auth.getSession();
+      if (data.session?.user?.id) return 'sb:' + data.session.user.id;
+    }
     const raw = localStorage.getItem('uneek-academy-v1') ?? '';
     const email = /"email":"([^"]+)"/.exec(raw)?.[1] ?? '';
     if (!email) return 'anonymous';
@@ -59,7 +67,7 @@ async function postChat(path: string, body: unknown): Promise<ApiReply | null> {
   try {
     const r = await fetch(`/api/chat/${path}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-User-Id': userId() },
+      headers: { 'Content-Type': 'application/json', 'X-User-Id': await userId() },
       body: JSON.stringify(body),
       signal: ctrl.signal,
     });
@@ -93,7 +101,8 @@ export async function sendGeneralChat(
   message: string,
   history: HistoryEntry[],
 ): Promise<ChatReply> {
-  const api = await postChat('general', { message, history: toRoles(history), user_id: userId() });
+  const uid = await userId();
+  const api = await postChat('general', { message, history: toRoles(history), user_id: uid });
   if (api) return mapReply(api);
   const local = await askMentor(message, 'assistant', 'all', history);
   return { ...local, badges: [], offline_demo: true };
@@ -106,12 +115,13 @@ export async function sendCourseChat(
   tutorId: string,
   history: HistoryEntry[],
 ): Promise<ChatReply> {
+  const uid = await userId();
   const api = await postChat('course', {
     message,
     course_id: courseId,
     tutor_id: tutorId,
     history: toRoles(history),
-    user_id: userId(),
+    user_id: uid,
   });
   if (api) return mapReply(api);
   const local = await askMentor(message, tutorId, courseId, history);
@@ -127,7 +137,7 @@ export async function sendFeedback(
   try {
     const r = await fetch('/api/chat/feedback', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-User-Id': userId() },
+      headers: { 'Content-Type': 'application/json', 'X-User-Id': await userId() },
       body: JSON.stringify({ message_id: messageId, rating, comment }),
     });
     return r.ok;

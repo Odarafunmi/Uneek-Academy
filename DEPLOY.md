@@ -76,6 +76,36 @@ docker run -p 3000:3000 -e CHAT_BACKEND_URL=https://your-chat-host uneek-web
 - **Just home use**: run `npm run dev` on a laptop — the phone on the same Wi-Fi
   opens `http://<laptop-ip>:3000` and gets the full experience with zero hosting.
 
+## Accounts & sign-in (Supabase)
+
+The app signs users in with **email + password (with a confirmation email)** and
+**Google (Gmail)** via Supabase Auth — the same account works on every phone and
+computer. The Supabase project (`uneek-academy`) already has:
+
+- `profiles` table with row-level security (each user sees only their own row),
+  auto-created on signup by a database trigger
+- email confirmations **on** (Supabase mails the confirmation link automatically)
+- redirect allow-list for localhost + preview hosts
+
+**Wire the web app to it:** copy `.env.example` to `.env.local` and fill in the
+project URL + **publishable** key (Supabase dashboard → Settings → API). For a
+hosted deploy, set the same two values as environment variables on the web
+service. The secret/service_role key never belongs in the app or the repo.
+
+**Turn on the Google button** (one-time, needs your Google account):
+
+1. `console.cloud.google.com` → APIs & Services → Credentials → **Create OAuth
+   client ID** (Web). Add the authorized redirect URI
+   `https://YOUR-PROJECT-REF.supabase.co/auth/v1/callback`.
+2. Supabase dashboard → **Authentication → Providers → Google**: paste the
+   client ID + secret and enable.
+3. Done — "Continue with Google" in the sign-in pop-up now works.
+
+Notes: course progress is stored per device for now (the account, profile and
+chat history already follow the user); server-side progress sync can be added on
+top of the same `profiles` setup. Users who signed up before confirm-email was
+on can be confirmed from Authentication → Users in the dashboard.
+
 ## Environment variables (the whole list)
 
 | Where | Variable | Value |
@@ -87,6 +117,8 @@ docker run -p 3000:3000 -e CHAT_BACKEND_URL=https://your-chat-host uneek-web
 | chat service | `EMBEDDING_PROVIDER` | `hash` (small) or `st` (sharper, needs ~1GB RAM) |
 | chat service | `AUTO_INGEST` | `1` = load course corpus when the store is empty |
 | web service | `CHAT_BACKEND_URL` | the chat service URL (Render fills this automatically) |
+| web service | `NEXT_PUBLIC_SUPABASE_URL` | `https://YOUR-PROJECT-REF.supabase.co` (accounts) |
+| web service | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the **publishable/anon** key (never the secret key) |
 
 Keys live only in environment variables — never in code, never in git, never logged.
 
