@@ -56,7 +56,14 @@ if (process.env.CHAT_BACKEND !== '0' && existsSync(uvicorn)) {
 }
 
 console.log('› web: starting next dev');
-const next = launch('npx', ['next', 'dev', '-H', '0.0.0.0', '-p', '3000'], { cwd: root });
+// use the LOCAL pinned Next.js — never let npx fetch a random latest major
+const nextBin = path.join(root, 'node_modules', '.bin', 'next');
+if (!existsSync(nextBin)) {
+  console.error('› node_modules is missing — run `npm install` first (then `npm run dev` again).');
+  shutdown();
+  process.exit(1);
+}
+const next = launch(nextBin, ['dev', '-H', '0.0.0.0', '-p', '3000'], { cwd: root });
 
 function shutdown() {
   for (const c of children) {
