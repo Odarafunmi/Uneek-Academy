@@ -117,6 +117,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                       </Link>
                     );
                   })}
+                  {account.isAdmin && (
+                    <Link
+                      href="/admin"
+                      className={`app-nav-link mx-2 my-1 flex items-center justify-between px-3.5 py-2.5 t-label ${pathname.startsWith('/admin') ? 'active' : ''}`}
+                    >
+                      Approve members
+                    </Link>
+                  )}
                   <button
                     onClick={() => {
                       if (confirm('Sign out of this device? Your local progress stays saved.')) {

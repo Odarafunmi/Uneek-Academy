@@ -3,6 +3,9 @@ export type LessonType = 'reading' | 'video' | 'interactive' | 'review' | 'rest'
 /** Account role — content publishing is admin-only (see lib/rbac.ts). */
 export type Role = 'learner' | 'admin';
 
+/** Member access state — new sign-ups wait for the academy admin's approval. */
+export type AccessStatus = 'pending' | 'approved' | 'denied';
+
 export type QuestionKind = 'mcq' | 'truefalse' | 'scenario';
 
 export interface ExerciseQuestion {
