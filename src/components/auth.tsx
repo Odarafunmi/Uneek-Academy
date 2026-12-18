@@ -422,6 +422,16 @@ export function AuthPageClient() {
     router.push(next);
   };
 
+  // OAuth return (Google) or a pre-existing session: once an account is in,
+  // send the member where the courses live (or to the requested deep link).
+  // Pending members pass through too — the access gate shows their status.
+  useEffect(() => {
+    if (!account) return;
+    if (enrollSlug) enroll(enrollSlug);
+    router.replace(next);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [account?.email]);
+
   return (
     <div className="flex min-h-screen">
       <div className="relative hidden flex-1 lg:block">
