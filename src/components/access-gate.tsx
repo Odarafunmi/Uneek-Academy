@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Logo } from './illustrations';
 import { useApp } from '@/lib/store';
 
@@ -19,6 +20,7 @@ export function AccessGate({ children }: { children: React.ReactNode }) {
 function AccessStatusScreen({ name, status }: { name: string; status: 'pending' | 'denied' }) {
   const signOut = useApp((s) => s.signOut);
   const refreshAccess = useApp((s) => s.refreshAccess);
+  const router = useRouter();
   const [checking, setChecking] = useState(false);
 
   const pending = status === 'pending';
@@ -62,8 +64,10 @@ function AccessStatusScreen({ name, status }: { name: string; status: 'pending' 
                 disabled={checking}
                 onClick={async () => {
                   setChecking(true);
-                  await refreshAccess();
+                  const result = await refreshAccess();
                   setChecking(false);
+                  // approved — send the member straight to the courses
+                  if (result === 'approved') router.push('/app');
                 }}
               >
                 {checking ? 'Checking…' : 'Check again'}
