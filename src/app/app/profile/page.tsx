@@ -1,15 +1,28 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useApp, levelTitle } from '@/lib/store';
+import { useApp, levelTitle, freezeAvailable } from '@/lib/store';
 import { allCourses, psychology } from '@/lib/courses';
 import { lessonsForCourse } from '@/content/psychology';
 import { SectionLabel, ProgressRing, PillTag, StreakChip } from '@/components/ui';
+import { FreezeStatus } from '@/components/streak-freeze';
 import { ThemeToggle } from '@/components/theme';
 
 export default function ProfilePage() {
-  const { profile, setProfile, progress, enrolled, streak, hydrated, reset, account, setRole } =
-    useApp();
+  const {
+    profile,
+    setProfile,
+    progress,
+    enrolled,
+    streak,
+    hydrated,
+    reset,
+    account,
+    setRole,
+    syncing,
+    lastSyncedAt,
+    syncError,
+  } = useApp();
   const [mounted, setMounted] = useState(false);
   const [name, setName] = useState('');
   useEffect(() => {
@@ -99,6 +112,20 @@ export default function ProfilePage() {
         ))}
       </section>
 
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-line p-5">
+        <div className="min-w-0">
+          <div className="t-body" style={{ fontWeight: 500 }}>
+            Streak freeze
+          </div>
+          <div className="t-small mt-0.5" style={{ color: 'var(--muted)' }}>
+            {freezeAvailable(streak)
+              ? 'Available — spend it to protect your streak through a missed day. It renews every week, and it never skips the day you missed.'
+              : `Used this week${streak.freezeUsedOn ? ` on ${streak.freezeUsedOn}` : ''} — it renews every week.`}
+          </div>
+        </div>
+        <FreezeStatus />
+      </section>
+
       <section>
         <h2 className="t-h3">Your courses</h2>
         <div className="mt-5 space-y-4">
@@ -179,14 +206,24 @@ export default function ProfilePage() {
         <h2 className="t-h3">Account</h2>
         <div className="mt-4 rounded-card border border-line p-5">
           <p className="t-small" style={{ color: 'var(--muted)' }}>
-            Your profile is stored in this browser for now. Google sign-in and cloud
-            sync arrive at v3 — then your progress follows you across devices.
+            {account?.passwordHash
+              ? 'This device-only account keeps its progress in this browser.'
+              : 'Your progress is saved to your account — refresh or sign in on another device and it is exactly where you left it.'}
+          </p>
+          <p className="t-small mt-2" style={{ color: syncError ? 'var(--danger-text)' : 'var(--soft)' }}>
+            {syncError
+              ? syncError
+              : syncing
+                ? 'Saving…'
+                : lastSyncedAt
+                  ? `Saved to your account · ${new Date(lastSyncedAt).toLocaleTimeString()}`
+                  : 'Saved on this device.'}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <button
               className="btn btn-ghost"
               onClick={() => {
-                if (confirm('Sign out of this device? Your local progress stays saved.')) {
+                if (confirm('Sign out of this device? Your progress is saved to your account.')) {
                   useApp.getState().signOut();
                   window.location.href = '/';
                 }
@@ -197,7 +234,7 @@ export default function ProfilePage() {
             <button
               className="btn btn-ghost"
               onClick={() => {
-                if (confirm('Reset all local progress? This cannot be undone.')) reset();
+                if (confirm('Reset all progress on this account? This cannot be undone.')) reset();
               }}
             >
               Reset progress

@@ -167,6 +167,29 @@ export interface CourseProgress {
   xp: number;
 }
 
+/**
+ * Daily streak with the weekly streak freeze.
+ *
+ * A "day" is a local calendar date with activity (a completed lesson or a
+ * ticked rest day). Missing a day would restart the streak — unless the weekly
+ * freeze is spent, which keeps the count but never advances the course: the
+ * missed day stays owed.
+ */
+export interface StreakState {
+  current: number;
+  longest: number;
+  /** local date (YYYY-MM-DD) of the last active day */
+  lastActiveDate: string | null;
+  /** Monday-start week key (YYYY-MM-DD) when the freeze was last spent */
+  freezeWeek: string | null;
+  /** local date the freeze was last spent (for "you used it on …" messaging) */
+  freezeUsedOn: string | null;
+  /** calendar days missed in the most recent gap (0 = none) */
+  missedDays: number;
+  /** local date that gap was noticed */
+  lastMissedDate: string | null;
+}
+
 export interface UserProfile {
   name: string;
   joinedAt: string;

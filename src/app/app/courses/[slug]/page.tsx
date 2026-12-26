@@ -8,6 +8,7 @@ import { lessonsForCourse } from '@/content/psychology';
 import { useApp, levelTitle, nextLevel } from '@/lib/store';
 import { SectionLabel, ProgressRing, PillTag, Arrow, TwoToneHeadline } from '@/components/ui';
 import { CourseCalendar } from '@/components/calendar';
+import { MissedDayBanner } from '@/components/streak-freeze';
 
 export default function CoursePage({ params }: { params: { slug: string } }) {
   const { slug } = params;
@@ -81,6 +82,8 @@ function CourseView({ slug }: { slug: string }) {
           )}
         </div>
       </section>
+
+      <MissedDayBanner />
 
       {enrolled && (
         <section>
