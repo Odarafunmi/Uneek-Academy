@@ -123,17 +123,50 @@ export function ProgressRing({
   );
 }
 
-export function StreakChip({ days, light = false }: { days: number; light?: boolean }) {
+export function StreakChip({
+  days,
+  light = false,
+  freezeAvailable = false,
+  missed = 0,
+}: {
+  days: number;
+  light?: boolean;
+  /** this week's streak freeze is still unspent — show the snowflake */
+  freezeAvailable?: boolean;
+  /** calendar days missed in the most recent gap */
+  missed?: number;
+}) {
+  const title = missed
+    ? `Daily streak — you missed ${missed} day${missed === 1 ? '' : 's'}. ${
+        freezeAvailable ? 'A streak freeze is available this week.' : 'No streak freeze left this week.'
+      }`
+    : freezeAvailable
+      ? 'Daily streak — a streak freeze is available this week'
+      : 'Daily streak — no streak freeze left this week';
   return (
     <span
       className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 t-label"
       style={{ background: light ? 'rgba(255,176,32,.15)' : 'var(--accent-tint)', color: light ? '#FFB020' : 'var(--ink)' }}
-      title="Daily streak — rest days keep it alive"
+      title={title}
     >
       <FlameIcon />
       <span style={{ fontWeight: 600 }}>{days}</span>
       <span className="hidden sm:inline" style={{ opacity: 0.75 }}>day streak</span>
+      {freezeAvailable && <SnowflakeIcon />}
     </span>
+  );
+}
+
+export function SnowflakeIcon({ size = 13 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3M4 6l3.6.6M4 6 4.6 9.6M20 18l-3.6-.6m3.6.6-.6-3.6M20 6l-3.6.6M20 6l-.6 3.6M4 18l3.6-.6M4 18l.6-3.6"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
 

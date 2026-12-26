@@ -10,6 +10,7 @@ import type {
   CourseProgress,
   DayProgress,
   Role,
+  StreakState,
   ThemePref,
   UserProfile,
 } from './types';
@@ -18,12 +19,122 @@ const XP_PER_CORRECT = 10;
 const XP_DAY_BONUS = 50;
 const XP_REVIEW_BONUS = 100;
 
+/* ---------- small helpers ---------- */
+
+function num(v: unknown, fallback = 0): number {
+  return typeof v === 'number' && Number.isFinite(v) ? v : fallback;
+}
+function maybeNum(v: unknown): number | null {
+  return typeof v === 'number' && Number.isFinite(v) ? v : null;
+}
+function str(v: unknown): string | null {
+  return typeof v === 'string' && v.length > 0 ? v : null;
+}
+function rec(v: unknown): Record<string, any> {
+  return v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, any>) : {};
+}
+function strArray(v: unknown): string[] {
+  return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+}
+
+/** Local calendar date (YYYY-MM-DD) — a late-night learner must not lose a day to UTC. */
 function todayKey(d = new Date()): string {
-  return d.toISOString().slice(0, 10);
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
+/** Monday-start week key — the streak freeze renews every week. */
+function weekKey(d = new Date()): string {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); // Monday = 0
+  return todayKey(x);
 }
 
 function daysBetween(a: string, b: string): number {
   return Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000);
+}
+
+function blankStreak(): StreakState {
+  return {
+    current: 0,
+    longest: 0,
+    lastActiveDate: null,
+    freezeWeek: null,
+    freezeUsedOn: null,
+    missedDays: 0,
+    lastMissedDate: null,
+  };
+}
+
+/** Accept an old/partial streak blob (pre-freeze accounts, localStorage copies). */
+export function normalizeStreak(v: unknown): StreakState {
+  const r = rec(v);
+  return {
+    current: num(r.current),
+    longest: num(r.longest),
+    lastActiveDate: str(r.lastActiveDate),
+    freezeWeek: str(r.freezeWeek),
+    freezeUsedOn: str(r.freezeUsedOn),
+    missedDays: num(r.missedDays),
+    lastMissedDate: str(r.lastMissedDate),
+  };
+}
+
+/** Whether this week's streak freeze is still unspent. */
+export function freezeAvailable(streak: StreakState): boolean {
+  return normalizeStreak(streak).freezeWeek !== weekKey();
+}
+
+/**
+ * Record one day of activity on the streak.
+ *
+ * - same local day → unchanged (a stale missed-day notice clears)
+ * - yesterday → streak + 1
+ * - a gap of 2+ days → the missed days are counted. If this week's streak
+ *   freeze is still available it is spent to keep the streak alive; otherwise
+ *   the streak restarts at 1. Either way the missed day stays owed — spending
+ *   a freeze never advances the course past it.
+ */
+function touchStreak(streak: StreakState, now = new Date()): StreakState {
+  const today = todayKey(now);
+  const stale =
+    streak.lastMissedDate !== null && streak.lastMissedDate < today
+      ? { missedDays: 0, lastMissedDate: null }
+      : {};
+  const base: StreakState = { ...streak, ...stale };
+  if (base.lastActiveDate === today) return base;
+  if (!base.lastActiveDate) {
+    return { ...base, current: 1, longest: Math.max(1, base.longest), lastActiveDate: today };
+  }
+  const gap = daysBetween(base.lastActiveDate, today);
+  if (gap <= 1) {
+    const current = base.current + 1;
+    return { ...base, current, longest: Math.max(current, base.longest), lastActiveDate: today };
+  }
+  const missed = gap - 1;
+  const wk = weekKey(now);
+  if (base.freezeWeek !== wk) {
+    const current = base.current + 1;
+    return {
+      ...base,
+      current,
+      longest: Math.max(current, base.longest),
+      lastActiveDate: today,
+      freezeWeek: wk,
+      freezeUsedOn: today,
+      missedDays: missed,
+      lastMissedDate: today,
+    };
+  }
+  return {
+    ...base,
+    current: 1,
+    longest: base.longest,
+    lastActiveDate: today,
+    missedDays: missed,
+    lastMissedDate: today,
+  };
 }
 
 /* ---------- accounts (Supabase when configured, device-only fallback) ---------- */
@@ -54,7 +165,7 @@ export interface AccountData {
   profile: UserProfile | null;
   enrolled: Record<string, { startDate: string }>;
   progress: Record<string, CourseProgress>;
-  streak: { current: number; longest: number; lastActiveDate: string | null };
+  streak: StreakState;
   restTicks: string[];
   weakConcepts: Record<string, string[]>;
 }
@@ -94,9 +205,16 @@ export interface AppState {
   profile: UserProfile | null;
   enrolled: Record<string, { startDate: string }>;
   progress: Record<string, CourseProgress>;
-  streak: { current: number; longest: number; lastActiveDate: string | null };
+  streak: StreakState;
   restTicks: string[];
   weakConcepts: Record<string, string[]>;
+
+  /* server sync — progress is persisted to Supabase so it survives refresh
+     and follows the member across devices. The browser stays the fast cache. */
+  serverReady: boolean;
+  syncing: boolean;
+  lastSyncedAt: number | null;
+  syncError: string | null;
 
   /* auth actions */
   signUp: (name: string, email: string, password: string) => Promise<AuthResult>;
@@ -134,20 +252,6 @@ export interface AppState {
   reset: () => void;
 }
 
-function touchStreak(streak: AppState['streak']) {
-  const today = todayKey();
-  if (streak.lastActiveDate === today) return streak;
-  const current =
-    streak.lastActiveDate && daysBetween(streak.lastActiveDate, today) === 1
-      ? streak.current + 1
-      : 1;
-  return {
-    current,
-    longest: Math.max(current, streak.longest),
-    lastActiveDate: today,
-  };
-}
-
 function snapshot(s: AppState): AccountData {
   return {
     profile: s.profile,
@@ -164,9 +268,104 @@ function blankData(): AccountData {
     profile: null,
     enrolled: {},
     progress: {},
-    streak: { current: 0, longest: 0, lastActiveDate: null },
+    streak: blankStreak(),
     restTicks: [],
     weakConcepts: {},
+  };
+}
+
+/* ---------- server sync (Supabase) ---------- */
+
+let syncTimer: ReturnType<typeof setTimeout> | null = null;
+
+/** Push the working state to the member's profile row (debounced). */
+async function pushAccountData() {
+  const sb = getSupabase();
+  const s = useApp.getState();
+  if (!sb || !s.account) return;
+  const data = snapshot(s);
+  useApp.setState({ syncing: true });
+  const { error } = await sb
+    .from('profiles')
+    .update({
+      enrolled: data.enrolled,
+      progress: data.progress,
+      streak: data.streak,
+      rest_ticks: data.restTicks,
+      weak_concepts: data.weakConcepts,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('email', s.account.email);
+  useApp.setState({
+    syncing: false,
+    lastSyncedAt: error ? s.lastSyncedAt : Date.now(),
+    syncError: error ? 'Progress could not be saved to your account yet.' : null,
+  });
+}
+
+/** The server wins ties; the newer last-active day wins otherwise. */
+function pickStreak(a: StreakState, b: StreakState): StreakState {
+  const at = a.lastActiveDate ?? '';
+  const bt = b.lastActiveDate ?? '';
+  if (bt > at) return b;
+  if (at > bt) return a;
+  if (b.current !== a.current) return b.current > a.current ? b : a;
+  return b;
+}
+
+/**
+ * Merge a device's cached data with the server's copy. Completed days are a
+ * union (a day done anywhere stays done), XP/streak take the stronger value,
+ * and lists are unioned — so a device that was offline never loses work.
+ */
+function mergeAccountData(local: AccountData, server: Partial<AccountData>): AccountData {
+  const enrolled = { ...rec(local.enrolled), ...rec(server.enrolled) };
+
+  const lp = rec(local.progress);
+  const sp = rec(server.progress);
+  const progress: Record<string, CourseProgress> = {};
+  for (const slug of Array.from(new Set([...Object.keys(lp), ...Object.keys(sp)]))) {
+    const l = rec(lp[slug]);
+    const r = rec(sp[slug]);
+    const ld = rec(l.days);
+    const rd = rec(r.days);
+    const days: Record<number, DayProgress> = {};
+    for (const key of Array.from(new Set([...Object.keys(ld), ...Object.keys(rd)]))) {
+      const a = rec(ld[key]);
+      const b = rec(rd[key]);
+      if (!a.done && !b.done) continue;
+      const sa = maybeNum(a.score);
+      const sb = maybeNum(b.score);
+      const ca = str(a.completedAt);
+      const cb = str(b.completedAt);
+      days[Number(key)] = {
+        done: true,
+        score: sa === null ? sb : sb === null ? sa : Math.max(sa, sb),
+        completedAt: ca && cb ? (ca <= cb ? ca : cb) : ca ?? cb,
+        shared: Boolean(a.shared || b.shared),
+      };
+    }
+    progress[slug] = { xp: Math.max(num(l.xp), num(r.xp)), days };
+  }
+
+  const restTicks = Array.from(new Set([...strArray(local.restTicks), ...strArray(server.restTicks)]));
+
+  const lw = rec(local.weakConcepts);
+  const sw = rec(server.weakConcepts);
+  const weakConcepts: Record<string, string[]> = {};
+  for (const slug of Array.from(new Set([...Object.keys(lw), ...Object.keys(sw)]))) {
+    weakConcepts[slug] = Array.from(
+      new Set([...strArray(lw[slug]), ...strArray(sw[slug])]),
+    );
+  }
+
+  return {
+    profile: local.profile,
+    enrolled,
+    progress,
+    streak: pickStreak(normalizeStreak(local.streak), normalizeStreak(server.streak)),
+    restTicks,
+    weakConcepts,
   };
 }
 
@@ -182,6 +381,10 @@ export const useApp = create<AppState>()(
       authMode: 'signup',
       authIntent: null,
       ...blankData(),
+      serverReady: false,
+      syncing: false,
+      lastSyncedAt: null,
+      syncError: null,
 
       openAuth: (mode = 'signup', intent = null) =>
         set({ authOpen: true, authMode: mode, authIntent: intent }),
@@ -254,6 +457,7 @@ export const useApp = create<AppState>()(
           authOpen: false,
           authIntent: null,
           profile: data.profile ?? { name: account.name, joinedAt: account.createdAt },
+          serverReady: true,
         });
         return { error: null };
       },
@@ -283,6 +487,7 @@ export const useApp = create<AppState>()(
           profile: data.profile ?? { name: account.name, joinedAt: account.createdAt },
           authOpen: false,
           authIntent: null,
+          serverReady: true,
         });
         return { error: null };
       },
@@ -306,7 +511,7 @@ export const useApp = create<AppState>()(
         const accountData = { ...s.accountData };
         if (s.account) accountData[s.account.email] = snapshot(s);
         void getSupabase()?.auth.signOut();
-        set({ account: null, accountData, authOpen: false });
+        set({ account: null, accountData, authOpen: false, serverReady: false });
       },
 
       refreshAccess: async () => {
@@ -486,7 +691,7 @@ export const useApp = create<AppState>()(
             profile: s.account ? { name: s.account.name, joinedAt: s.account.createdAt } : null,
             enrolled: {},
             progress: {},
-            streak: { current: 0, longest: 0, lastActiveDate: null },
+            streak: blankStreak(),
             restTicks: [],
             weakConcepts: {},
           };
@@ -508,7 +713,14 @@ export const useApp = create<AppState>()(
         weakConcepts: s.weakConcepts,
       }),
       onRehydrateStorage: () => (state) => {
-        if (state) state.hydrated = true;
+        if (!state) return;
+        // older localStorage copies predate the freeze fields — fill them in
+        state.streak = normalizeStreak(state.streak);
+        for (const key of Object.keys(state.accountData)) {
+          const d = state.accountData[key];
+          state.accountData[key] = { ...d, streak: normalizeStreak(d.streak) };
+        }
+        state.hydrated = true;
       },
     },
   ),
@@ -539,14 +751,16 @@ export async function adoptSupabaseUser(user: SbUser): Promise<void> {
   };
   const accountData = { ...s.accountData };
   if (s.account && s.account.email !== key) accountData[s.account.email] = snapshot(s);
-  const data = accountData[key] ?? blankData();
+  let data = accountData[key] ?? blankData();
   let profile = data.profile ?? { name: account.name, joinedAt: account.createdAt };
   try {
     const sb = getSupabase();
     if (sb) {
       const { data: row } = await sb
         .from('profiles')
-        .select('name, joined_at, access_status, is_admin')
+        .select(
+          'name, joined_at, access_status, is_admin, enrolled, progress, streak, rest_ticks, weak_concepts',
+        )
         .eq('id', user.id)
         .maybeSingle();
       if (row) {
@@ -557,6 +771,14 @@ export async function adoptSupabaseUser(user: SbUser): Promise<void> {
         account.accessStatus = (row.access_status as AccessStatus) ?? 'pending';
         account.isAdmin = Boolean(row.is_admin);
         if (account.isAdmin) account.role = 'admin';
+        // server progress merges over the device cache — refresh-safe, cross-device
+        data = mergeAccountData(data, {
+          enrolled: row.enrolled,
+          progress: row.progress,
+          streak: row.streak,
+          restTicks: row.rest_ticks,
+          weakConcepts: row.weak_concepts,
+        });
       }
     }
   } catch {
@@ -570,8 +792,36 @@ export async function adoptSupabaseUser(user: SbUser): Promise<void> {
     profile,
     authOpen: false,
     authIntent: null,
+    serverReady: true,
+    syncError: null,
   });
 }
+
+/* ---------- sync subscription ---------- */
+
+/**
+ * Any change to learning data schedules a debounced push to the member's
+ * profile row. Gated on serverReady so a stale browser cache can never
+ * overwrite newer server state before the sign-in pull has landed.
+ */
+useApp.subscribe((s, prev) => {
+  if (!s.account || !s.serverReady) return;
+  if (
+    s.progress === prev.progress &&
+    s.streak === prev.streak &&
+    s.enrolled === prev.enrolled &&
+    s.restTicks === prev.restTicks &&
+    s.weakConcepts === prev.weakConcepts &&
+    s.profile === prev.profile
+  ) {
+    return;
+  }
+  if (syncTimer) clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    syncTimer = null;
+    void pushAccountData();
+  }, 700);
+});
 
 
 export function levelTitle(xp: number, course: { levelTitles: { title: string; xp: number }[] }) {

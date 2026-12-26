@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { notFound } from 'next/navigation';
 import { getCourse, accentForMonth } from '@/lib/courses';
-import { lessonForDayInCourse } from '@/content/psychology';
+import { lessonForDayInCourse, lessonsForCourse } from '@/content/psychology';
 import { useApp, xpForDay } from '@/lib/store';
 import { PillTag, Arrow, SectionLabel } from '@/components/ui';
 import { Quiz } from '@/components/quiz';
@@ -81,6 +81,13 @@ function LessonView({ slug, lesson }: { slug: string; lesson: Lesson }) {
   const prevHref = lesson.dayIndex > 1 ? `/app/courses/${slug}/day/${lesson.dayIndex - 1}` : null;
   const nextHref = `/app/courses/${slug}/day/${lesson.dayIndex + 1}`;
 
+  // A streak freeze protects the count, never your place: if an earlier day is
+  // still unfinished, say so before letting the member read ahead.
+  const behind = useMemo(() => {
+    const first = lessonsForCourse(slug).find((l) => !progress?.days[l.dayIndex]?.done);
+    return first && first.dayIndex < lesson.dayIndex ? first : null;
+  }, [slug, progress, lesson.dayIndex]);
+
   return (
     <div className="mx-auto max-w-3xl">
       <ConfettiLayer pieces={pieces} />
@@ -107,6 +114,25 @@ function LessonView({ slug, lesson }: { slug: string; lesson: Lesson }) {
           <PillTag tone="tint">{typeLabel(lesson.type)}</PillTag>
         </div>
       </div>
+
+      {behind && (
+        <div
+          className="mt-6 rounded-card border p-4"
+          style={{ background: 'var(--mist)', borderColor: 'var(--line)' }}
+        >
+          <p className="t-small" style={{ color: 'var(--muted)' }}>
+            <strong style={{ color: 'var(--text)' }}>Day {behind.dayIndex} is still waiting.</strong>{' '}
+            A streak freeze protects your count, not your place — finish the day you missed first.
+          </p>
+          <Link
+            href={`/app/courses/${slug}/day/${behind.dayIndex}`}
+            className="t-label mt-2 inline-flex items-center gap-1"
+            style={{ color: 'var(--primary)', fontWeight: 600 }}
+          >
+            Go to Day {behind.dayIndex} <Arrow />
+          </Link>
+        </div>
+      )}
 
       <div className="mt-8">
         <div className="t-label" style={{ color: 'var(--muted)' }}>

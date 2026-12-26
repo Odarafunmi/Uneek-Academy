@@ -6,6 +6,8 @@ import { useApp, levelTitle, nextLevel } from '@/lib/store';
 import { psychology, moreCourses, accentForMonth } from '@/lib/courses';
 import { lessonForDay, lessonsForCourse } from '@/content/psychology';
 import { SectionLabel, ProgressRing, StreakChip, PillTag, Arrow } from '@/components/ui';
+import { FreezeStatus, MissedDayBanner } from '@/components/streak-freeze';
+import { freezeAvailable } from '@/lib/store';
 import type { CourseConfig, Lesson } from '@/lib/types';
 
 export default function AcademyHome() {
@@ -33,13 +35,21 @@ export default function AcademyHome() {
             Small steps, visible progress. Here is where you left off.
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <StreakChip days={streak.current} />
+        <div className="flex flex-wrap items-center gap-3">
+          <StreakChip
+            days={streak.current}
+            freezeAvailable={freezeAvailable(streak)}
+            missed={streak.missedDays}
+          />
+          <FreezeStatus compact />
           <PillTag tone="accent">
             <span style={{ fontWeight: 600 }}>{longestLabel(streak.longest)}</span>
           </PillTag>
         </div>
       </section>
+
+      {/* Missed a day? Say so — and point at the day still owed. */}
+      <MissedDayBanner />
 
       {/* Today */}
       <section>

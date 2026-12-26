@@ -6,7 +6,7 @@ import { Logo } from '@/components/illustrations';
 import { StreakChip } from '@/components/ui';
 import { ThemeToggle } from '@/components/theme';
 import { MentorChat } from '@/components/mentor-chat';
-import { useApp } from '@/lib/store';
+import { useApp, freezeAvailable } from '@/lib/store';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
@@ -71,7 +71,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
           {/* minimal bar: streak · theme · profile · hamburger */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {mounted && <StreakChip days={streak.current} />}
+            {mounted && (
+              <StreakChip
+                days={streak.current}
+                freezeAvailable={freezeAvailable(streak)}
+                missed={streak.missedDays}
+              />
+            )}
             <ThemeToggle />
             <button
               onClick={() => router.push('/app/profile')}
@@ -127,7 +133,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   )}
                   <button
                     onClick={() => {
-                      if (confirm('Sign out of this device? Your local progress stays saved.')) {
+                      if (confirm('Sign out of this device? Your progress is saved to your account.')) {
                         signOut();
                         router.push('/');
                       }
