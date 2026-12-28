@@ -40,10 +40,16 @@ def _i(name: str, default: int) -> int:
 
 @dataclass
 class Settings:
-    # ---- LLM (OpenAI-compatible: Ollama / Groq / OpenRouter / HF) ----
+    # ---- LLM (OpenAI-compatible primary + optional fallback) ----
+    # The primary settings retain their original names for backwards compatibility.
+    # The fallback is deliberately optional so existing Ollama/Groq/OpenRouter
+    # installations continue to work unchanged.
     llm_base_url: str = os.getenv("LLM_BASE_URL", "http://127.0.0.1:11434/v1")
     llm_api_key: str = os.getenv("LLM_API_KEY", "")
-    llm_model: str = os.getenv("LLM_MODEL", "llama-3.1-8b-instant")
+    llm_model: str = os.getenv("LLM_MODEL", "llama3.1:8b")
+    llm_fallback_base_url: str = os.getenv("LLM_FALLBACK_BASE_URL", "")
+    llm_fallback_api_key: str = os.getenv("LLM_FALLBACK_API_KEY", "")
+    llm_fallback_model: str = os.getenv("LLM_FALLBACK_MODEL", "")
     llm_timeout_s: float = _f("LLM_TIMEOUT_S", 60)
     llm_retries: int = _i("LLM_RETRIES", 2)
     llm_temperature: float = _f("LLM_TEMPERATURE", 0.25)  # low for factual accuracy
@@ -54,8 +60,26 @@ class Settings:
     # custom no-key OpenAI-compatible provider.
     llm_configured: bool = os.getenv(
         "LLM_CONFIGURED",
-        "1" if os.getenv("LLM_API_KEY") or os.getenv("LLM_BASE_URL") else "0",
+        "1"
+        if any(
+            os.getenv(name)
+            for name in (
+                "LLM_API_KEY",
+                "LLM_BASE_URL",
+                "LLM_FALLBACK_API_KEY",
+                "LLM_FALLBACK_BASE_URL",
+            )
+        )
+        else "0",
     ).lower() in ("1", "true", "yes", "on")
+
+    @property
+    def llm_has_provider(self) -> bool:
+        """Whether at least one primary or fallback endpoint has a model."""
+        return bool(
+            (self.llm_base_url and self.llm_model)
+            or (self.llm_fallback_base_url and self.llm_fallback_model)
+        )
 
     # ---- Embeddings & vector store ----
     # EMBEDDING_PROVIDER: st (sentence-transformers, default) | openai (OpenAI-compatible

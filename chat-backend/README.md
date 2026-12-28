@@ -19,7 +19,7 @@ every system prompt.
 
 | Piece | Choice | Configured by |
 |---|---|---|
-| LLM | any OpenAI-compatible endpoint (Ollama, Groq, OpenRouter free, HF) | `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` |
+| LLM | OpenAI-compatible primary plus optional fallback (Gemini, Groq, Ollama, OpenRouter) | `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`; optional `LLM_FALLBACK_*` |
 | Embeddings | sentence-transformers `all-MiniLM-L6-v2` (local; `hash` fallback for tests) | `EMBEDDING_PROVIDER`, `EMBEDDING_MODEL` |
 | Vector store | ChromaDB (persistent, local) | `CHROMA_DIR` |
 | Web search | `duckduckgo-search` (keyless) — swap to SearXNG | `SEARCH_PROVIDER`, `SEARXNG_URL` |
@@ -31,10 +31,21 @@ every system prompt.
 ```bash
 cd chat-backend
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp .env.example .env              # fill in LLM_BASE_URL/LLM_MODEL (+ LLM_API_KEY if needed)
+cp .env.example .env              # fill in primary LLM_* values (+ key if needed)
+# Optional backup: fill LLM_FALLBACK_BASE_URL/LLM_FALLBACK_MODEL/LLM_FALLBACK_API_KEY.
+# Example primary: Gemini's https://generativelanguage.googleapis.com/v1beta/openai/
+# Example backup:  Groq's https://api.groq.com/openai/v1
+# Use the exact active model IDs from your provider consoles; never commit keys.
 # set ADMIN_TOKEN to something long and random — /ingest and /admin need it
 .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
+
+The client tries the primary provider first. After its configured retries are
+exhausted, it tries the optional `LLM_FALLBACK_*` provider with that provider's
+own model and key. If both fail, the existing routes return their clearly
+labelled demo/unavailable answer; a successful backup response remains a live
+response. Provider response bodies and credentials are not included in client
+error logs.
 
 For UI development without any LLM key: run with `LLM_MOCK=1` (answers are clearly
 labelled as mock). The app's chat box falls back to its built-in demo tutor whenever
@@ -97,10 +108,11 @@ API keys are read from environment variables and never logged.
 - `evals/test_questions.json` — 30 regression questions (weather, news, advice,
   course-covered, course-uncovered, honest-unknown, follow-ups, tutor-switch).
   Re-run after every change: `python evals/run_evals.py http://127.0.0.1:8000`
-- `tests/` — 23 offline unit tests (mocked LLM/tools): router selection and its
+- `tests/` — 30 offline unit tests (mocked LLM/tools): router selection and its
   JSON-parse fallback, RAG grounding + lesson naming, “Outside the course” marking,
   honest no-answer, persona labelling, ingest/chunking, feedback/admin, rate limiting,
-  caching, weather-failure honesty. Run: `.venv/bin/python -m pytest tests/`
+  caching, weather-failure honesty, provider URL handling, and primary/fallback
+  failover. Run: `.venv/bin/python -m pytest tests/`
 
 ## Files
 

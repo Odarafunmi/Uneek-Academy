@@ -1,8 +1,8 @@
-"""OpenAI-compatible chat LLM client with timeout, retry, JSON mode and a mock provider.
+"""OpenAI-compatible chat client with retries, optional failover and a mock provider.
 
-The endpoint is configured by LLM_BASE_URL / LLM_API_KEY / LLM_MODEL so providers can be
-swapped (local Ollama, Groq, OpenRouter free models, HF Inference) without code changes.
-API keys are never logged.
+The primary endpoint uses LLM_BASE_URL / LLM_API_KEY / LLM_MODEL.  An optional
+second endpoint uses the corresponding LLM_FALLBACK_* variables.  Providers are
+tried in order; API keys are read from the environment and never logged.
 """
 import json
 import logging
@@ -21,19 +21,59 @@ class LLMError(RuntimeError):
     pass
 
 
-def _headers() -> Dict[str, str]:
+def _headers(api_key: Optional[str] = None) -> Dict[str, str]:
+    """Build headers for one provider without ever logging its credential."""
+    key = settings.llm_api_key if api_key is None else api_key
     h = {"Content-Type": "application/json"}
-    if settings.llm_api_key:
-        h["Authorization"] = f"Bearer {settings.llm_api_key}"
+    if key:
+        h["Authorization"] = f"Bearer {key}"
     return h
 
 
-def _url() -> str:
-    base = settings.llm_base_url.rstrip("/")
-    # accept both http://host:11434 and http://host:11434/v1
-    if not base.endswith("/v1"):
+def openai_compatible_url(base_url: str, endpoint: str) -> str:
+    """Return an endpoint URL without corrupting full provider base URLs.
+
+    Ollama commonly supplies a host with no ``/v1`` suffix, while Groq supplies
+    ``.../openai/v1`` and Gemini supplies ``.../v1beta/openai``.  Only the first
+    form needs the compatibility prefix added.
+    """
+    base = base_url.rstrip("/")
+    if not base:
+        raise LLMError("LLM base URL is not configured")
+    # Accept a complete endpoint as a convenience for custom deployments.
+    if base.endswith(("/chat/completions", "/embeddings")):
+        base = base.rsplit("/", 1)[0]
+    if not base.endswith(("/v1", "/openai")):
         base += "/v1"
-    return base + "/chat/completions"
+    return base + "/" + endpoint.lstrip("/")
+
+
+def _url(base_url: Optional[str] = None) -> str:
+    """Backward-compatible chat URL helper used by the client and tests."""
+    return openai_compatible_url(
+        settings.llm_base_url if base_url is None else base_url,
+        "chat/completions",
+    )
+
+
+def _providers() -> List[Dict[str, str]]:
+    """Return configured providers in primary-then-fallback order."""
+    providers: List[Dict[str, str]] = []
+    if settings.llm_base_url and settings.llm_model:
+        providers.append({
+            "name": "primary",
+            "base_url": settings.llm_base_url,
+            "api_key": settings.llm_api_key,
+            "model": settings.llm_model,
+        })
+    if settings.llm_fallback_base_url and settings.llm_fallback_model:
+        providers.append({
+            "name": "fallback",
+            "base_url": settings.llm_fallback_base_url,
+            "api_key": settings.llm_fallback_api_key,
+            "model": settings.llm_fallback_model,
+        })
+    return providers
 
 
 def chat_completion(
@@ -43,39 +83,69 @@ def chat_completion(
     json_mode: bool = False,
     max_tokens: int = 1200,
 ) -> str:
-    """Returns the assistant text. Raises LLMError after retries are exhausted."""
+    """Return assistant text, trying each configured provider in order.
+
+    A provider error is retried according to LLM_RETRIES, then the next provider
+    is tried.  If every provider fails, LLMError is raised so the existing chat
+    routes can serve their explicitly labelled demo response.
+    """
     if settings.llm_mock:
         return _mock_reply(messages, json_mode=json_mode)
 
-    body: Dict[str, Any] = {
-        "model": settings.llm_model,
-        "messages": messages,
-        "temperature": settings.llm_temperature if temperature is None else temperature,
-        "max_tokens": max_tokens,
-    }
-    if json_mode:
-        body["response_format"] = {"type": "json_object"}
+    providers = _providers()
+    if not providers:
+        raise LLMError("No LLM provider is configured")
 
-    last_err: Optional[Exception] = None
-    for attempt in range(settings.llm_retries + 1):
-        try:
-            with httpx.Client(timeout=settings.llm_timeout_s) as client:
-                r = client.post(_url(), headers=_headers(), json=body)
-            if r.status_code == 400 and json_mode:
-                # some providers reject response_format — retry without it
-                body.pop("response_format", None)
-                r = httpx.post(_url(), headers=_headers(), json=body, timeout=settings.llm_timeout_s)
-            r.raise_for_status()
-            data = r.json()
-            text = data["choices"][0]["message"]["content"]
-            if not isinstance(text, str) or not text.strip():
-                raise LLMError("empty completion")
-            return text.strip()
-        except Exception as e:  # noqa: BLE001 — retry then surface
-            last_err = e
-            if attempt < settings.llm_retries:
-                time.sleep(0.6 * (attempt + 1))
-    raise LLMError(f"LLM call failed after retries: {last_err}")
+    last_error_type = "unknown"
+    for provider in providers:
+        # Each provider gets a fresh body: models and JSON-mode support differ.
+        body: Dict[str, Any] = {
+            "model": provider["model"],
+            "messages": messages,
+            "temperature": settings.llm_temperature if temperature is None else temperature,
+            "max_tokens": max_tokens,
+        }
+        if json_mode:
+            body["response_format"] = {"type": "json_object"}
+
+        for attempt in range(settings.llm_retries + 1):
+            try:
+                with httpx.Client(timeout=settings.llm_timeout_s) as client:
+                    r = client.post(
+                        _url(provider["base_url"]),
+                        headers=_headers(provider["api_key"]),
+                        json=body,
+                    )
+                    if r.status_code == 400 and json_mode and "response_format" in body:
+                        # Some providers reject response_format; retry this
+                        # provider without it before considering the fallback.
+                        body.pop("response_format", None)
+                        r = client.post(
+                            _url(provider["base_url"]),
+                            headers=_headers(provider["api_key"]),
+                            json=body,
+                        )
+                r.raise_for_status()
+                data = r.json()
+                text = data["choices"][0]["message"]["content"]
+                if not isinstance(text, str) or not text.strip():
+                    raise LLMError("empty completion")
+                return text.strip()
+            except Exception as e:  # noqa: BLE001 — retry, then fail over
+                # Keep only the exception type in logs; response text and
+                # request headers can contain sensitive provider information.
+                last_error_type = type(e).__name__
+                if attempt < settings.llm_retries:
+                    time.sleep(0.6 * (attempt + 1))
+
+        log.warning(
+            "LLM provider %s failed (%s); trying the next configured provider",
+            provider["name"],
+            last_error_type,
+        )
+
+    # Do not include provider response bodies or credentials in this error.
+    raise LLMError(f"LLM call failed for all {len(providers)} configured provider(s)")
 
 
 def parse_json_reply(text: str) -> Optional[Dict[str, Any]]:
