@@ -181,7 +181,9 @@ def chat_course(req: CourseChatRequest, x_user_id: str = Header(default="")) -> 
 
     demo_used = settings.llm_mock
     if not material and not web_info:
-        # neither source has anything — honest answer, no guessing
+        # Neither source has anything — this is a local honest fallback, not a
+        # live model response, so provenance must fail closed in the UI.
+        demo_used = True
         answer = (
             "Live search is unavailable right now. " + prompts.HONEST_NO_ANSWER
             if search_failed else prompts.HONEST_NO_ANSWER
