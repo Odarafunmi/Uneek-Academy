@@ -1,6 +1,6 @@
 /**
- * Chat API client — talks to the FastAPI chat backend through the Next.js proxy
- * (/api/chat/* -> CHAT_BACKEND_URL, see next.config.js).
+ * Chat API client — talks to the FastAPI or Cloudflare Worker chat backend through
+ * the Next.js proxy (/api/chat/* -> CHAT_BACKEND_URL, see next.config.js).
  *
  * If the backend is unreachable or unconfigured (no LLM key), every call falls back
  * to the local on-device engine (lib/mentor.ts) so the chat box always works —
@@ -44,7 +44,8 @@ interface ApiReply {
   used_lessons: string[];
   badges: ChatBadge[];
   persona_label?: string | null;
-  offline_demo?: boolean;
+  /** Required from both backends; mapReply fails closed if an old proxy omits it. */
+  offline_demo: boolean;
 }
 
 const TIMEOUT_MS = 90_000;
@@ -70,13 +71,25 @@ async function userId(): Promise<string> {
   }
 }
 
+async function authHeaders(): Promise<Record<string, string>> {
+  try {
+    const sb = getSupabase();
+    if (!sb) return {};
+    const { data } = await sb.auth.getSession();
+    const token = data.session?.access_token;
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  } catch {
+    return {};
+  }
+}
+
 async function postChat(path: string, body: unknown): Promise<ApiReply | null> {
   const ctrl = new AbortController();
   const t = window.setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
     const r = await fetch(`/api/chat/${path}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-User-Id': await userId() },
+      headers: { 'Content-Type': 'application/json', 'X-User-Id': await userId(), ...(await authHeaders()) },
       body: JSON.stringify(body),
       signal: ctrl.signal,
     });
@@ -113,7 +126,9 @@ export async function getChatHealth(): Promise<ChatHealth | null> {
 }
 
 function mapReply(api: ApiReply): ChatReply {
-  const demo = api.offline_demo === true;
+  // Fail closed: a missing/legacy provenance field must never turn a demo or
+  // failed provider response into a "Live AI" label in the UI.
+  const demo = api.offline_demo !== false;
   return {
     text: api.answer,
     sources: (api.sources ?? []).map((s) => ({ label: s.title, href: s.url })),
@@ -171,7 +186,7 @@ export async function sendFeedback(
   try {
     const r = await fetch('/api/chat/feedback', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-User-Id': await userId() },
+      headers: { 'Content-Type': 'application/json', 'X-User-Id': await userId(), ...(await authHeaders()) },
       body: JSON.stringify({ message_id: messageId, rating, comment }),
     });
     return r.ok;

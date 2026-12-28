@@ -112,3 +112,14 @@ the member advances.
   `pytest`.
 - Never run a production build while `next dev` is using the same `.next`
   directory; use the repository's separate build-directory convention if needed.
+
+## Cloudflare Worker chat port
+
+The full Cloudflare Workers port is in [`cloudflare-worker/`](cloudflare-worker/README.md).
+It preserves the FastAPI routes and adds D1 persistence, Vectorize course retrieval,
+Workers AI embeddings, Gemini-primary/Groq-fallback configuration, admin ingestion,
+and mocked/local verification. Follow that guide's resource-provisioning and seed
+steps before changing Vercel. During migration, Vercel still needs only the
+server-only `CHAT_BACKEND_URL`; after cutover its value is the Worker HTTPS origin
+with no `/api/chat` suffix. Keep FastAPI deployed until remote persistence, provider
+failover, and the 30-question evaluation have passed against the Worker.

@@ -23,7 +23,7 @@ import {
 } from '@/lib/chat-api';
 
 type Mode = 'general' | 'course';
-type Connection = 'unknown' | 'checking' | 'live' | 'demo' | 'offline';
+type Connection = 'unknown' | 'checking' | 'configured' | 'live' | 'demo' | 'offline';
 
 interface ChatMsg {
   from: 'user' | 'mentor';
@@ -120,7 +120,8 @@ function ConnectionStatus({ status }: { status: Connection }) {
   const config = {
     unknown: { label: 'Live status appears after your first message', color: 'var(--muted)', bg: 'var(--mist)' },
     checking: { label: 'Checking Nova connection…', color: 'var(--muted)', bg: 'var(--mist)' },
-    live: { label: 'Live AI setup detected', color: 'var(--success-text)', bg: 'var(--success-tint)' },
+    configured: { label: 'Live provider configured — verification pending', color: 'var(--muted)', bg: 'var(--mist)' },
+    live: { label: 'Live AI response verified', color: 'var(--success-text)', bg: 'var(--success-tint)' },
     demo: { label: 'Demo mode — not live AI', color: 'var(--danger-text)', bg: 'var(--danger-tint)' },
     offline: { label: 'Offline demo fallback', color: 'var(--muted)', bg: 'var(--mist)' },
   }[status];
@@ -130,12 +131,14 @@ function ConnectionStatus({ status }: { status: Connection }) {
       style={{ background: config.bg, color: config.color }}
       title={
         status === 'live'
-          ? 'The backend reports a configured live model. Each answer is still labelled by its actual source.'
-          : status === 'demo'
-            ? 'The backend is reachable, but it is in demo mode or has no live model configured.'
-            : status === 'offline'
-              ? 'The chat backend could not be reached. Replies use the clearly labelled browser fallback.'
-              : 'Nova checks the backend when the chat opens and after each reply.'
+          ? 'A response was explicitly marked as non-demo by the backend. Each answer is still labelled by its actual source.'
+          : status === 'configured'
+            ? 'The backend reports a configured provider, but no live response has been verified yet. Send a message to check its provenance.'
+            : status === 'demo'
+              ? 'The backend is reachable, but it is in demo mode or has no live model configured.'
+              : status === 'offline'
+                ? 'The chat backend could not be reached. Replies use the clearly labelled browser fallback.'
+                : 'Nova checks the backend when the chat opens and after each reply.'
       }
     >
       <span
@@ -229,7 +232,7 @@ export function MentorChat() {
       if (cancelled) return;
       if (!health?.ok) setConnection('offline');
       else if (health.llm_mock || !health.llm_configured) setConnection('demo');
-      else setConnection('live');
+      else setConnection('configured');
     });
     return () => {
       cancelled = true;

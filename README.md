@@ -103,8 +103,10 @@ follow the same weekly template and are outlined on the course page.
 - **Enroll routing**: "Enroll now" checks local storage — new users get Sign Up /
   profile creation, returning visitors get Sign In, and signed-in sessions go
   straight into the course module. The pop-up appears at the moment of registration.
-- **Mentor chat** uses the existing FastAPI/RAG backend when `CHAT_BACKEND_URL` is
-  configured; otherwise it uses a clearly labelled local fallback. Personas keep
+- **Mentor chat** uses the existing FastAPI/RAG backend or the full Cloudflare
+  Worker port in `cloudflare-worker/` when `CHAT_BACKEND_URL` is configured;
+  otherwise it uses a clearly labelled local fallback. See the Worker README for
+  D1/Vectorize setup and migration. Personas keep
   their production prompts and never claim to be the real person. The mentor is a
   learning coach, not a therapist — distress questions are routed to professional
   support.
