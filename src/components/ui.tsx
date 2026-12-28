@@ -137,21 +137,23 @@ export function StreakChip({
   missed?: number;
 }) {
   const title = missed
-    ? `Daily streak — you missed ${missed} day${missed === 1 ? '' : 's'}. ${
-        freezeAvailable ? 'A streak freeze is available this week.' : 'No streak freeze left this week.'
-      }`
+    ? `Fire streak — ${missed} missed day${missed === 1 ? '' : 's'} recorded. ${
+        freezeAvailable ? 'One freeze is available this week.' : 'No freeze is left this week.'
+      } Late catch-up days do not earn a fire.`
     : freezeAvailable
-      ? 'Daily streak — a streak freeze is available this week'
-      : 'Daily streak — no streak freeze left this week';
+      ? 'Fire streak — one freeze is available this week; late catch-up days earn no fire'
+      : 'Fire streak — this week’s freeze has been used; it renews every Monday';
   return (
     <span
       className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 t-label"
       style={{ background: light ? 'rgba(255,176,32,.15)' : 'var(--accent-tint)', color: light ? '#FFB020' : 'var(--ink)' }}
       title={title}
     >
-      <FlameIcon />
+      <span className="streak-flame streak-flame-small" role="img" aria-label="Fire streak">
+        🔥
+      </span>
       <span style={{ fontWeight: 600 }}>{days}</span>
-      <span className="hidden sm:inline" style={{ opacity: 0.75 }}>day streak</span>
+      <span className="hidden sm:inline" style={{ opacity: 0.75 }}>day fire streak</span>
       {freezeAvailable && <SnowflakeIcon />}
     </span>
   );
@@ -166,20 +168,6 @@ export function SnowflakeIcon({ size = 13 }: { size?: number }) {
         strokeWidth="1.5"
         strokeLinecap="round"
       />
-    </svg>
-  );
-}
-
-function FlameIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M12 2s4 4.5 4 9a4 4 0 0 1-8 0c0-1.5.5-2.8 1.2-3.8C9.8 8.5 10 10 11 10c1.2 0 1.5-3 1-8z"
-        fill="#FFB020"
-        stroke="#FFB020"
-        strokeWidth="1"
-      />
-      <path d="M12 22a6 6 0 0 0 6-6c0-2-1-3.5-2-5-.2 2-1.2 3-2.5 3-1.5 0-2-1.5-1.5-4-2 2-3 3.8-3 6a3 3 0 0 0 3 6z" fill="#FFB020" opacity="0.5" />
     </svg>
   );
 }

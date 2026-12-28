@@ -44,6 +44,7 @@ def chat_general(req: GeneralChatRequest, x_user_id: str = Header(default="")) -
 
     # 1) Router step — JSON tool choice. Parse failure falls back to search.
     tool, arg = "none", ""
+    demo_used = settings.llm_mock
     try:
         route_raw = chat_completion(
             [
@@ -62,6 +63,7 @@ def chat_general(req: GeneralChatRequest, x_user_id: str = Header(default="")) -
             tool = "search"
             arg = req.message
     except LLMError:
+        demo_used = True
         log.warning("LLM unavailable — using the built-in demo router")
         route_raw = demo_reply(
             [
@@ -110,6 +112,7 @@ def chat_general(req: GeneralChatRequest, x_user_id: str = Header(default="")) -
             temperature=settings.llm_temperature,
         )
     except LLMError:
+        demo_used = True
         log.warning("LLM unavailable — serving labelled demo answer (general)")
         answer = demo_reply(
             _messages_for_llm(req.history, prompts.GENERAL_SYSTEM, user_block),
@@ -127,6 +130,7 @@ def chat_general(req: GeneralChatRequest, x_user_id: str = Header(default="")) -
         sources=sources,
         badges=[badge] if badge else [],
         persona_label="Nova — everyday AI assistant",
+        offline_demo=demo_used,
     )
 
 
@@ -175,6 +179,7 @@ def chat_course(req: CourseChatRequest, x_user_id: str = Header(default="")) -> 
     if web_info:
         badges.append("web")
 
+    demo_used = settings.llm_mock
     if not material and not web_info:
         # neither source has anything — honest answer, no guessing
         answer = (
@@ -198,6 +203,7 @@ def chat_course(req: CourseChatRequest, x_user_id: str = Header(default="")) -> 
                 temperature=settings.llm_temperature,
             )
         except LLMError:
+            demo_used = True
             log.warning("LLM unavailable — serving labelled demo answer (course)")
             answer = demo_reply(
                 _messages_for_llm(req.history, system, user_block),
@@ -217,4 +223,5 @@ def chat_course(req: CourseChatRequest, x_user_id: str = Header(default="")) -> 
         used_lessons=used_lessons,
         badges=badges,
         persona_label=f"AI assistant in the style of {tutor_name}",
+        offline_demo=demo_used,
     )

@@ -42,6 +42,7 @@ def test_router_none_for_advice(capture_llm, client):
     data = r.json()
     assert r.status_code == 200
     assert data["badges"] == []
+    assert data["offline_demo"] is False
     assert "time" in data["answer"].lower()
 
 

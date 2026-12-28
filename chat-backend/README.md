@@ -59,14 +59,18 @@ either as JSON `{"course_id","lesson_title","text","source_url"?}` or as
 ### Point the web app at the backend
 
 **Deploying to the internet (phones anywhere)? See [DEPLOY.md](../DEPLOY.md)** —
-two Dockerfiles + a one-click Render blueprint are included.
+the website is on Vercel and this Python service runs separately; set the web
+app's server-only `CHAT_BACKEND_URL` to its HTTPS address.
 
-`npm run dev` in the app root now starts **both** the web app and this backend
-(`scripts/dev-with-chat.mjs` — set `CHAT_BACKEND=0` for web-only). The Next.js app
-proxies `/api/chat/*` → `CHAT_BACKEND_URL` (default `http://127.0.0.1:8000`), so the
-browser only ever calls same-origin URLs. If no LLM is configured the backend serves
-clearly-labelled demo answers, and the chat UI falls back to its built-in demo tutor
-if the backend is down — the box never breaks.
+`npm run dev` in the app root starts **both** the web app and this backend when
+`chat-backend/.venv` exists (`scripts/dev-with-chat.mjs` — set `CHAT_BACKEND=0`
+for web-only). The Next.js app proxies `/api/chat/general` and `/course` to the
+matching `/chat/*` routes, plus health, feedback, ingest, and admin routes to
+their root paths, using `CHAT_BACKEND_URL` (default `http://127.0.0.1:8000`).
+The browser only ever calls same-origin URLs. If no LLM is configured the
+backend serves answers flagged `offline_demo: true`, and the chat UI falls back
+to its built-in demo tutor if the backend is down — the box never breaks and
+never labels a demo as live AI.
 
 ## Endpoints
 
@@ -93,7 +97,7 @@ API keys are read from environment variables and never logged.
 - `evals/test_questions.json` — 30 regression questions (weather, news, advice,
   course-covered, course-uncovered, honest-unknown, follow-ups, tutor-switch).
   Re-run after every change: `python evals/run_evals.py http://127.0.0.1:8000`
-- `tests/` — 21 offline unit tests (mocked LLM/tools): router selection and its
+- `tests/` — 23 offline unit tests (mocked LLM/tools): router selection and its
   JSON-parse fallback, RAG grounding + lesson naming, “Outside the course” marking,
   honest no-answer, persona labelling, ingest/chunking, feedback/admin, rate limiting,
   caching, weather-failure honesty. Run: `.venv/bin/python -m pytest tests/`

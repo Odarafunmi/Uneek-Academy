@@ -9,7 +9,14 @@ const nextConfig = {
   async rewrites() {
     let backend = process.env.CHAT_BACKEND_URL || 'http://127.0.0.1:8000';
     if (!/^https?:\/\//.test(backend)) backend = `https://${backend}`; // bare hostnames (PaaS dashboards)
-    return [{ source: '/api/chat/:path*', destination: `${backend}/chat/:path*` }];
+    return [
+      // Health and non-chat endpoints live at the backend root, not /chat.
+      { source: '/api/chat/health', destination: `${backend}/health` },
+      { source: '/api/chat/feedback', destination: `${backend}/feedback` },
+      { source: '/api/chat/ingest', destination: `${backend}/ingest` },
+      { source: '/api/chat/admin/:path*', destination: `${backend}/admin/:path*` },
+      { source: '/api/chat/:path*', destination: `${backend}/chat/:path*` },
+    ];
   },
 };
 

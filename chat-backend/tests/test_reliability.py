@@ -23,9 +23,28 @@ def test_llm_failure_degrades_to_labeled_demo(client, monkeypatch):
     r = client.post("/chat/general", json={"message": "hello", "history": []},
                     headers={"x-user-id": "x1"})
     assert r.status_code == 200  # chat keeps working — never a dead box
-    answer = r.json()["answer"].lower()
+    data = r.json()
+    answer = data["answer"].lower()
     assert "demo answer" in answer  # clearly labelled
     assert "unavailable" in answer  # honest about the live AI being down
+    assert data["offline_demo"] is True  # the UI must not present this as live AI
+
+
+def test_mock_mode_is_never_labelled_live(client):
+    r = client.post("/chat/general", json={"message": "hello", "history": []},
+                    headers={"x-user-id": "mock-provenance"})
+    assert r.status_code == 200
+    assert r.json()["offline_demo"] is True
+
+
+def test_health_reports_public_provider_state(client):
+    r = client.get("/health")
+    assert r.status_code == 200
+    data = r.json()
+    assert data["ok"] is True
+    assert data["llm_mock"] is True
+    assert "llm_configured" in data
+    assert "llm_api_key" not in data
 
 
 def test_search_cache_hits_once(monkeypatch):

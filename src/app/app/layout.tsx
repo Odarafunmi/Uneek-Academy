@@ -7,6 +7,7 @@ import { StreakChip } from '@/components/ui';
 import { ThemeToggle } from '@/components/theme';
 import { MentorChat } from '@/components/mentor-chat';
 import { useApp, freezeAvailable } from '@/lib/store';
+import { currentFireStreak } from '@/lib/streak';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
@@ -73,7 +74,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-2 sm:gap-3">
             {mounted && (
               <StreakChip
-                days={streak.current}
+                days={currentFireStreak(streak)}
                 freezeAvailable={freezeAvailable(streak)}
                 missed={streak.missedDays}
               />

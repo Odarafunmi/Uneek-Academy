@@ -37,6 +37,7 @@ def test_answer_from_course_material_names_lesson(capture_llm, client):
     assert data["badges"] == ["course"]
     assert any("Subnetting" in l for l in data["used_lessons"])
     assert data["persona_label"] == "AI assistant in the style of Zainab"
+    assert data["offline_demo"] is False
     # the prompt told it to name lessons and gave the material
     user_block = capture_llm.user_of()
     assert "COURSE MATERIAL" in user_block and "Day 3: Subnetting by Hand" in user_block

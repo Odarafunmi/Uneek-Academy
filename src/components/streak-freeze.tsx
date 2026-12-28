@@ -1,14 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { useApp, freezeAvailable } from '@/lib/store';
+import { useApp } from '@/lib/store';
+import { freezeAvailable, lessonDueDate, todayKey, weekKey, weekKeyForDate } from '@/lib/streak';
 import { allCourses } from '@/lib/courses';
 import { lessonsForCourse } from '@/content/psychology';
 import { SnowflakeIcon } from './ui';
 
 /**
- * Streak freeze status — one per week, renews every Monday.
- * Spending it protects the count across a missed day; it never skips the day.
+ * Streak freeze status — one per week, renewing every Monday.
+ * The freeze marks a missed day and protects the member's place in the
+ * course; it never moves them past the day or awards that day a fire.
  */
 export function FreezeStatus({ compact = false }: { compact?: boolean }) {
   const streak = useApp((s) => s.streak);
@@ -22,15 +24,15 @@ export function FreezeStatus({ compact = false }: { compact?: boolean }) {
       }}
       title={
         available
-          ? 'Streak freeze available — it protects your streak if you miss a day'
-          : 'Streak freeze used this week — it renews every week'
+          ? 'One streak freeze is available this week. A missed day stays frozen until you complete it; late completion earns no fire.'
+          : 'This week’s streak freeze has been used. It renews every Monday.'
       }
     >
       <SnowflakeIcon />
       {available
         ? compact
           ? 'Freeze ready'
-          : 'Streak freeze ready'
+          : '1 streak freeze ready'
         : compact
           ? 'Freeze used'
           : 'Streak freeze used this week'}
@@ -38,69 +40,98 @@ export function FreezeStatus({ compact = false }: { compact?: boolean }) {
   );
 }
 
+interface OwedDay {
+  slug: string;
+  dayIndex: number;
+  title: string;
+  dueDate: string;
+}
+
 /**
- * Shown when the member comes back after a gap: says how many days were
- * missed, whether the weekly freeze was spent, and points at the day still
- * owed. The missed day is never skipped — it stays the next thing to do.
+ * Shown when a scheduled lesson is past due. The missed day remains the next
+ * thing to do; completing it late keeps its ❄️/missed marker and earns no 🔥.
  */
 export function MissedDayBanner() {
   const streak = useApp((s) => s.streak);
   const enrolled = useApp((s) => s.enrolled);
   const progress = useApp((s) => s.progress);
-  if (streak.missedDays <= 0) return null;
+  const today = todayKey();
+  const owed: OwedDay[] = [];
 
-  const usedFreeze =
-    streak.freezeUsedOn !== null && streak.freezeUsedOn === streak.lastMissedDate;
-
-  // the day still owed = the earliest unfinished lesson in any enrolled course
-  let owed: { slug: string; dayIndex: number; title: string } | null = null;
-  for (const c of allCourses) {
-    if (!enrolled[c.slug]) continue;
-    const days = progress[c.slug]?.days ?? {};
-    const next = lessonsForCourse(c.slug).find((l) => !days[l.dayIndex]?.done);
-    if (next && (!owed || next.dayIndex < owed.dayIndex)) {
-      owed = { slug: c.slug, dayIndex: next.dayIndex, title: next.title };
+  for (const course of allCourses) {
+    const enrollment = enrolled[course.slug];
+    if (!enrollment) continue;
+    const days = progress[course.slug]?.days ?? {};
+    for (const lesson of lessonsForCourse(course.slug)) {
+      if (days[lesson.dayIndex]?.done) continue;
+      const dueDate = lessonDueDate(enrollment.startDate, lesson.dayIndex);
+      if (dueDate && dueDate < today) {
+        owed.push({
+          slug: course.slug,
+          dayIndex: lesson.dayIndex,
+          title: lesson.title,
+          dueDate,
+        });
+      }
     }
   }
+  owed.sort((a, b) => a.dueDate.localeCompare(b.dueDate) || a.dayIndex - b.dayIndex);
+  const next = owed[0];
+  if (!next) return null;
+
+  const freezeUsed = streak.freezeUsedOn === next.dueDate;
+  const freezePending =
+    !freezeUsed &&
+    freezeAvailable(streak) &&
+    weekKeyForDate(next.dueDate) === weekKey();
+  const covered = freezeUsed || freezePending;
 
   return (
     <section
       className="rounded-card border p-6"
       style={{ background: 'var(--mist)', borderColor: 'var(--line)' }}
+      aria-live="polite"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <span
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-          style={{ background: usedFreeze ? 'var(--sky-tint)' : 'var(--danger-tint)', color: usedFreeze ? 'var(--sky-text)' : 'var(--danger-text)' }}
+          style={{
+            background: covered ? 'var(--sky-tint)' : 'var(--danger-tint)',
+            color: covered ? 'var(--sky-text)' : 'var(--danger-text)',
+          }}
         >
           <SnowflakeIcon size={16} />
         </span>
         <div className="flex-1">
           <h3 className="t-h4">
-            You missed {streak.missedDays} day{streak.missedDays === 1 ? '' : 's'}
+            {owed.length === 1 ? 'One day is waiting for you' : `${owed.length} missed days are waiting`}
           </h3>
           <p className="t-body mt-1.5" style={{ color: 'var(--muted)' }}>
-            {usedFreeze ? (
+            {freezeUsed ? (
               <>
-                Your <strong style={{ color: 'var(--text)' }}>{streak.current}-day streak</strong> is
-                safe — this week&apos;s streak freeze was spent. You get one freeze per week, and it
-                never moves you past the day you missed.
+                Day {next.dayIndex} is marked <strong style={{ color: 'var(--text)' }}>❄️ frozen</strong>.
+                Complete it to catch up — it will not gain a 🔥 retroactively. Your next active day
+                starts a new fire streak.
+              </>
+            ) : freezePending ? (
+              <>
+                Day {next.dayIndex} was missed. Your <strong style={{ color: 'var(--text)' }}>one
+                weekly freeze</strong> is reserved for it while it is owed. Completing it late keeps
+                the ❄️ marker and earns no 🔥; the next active day starts a new streak.
               </>
             ) : (
               <>
-                Your streak restarted at 1 — the weekly freeze was already used. A freeze renews
-                every week, so the next miss can be protected.
+                Day {next.dayIndex} was missed and no freeze is available for that week. Complete it
+                to catch up — it will not earn a 🔥. Your next active day starts a new fire streak.
               </>
             )}
           </p>
-          {owed && (
-            <Link
-              href={`/app/courses/${owed.slug}/day/${owed.dayIndex}`}
-              className="btn btn-primary mt-4"
-            >
-              Do Day {owed.dayIndex} · {owed.title}
-            </Link>
-          )}
+          <Link
+            href={`/app/courses/${next.slug}/day/${next.dayIndex}`}
+            className="btn btn-primary mt-4"
+          >
+            Do Day {next.dayIndex} · {next.title}
+          </Link>
         </div>
       </div>
     </section>

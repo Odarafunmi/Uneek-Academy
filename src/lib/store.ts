@@ -4,6 +4,16 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { canDeleteArticle, canEditArticle, canManageContent } from './rbac';
 import { getSupabase, friendlyAuthError, type SbUser } from './supabase';
+import {
+  blankStreak,
+  isLateCompletion,
+  lessonDueDate,
+  normalizeStreak,
+  registerLateDay,
+  touchStreak,
+  todayKey,
+} from './streak';
+export { freezeAvailable } from './streak';
 import type {
   AccessStatus,
   Article,
@@ -35,106 +45,6 @@ function rec(v: unknown): Record<string, any> {
 }
 function strArray(v: unknown): string[] {
   return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
-}
-
-/** Local calendar date (YYYY-MM-DD) — a late-night learner must not lose a day to UTC. */
-function todayKey(d = new Date()): string {
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${d.getFullYear()}-${m}-${day}`;
-}
-
-/** Monday-start week key — the streak freeze renews every week. */
-function weekKey(d = new Date()): string {
-  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); // Monday = 0
-  return todayKey(x);
-}
-
-function daysBetween(a: string, b: string): number {
-  return Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000);
-}
-
-function blankStreak(): StreakState {
-  return {
-    current: 0,
-    longest: 0,
-    lastActiveDate: null,
-    freezeWeek: null,
-    freezeUsedOn: null,
-    missedDays: 0,
-    lastMissedDate: null,
-  };
-}
-
-/** Accept an old/partial streak blob (pre-freeze accounts, localStorage copies). */
-export function normalizeStreak(v: unknown): StreakState {
-  const r = rec(v);
-  return {
-    current: num(r.current),
-    longest: num(r.longest),
-    lastActiveDate: str(r.lastActiveDate),
-    freezeWeek: str(r.freezeWeek),
-    freezeUsedOn: str(r.freezeUsedOn),
-    missedDays: num(r.missedDays),
-    lastMissedDate: str(r.lastMissedDate),
-  };
-}
-
-/** Whether this week's streak freeze is still unspent. */
-export function freezeAvailable(streak: StreakState): boolean {
-  return normalizeStreak(streak).freezeWeek !== weekKey();
-}
-
-/**
- * Record one day of activity on the streak.
- *
- * - same local day → unchanged (a stale missed-day notice clears)
- * - yesterday → streak + 1
- * - a gap of 2+ days → the missed days are counted. If this week's streak
- *   freeze is still available it is spent to keep the streak alive; otherwise
- *   the streak restarts at 1. Either way the missed day stays owed — spending
- *   a freeze never advances the course past it.
- */
-function touchStreak(streak: StreakState, now = new Date()): StreakState {
-  const today = todayKey(now);
-  const stale =
-    streak.lastMissedDate !== null && streak.lastMissedDate < today
-      ? { missedDays: 0, lastMissedDate: null }
-      : {};
-  const base: StreakState = { ...streak, ...stale };
-  if (base.lastActiveDate === today) return base;
-  if (!base.lastActiveDate) {
-    return { ...base, current: 1, longest: Math.max(1, base.longest), lastActiveDate: today };
-  }
-  const gap = daysBetween(base.lastActiveDate, today);
-  if (gap <= 1) {
-    const current = base.current + 1;
-    return { ...base, current, longest: Math.max(current, base.longest), lastActiveDate: today };
-  }
-  const missed = gap - 1;
-  const wk = weekKey(now);
-  if (base.freezeWeek !== wk) {
-    const current = base.current + 1;
-    return {
-      ...base,
-      current,
-      longest: Math.max(current, base.longest),
-      lastActiveDate: today,
-      freezeWeek: wk,
-      freezeUsedOn: today,
-      missedDays: missed,
-      lastMissedDate: today,
-    };
-  }
-  return {
-    ...base,
-    current: 1,
-    longest: base.longest,
-    lastActiveDate: today,
-    missedDays: missed,
-    lastMissedDate: today,
-  };
 }
 
 /* ---------- accounts (Supabase when configured, device-only fallback) ---------- */
@@ -244,6 +154,8 @@ export interface AppState {
     correct: number,
     total: number,
     isReview: boolean,
+    /** rest days also record a rest tick and follow the same fire rules */
+    isRest?: boolean,
   ) => void;
   markShared: (courseSlug: string, dayIndex: number) => void;
   tickRest: () => void;
@@ -309,6 +221,10 @@ function pickStreak(a: StreakState, b: StreakState): StreakState {
   const bt = b.lastActiveDate ?? '';
   if (bt > at) return b;
   if (at > bt) return a;
+  const af = a.lastFireDate ?? '';
+  const bf = b.lastFireDate ?? '';
+  if (bf > af) return b;
+  if (af > bf) return a;
   if (b.current !== a.current) return b.current > a.current ? b : a;
   return b;
 }
@@ -338,11 +254,23 @@ function mergeAccountData(local: AccountData, server: Partial<AccountData>): Acc
       const sb = maybeNum(b.score);
       const ca = str(a.completedAt);
       const cb = str(b.completedAt);
+      // Keep the marker belonging to the earliest completion. If that record
+      // is a legacy one without a marker, retain the other device's marker.
+      const chosen = ca && cb ? (ca <= cb ? a : b) : a.done ? a : b;
+      const other = chosen === a ? b : a;
+      const chosenMark =
+        typeof chosen.streak === 'string' ? (chosen.streak as DayProgress['streak']) : undefined;
+      const otherMark =
+        typeof other.streak === 'string' ? (other.streak as DayProgress['streak']) : undefined;
+      const mark = chosenMark ?? otherMark;
+      const dueDate = str(chosen.dueDate) ?? str(other.dueDate);
       days[Number(key)] = {
         done: true,
         score: sa === null ? sb : sb === null ? sa : Math.max(sa, sb),
         completedAt: ca && cb ? (ca <= cb ? ca : cb) : ca ?? cb,
         shared: Boolean(a.shared || b.shared),
+        ...(mark ? { streak: mark } : {}),
+        ...(dueDate ? { dueDate } : {}),
       };
     }
     progress[slug] = { xp: Math.max(num(l.xp), num(r.xp)), days };
@@ -616,20 +544,50 @@ export const useApp = create<AppState>()(
               },
         ),
 
-      completeDay: (courseSlug, dayIndex, correct, total, isReview) =>
+      completeDay: (courseSlug, dayIndex, correct, total, isReview, isRest = false) =>
         set((s) => {
           const cp = s.progress[courseSlug] ?? { days: {}, xp: 0 };
           const prev = cp.days[dayIndex];
-          const alreadyDone = prev?.done;
-          const gained = alreadyDone
-            ? 0
-            : correct * XP_PER_CORRECT +
-              (isReview ? XP_REVIEW_BONUS : XP_DAY_BONUS);
+          // Re-opening a completed lesson must never award XP or another streak day.
+          if (prev?.done) return s;
+
+          const now = new Date();
+          const today = todayKey(now);
+          const dueDate = lessonDueDate(s.enrolled[courseSlug]?.startDate, dayIndex);
+          let earlierMissed = false;
+          for (let earlierDay = 1; earlierDay < dayIndex; earlierDay += 1) {
+            if (cp.days[earlierDay]?.done) continue;
+            const earlierDue = lessonDueDate(s.enrolled[courseSlug]?.startDate, earlierDay);
+            if (earlierDue !== null && earlierDue < today) {
+              earlierMissed = true;
+              break;
+            }
+          }
+          // Never let a direct URL skip an owed lesson and mislabel the later
+          // lesson as the missed one. The UI exposes the same gate.
+          if (earlierMissed) return s;
+          const late = isLateCompletion(s.streak, dueDate, now);
+          const gained = correct * XP_PER_CORRECT + (isReview ? XP_REVIEW_BONUS : XP_DAY_BONUS);
+
+          let streak = s.streak;
+          let mark: DayProgress['streak'] = 'none';
+          if (late) {
+            const result = registerLateDay(s.streak, dueDate, now);
+            streak = result.streak;
+            mark = result.mark;
+          } else {
+            const result = touchStreak(s.streak, now);
+            streak = result.streak;
+            mark = result.earnedFire ? 'fire' : 'none';
+          }
+
           const day: DayProgress = {
             done: true,
             score: total > 0 ? Math.round((correct / total) * 100) : null,
-            completedAt: (prev?.completedAt as string) ?? todayKey(),
+            completedAt: today,
             shared: prev?.shared ?? false,
+            streak: mark,
+            dueDate,
           };
           return {
             progress: {
@@ -639,7 +597,11 @@ export const useApp = create<AppState>()(
                 days: { ...cp.days, [dayIndex]: day },
               },
             },
-            streak: touchStreak(s.streak),
+            streak,
+            restTicks:
+              isRest && !s.restTicks.includes(today)
+                ? [...s.restTicks, today]
+                : s.restTicks,
           };
         }),
 
@@ -662,11 +624,12 @@ export const useApp = create<AppState>()(
 
       tickRest: () =>
         set((s) => {
-          const today = todayKey();
-          if (s.restTicks.includes(today)) return { streak: touchStreak(s.streak) };
+          const now = new Date();
+          const today = todayKey(now);
+          if (s.restTicks.includes(today)) return { streak: touchStreak(s.streak, now).streak };
           return {
             restTicks: [...s.restTicks, today],
-            streak: touchStreak(s.streak),
+            streak: touchStreak(s.streak, now).streak,
           };
         }),
 
@@ -731,8 +694,8 @@ export const useApp = create<AppState>()(
 /**
  * Adopt a Supabase user as the signed-in account — used on page load and after
  * OAuth returns, so the same email/password works on any device. The profile
- * (name, joined) is read from the server; course progress remains device-local
- * for now (server progress sync can ride on this later).
+ * (name, joined) and learning data are read from the server; the device cache
+ * is merged with the server copy so progress follows the member across devices.
  */
 export async function adoptSupabaseUser(user: SbUser): Promise<void> {
   const s = useApp.getState();

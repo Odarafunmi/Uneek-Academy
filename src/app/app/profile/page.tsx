@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { useApp, levelTitle, freezeAvailable } from '@/lib/store';
+import { currentFireStreak } from '@/lib/streak';
 import { allCourses, psychology } from '@/lib/courses';
 import { lessonsForCourse } from '@/content/psychology';
-import { SectionLabel, ProgressRing, PillTag, StreakChip } from '@/components/ui';
+import { SectionLabel, ProgressRing, PillTag } from '@/components/ui';
 import { FreezeStatus } from '@/components/streak-freeze';
 import { ThemeToggle } from '@/components/theme';
 
@@ -91,8 +92,8 @@ export default function ProfilePage() {
         {[
           ['Days done', String(totalDone)],
           ['Total XP', String(totalXP)],
-          ['Current streak', `${streak.current}`],
-          ['Best streak', `${streak.longest}`],
+          ['Current fire streak', `${currentFireStreak(streak)}`],
+          ['Best fire streak', `${streak.longest}`],
         ].map(([label, value], i) => (
           <div key={label} className="rounded-card border border-line p-5 text-center">
             <div
@@ -119,8 +120,8 @@ export default function ProfilePage() {
           </div>
           <div className="t-small mt-0.5" style={{ color: 'var(--muted)' }}>
             {freezeAvailable(streak)
-              ? 'Available — spend it to protect your streak through a missed day. It renews every week, and it never skips the day you missed.'
-              : `Used this week${streak.freezeUsedOn ? ` on ${streak.freezeUsedOn}` : ''} — it renews every week.`}
+              ? 'Available — one missed day can be marked frozen this week. The day stays owed, and completing it late earns no fire; the next active day starts a new streak.'
+              : `Used this week${streak.freezeUsedOn ? ` for ${streak.freezeUsedOn}` : ''} — it renews every Monday.`}
           </div>
         </div>
         <FreezeStatus />

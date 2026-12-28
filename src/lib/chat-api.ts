@@ -10,6 +10,13 @@ import { askMentor, type HistoryEntry, type MentorSource } from '@/lib/mentor';
 import { getSupabase } from '@/lib/supabase';
 
 export type ChatBadge = 'course' | 'web';
+export type ChatReplySource = 'live' | 'backend_demo' | 'local_demo';
+
+export interface ChatHealth {
+  ok: boolean;
+  llm_configured: boolean;
+  llm_mock: boolean;
+}
 
 export interface ChatReply {
   text: string;
@@ -19,8 +26,10 @@ export interface ChatReply {
   persona_label?: string;
   /** course-mode: lesson titles the answer drew from */
   used_lessons?: string[];
-  /** true when the local demo engine produced this (backend unavailable) */
+  /** true when any part of this answer came from a demo engine */
   offline_demo?: boolean;
+  /** distinguishes a live model, a backend demo, and the browser fallback */
+  reply_source?: ChatReplySource;
 }
 
 interface ApiSource {
@@ -80,7 +89,31 @@ async function postChat(path: string, body: unknown): Promise<ApiReply | null> {
   }
 }
 
+/** Read public backend status; never sends or exposes credentials. */
+export async function getChatHealth(): Promise<ChatHealth | null> {
+  const ctrl = new AbortController();
+  const timer = window.setTimeout(() => ctrl.abort(), 8_000);
+  try {
+    const response = await fetch('/api/chat/health', {
+      cache: 'no-store',
+      signal: ctrl.signal,
+    });
+    if (!response.ok) return null;
+    const data = (await response.json()) as Partial<ChatHealth>;
+    return {
+      ok: data.ok === true,
+      llm_configured: data.llm_configured === true,
+      llm_mock: data.llm_mock === true,
+    };
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 function mapReply(api: ApiReply): ChatReply {
+  const demo = api.offline_demo === true;
   return {
     text: api.answer,
     sources: (api.sources ?? []).map((s) => ({ label: s.title, href: s.url })),
@@ -88,7 +121,8 @@ function mapReply(api: ApiReply): ChatReply {
     message_id: api.message_id,
     persona_label: api.persona_label ?? undefined,
     used_lessons: api.used_lessons ?? [],
-    offline_demo: api.offline_demo,
+    offline_demo: demo,
+    reply_source: demo ? 'backend_demo' : 'live',
   };
 }
 
@@ -105,7 +139,7 @@ export async function sendGeneralChat(
   const api = await postChat('general', { message, history: toRoles(history), user_id: uid });
   if (api) return mapReply(api);
   const local = await askMentor(message, 'assistant', 'all', history);
-  return { ...local, badges: [], offline_demo: true };
+  return { ...local, badges: [], offline_demo: true, reply_source: 'local_demo' };
 }
 
 /** MODE 2 — course tutor (RAG over the course's own content + tutor persona). */
@@ -125,7 +159,7 @@ export async function sendCourseChat(
   });
   if (api) return mapReply(api);
   const local = await askMentor(message, tutorId, courseId, history);
-  return { ...local, badges: [], offline_demo: true };
+  return { ...local, badges: [], offline_demo: true, reply_source: 'local_demo' };
 }
 
 /** Thumbs up/down — feeds the admin review queue. */
