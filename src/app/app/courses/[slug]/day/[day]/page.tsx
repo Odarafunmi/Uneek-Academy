@@ -55,6 +55,12 @@ function LessonView({ slug, lesson }: { slug: string; lesson: Lesson }) {
   const current = steps[step];
   const atEnd = step === steps.length - 1;
   const done = dayState?.done ?? false;
+  // A missed day stays owed: if an earlier day is still unfinished, say so
+  // before letting the member read ahead. Late catch-up never earns a fire.
+  const behind = useMemo(() => {
+    const first = lessonsForCourse(slug).find((l) => !progress?.days[l.dayIndex]?.done);
+    return first && first.dayIndex < lesson.dayIndex ? first : null;
+  }, [slug, progress, lesson.dayIndex]);
 
   function handleQuizFinish(correct: number, total: number, weakConcepts: string[]) {
     setExerciseDone(correct);
@@ -64,6 +70,10 @@ function LessonView({ slug, lesson }: { slug: string; lesson: Lesson }) {
   }
 
   function markDone() {
+    if (behind) {
+      setToast(`Finish Day ${behind.dayIndex} first`);
+      return;
+    }
     completeDay(slug, lesson.dayIndex, exerciseDone, exerciseTotal, isReview);
     celebrate();
     setToast(`Day ${lesson.dayIndex} complete · +${xpForDay(exerciseDone, isReview)} XP`);
@@ -71,22 +81,19 @@ function LessonView({ slug, lesson }: { slug: string; lesson: Lesson }) {
   }
 
   function tickRest() {
+    if (behind) {
+      setToast(`Finish Day ${behind.dayIndex} first`);
+      return;
+    }
     setRestDone(true);
-    completeDay(slug, lesson.dayIndex, 0, 0, false);
+    completeDay(slug, lesson.dayIndex, 0, 0, false, true);
     celebrate();
-    setToast(`Rest ticked · streak protected`);
+    setToast(`Rest ticked · your streak day is recorded`);
     setTimeout(() => setShowShare(false), 400);
   }
 
   const prevHref = lesson.dayIndex > 1 ? `/app/courses/${slug}/day/${lesson.dayIndex - 1}` : null;
   const nextHref = `/app/courses/${slug}/day/${lesson.dayIndex + 1}`;
-
-  // A streak freeze protects the count, never your place: if an earlier day is
-  // still unfinished, say so before letting the member read ahead.
-  const behind = useMemo(() => {
-    const first = lessonsForCourse(slug).find((l) => !progress?.days[l.dayIndex]?.done);
-    return first && first.dayIndex < lesson.dayIndex ? first : null;
-  }, [slug, progress, lesson.dayIndex]);
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -122,7 +129,7 @@ function LessonView({ slug, lesson }: { slug: string; lesson: Lesson }) {
         >
           <p className="t-small" style={{ color: 'var(--muted)' }}>
             <strong style={{ color: 'var(--text)' }}>Day {behind.dayIndex} is still waiting.</strong>{' '}
-            A streak freeze protects your count, not your place — finish the day you missed first.
+            Finish the day you missed first. A late catch-up keeps its freeze/missed marker and does not earn a fire.
           </p>
           <Link
             href={`/app/courses/${slug}/day/${behind.dayIndex}`}
@@ -222,8 +229,14 @@ function LessonView({ slug, lesson }: { slug: string; lesson: Lesson }) {
               <button
                 className="btn btn-primary"
                 onClick={markDone}
-                disabled={exerciseTotal === 0}
-                title={exerciseTotal === 0 ? 'Complete the exercise to unlock' : undefined}
+                disabled={exerciseTotal === 0 || Boolean(behind)}
+                title={
+                  behind
+                    ? `Finish Day ${behind.dayIndex} first`
+                    : exerciseTotal === 0
+                      ? 'Complete the exercise to unlock'
+                      : undefined
+                }
               >
                 <Check size={16} /> Mark as Done
               </button>
@@ -245,8 +258,12 @@ function LessonView({ slug, lesson }: { slug: string; lesson: Lesson }) {
             ) : (
               <span />
             )}
-            <Link href={nextHref} className="t-label flex items-center gap-1" style={{ color: 'var(--muted)' }}>
-              Next day <ChevronRight size={15} />
+            <Link
+              href={behind ? `/app/courses/${slug}/day/${behind.dayIndex}` : nextHref}
+              className="t-label flex items-center gap-1"
+              style={{ color: behind ? 'var(--primary)' : 'var(--muted)' }}
+            >
+              {behind ? `Finish Day ${behind.dayIndex}` : 'Next day'} <ChevronRight size={15} />
             </Link>
           </div>
         </>

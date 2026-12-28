@@ -48,6 +48,11 @@ def clean_course_store():
 def capture_llm(monkeypatch):
     """Spy on the LLM: returns scripted replies and records the messages sent."""
     from app.routers import chat as chat_mod
+    from app.config import settings
+
+    # This fixture scripts a real provider response, so do not label it as the
+    # globally enabled mock provider used by the other tests.
+    monkeypatch.setattr(settings, "llm_mock", False)
 
     calls = []
     replies = []

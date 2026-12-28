@@ -8,6 +8,7 @@ import { lessonForDay, lessonsForCourse } from '@/content/psychology';
 import { SectionLabel, ProgressRing, StreakChip, PillTag, Arrow } from '@/components/ui';
 import { FreezeStatus, MissedDayBanner } from '@/components/streak-freeze';
 import { freezeAvailable } from '@/lib/store';
+import { currentFireStreak } from '@/lib/streak';
 import type { CourseConfig, Lesson } from '@/lib/types';
 
 export default function AcademyHome() {
@@ -37,7 +38,7 @@ export default function AcademyHome() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <StreakChip
-            days={streak.current}
+            days={currentFireStreak(streak)}
             freezeAvailable={freezeAvailable(streak)}
             missed={streak.missedDays}
           />

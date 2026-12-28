@@ -27,6 +27,7 @@ function CourseView({ slug }: { slug: string }) {
   const enrolled = useApp((s) => s.enrolled[slug]);
   const progress = useApp((s) => s.progress[slug]);
   const restTicks = useApp((s) => s.restTicks);
+  const streak = useApp((s) => s.streak);
   const enroll = useApp((s) => s.enroll);
 
   const lessons = lessonsForCourse(slug);
@@ -90,11 +91,17 @@ function CourseView({ slug }: { slug: string }) {
           <div className="flex items-end justify-between">
             <h2 className="t-h3">Your calendar</h2>
             <p className="t-small" style={{ color: 'var(--muted)' }}>
-              Green means done. Amber dot means shared.
+              🔥 on-time fire · ❄️ frozen missed day · late days never regain a fire.
             </p>
           </div>
           <div className="mt-6">
-            <CourseCalendar slug={slug} days={days} restTicks={restTicks} />
+            <CourseCalendar
+              slug={slug}
+              days={days}
+              restTicks={restTicks}
+              startDate={enrolled.startDate}
+              streak={streak}
+            />
             {lessons.length < course.totalDays && (
               <p className="t-small mt-6 rounded-card p-4" style={{ background: 'var(--mist)', color: 'var(--muted)' }}>
                 Days {lessons.length + 1}–{course.totalDays} unlock as Month 2+ content is published.
@@ -179,7 +186,7 @@ function CourseView({ slug }: { slug: string }) {
               {[
                 ['Learn × 5', 'Reading, video, and interactive lessons with quizzes'],
                 ['Review × 1', 'Weekly summary and a cumulative test'],
-                ['Rest × 1', 'A calm screen and one tick to protect the streak'],
+                ['Rest × 1', 'A calm screen and one tick to record your active day'],
                 ['Share any day', 'Hook card + LinkedIn write-up when a day is done'],
               ].map(([t, d]) => (
                 <div key={t} className="rounded-[12px] bg-bg p-4">

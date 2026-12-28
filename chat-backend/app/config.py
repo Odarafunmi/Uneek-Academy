@@ -49,6 +49,13 @@ class Settings:
     llm_temperature: float = _f("LLM_TEMPERATURE", 0.25)  # low for factual accuracy
     # LLM_MOCK=1 -> deterministic local mock (UI development / tests; no network)
     llm_mock: bool = os.getenv("LLM_MOCK", "0") == "1"
+    # Explicit env presence distinguishes a configured provider from the
+    # library's localhost default. LLM_CONFIGURED can override this for a
+    # custom no-key OpenAI-compatible provider.
+    llm_configured: bool = os.getenv(
+        "LLM_CONFIGURED",
+        "1" if os.getenv("LLM_API_KEY") or os.getenv("LLM_BASE_URL") else "0",
+    ).lower() in ("1", "true", "yes", "on")
 
     # ---- Embeddings & vector store ----
     # EMBEDDING_PROVIDER: st (sentence-transformers, default) | openai (OpenAI-compatible

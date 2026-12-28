@@ -17,10 +17,13 @@ import {
   sendGeneralChat,
   sendCourseChat,
   sendFeedback,
+  getChatHealth,
   type ChatBadge,
+  type ChatReplySource,
 } from '@/lib/chat-api';
 
 type Mode = 'general' | 'course';
+type Connection = 'unknown' | 'checking' | 'live' | 'demo' | 'offline';
 
 interface ChatMsg {
   from: 'user' | 'mentor';
@@ -34,6 +37,7 @@ interface ChatMsg {
   messageId?: string;
   feedback?: 'up' | 'down' | null;
   offline?: boolean;
+  replySource?: ChatReplySource;
   /** reveal the text progressively on arrival (ChatGPT-style typing) */
   animate?: boolean;
 }
@@ -112,6 +116,38 @@ function BadgePill({ badge }: { badge: ChatBadge }) {
   );
 }
 
+function ConnectionStatus({ status }: { status: Connection }) {
+  const config = {
+    unknown: { label: 'Live status appears after your first message', color: 'var(--muted)', bg: 'var(--mist)' },
+    checking: { label: 'Checking Nova connection…', color: 'var(--muted)', bg: 'var(--mist)' },
+    live: { label: 'Live AI setup detected', color: 'var(--success-text)', bg: 'var(--success-tint)' },
+    demo: { label: 'Demo mode — not live AI', color: 'var(--danger-text)', bg: 'var(--danger-tint)' },
+    offline: { label: 'Offline demo fallback', color: 'var(--muted)', bg: 'var(--mist)' },
+  }[status];
+  return (
+    <div
+      className="flex items-center gap-1.5 border-b border-line px-4 py-1.5 t-label"
+      style={{ background: config.bg, color: config.color }}
+      title={
+        status === 'live'
+          ? 'The backend reports a configured live model. Each answer is still labelled by its actual source.'
+          : status === 'demo'
+            ? 'The backend is reachable, but it is in demo mode or has no live model configured.'
+            : status === 'offline'
+              ? 'The chat backend could not be reached. Replies use the clearly labelled browser fallback.'
+              : 'Nova checks the backend when the chat opens and after each reply.'
+      }
+    >
+      <span
+        className={`h-1.5 w-1.5 rounded-full ${status === 'checking' ? 'animate-pulse' : ''}`}
+        style={{ background: 'currentColor' }}
+        aria-hidden="true"
+      />
+      {config.label}
+    </div>
+  );
+}
+
 export function MentorChat() {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<Mode>('general');
@@ -123,6 +159,7 @@ export function MentorChat() {
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const [typingHint, setTypingHint] = useState<'typing' | 'looking'>('typing');
+  const [connection, setConnection] = useState<Connection>('unknown');
   const hintTimer = useRef<number | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -183,6 +220,22 @@ export function MentorChat() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, stage, sessionKey, mode]);
 
+  // Public health only: this reports configuration, never credentials.
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    setConnection('checking');
+    void getChatHealth().then((health) => {
+      if (cancelled) return;
+      if (!health?.ok) setConnection('offline');
+      else if (health.llm_mock || !health.llm_configured) setConnection('demo');
+      else setConnection('live');
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [open]);
+
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
   }, [msgs, typing, open, stage]);
@@ -209,15 +262,20 @@ export function MentorChat() {
           ? await sendGeneralChat(q, history)
           : await sendCourseChat(q, subject, mentorId, history);
     } catch {
+      setConnection('offline');
       reply = {
         text: 'Oops — something glitched on my end just then. Say that again for me?',
         sources: [],
         badges: [] as ChatBadge[],
       };
     }
+    if (reply.reply_source === 'live') setConnection('live');
+    else if (reply.reply_source === 'backend_demo') setConnection('demo');
+    else if (reply.reply_source === 'local_demo') setConnection('offline');
     if (hintTimer.current) window.clearTimeout(hintTimer.current);
-    // a short beat of "typing" so answers arrive like a person, not a stamp
-    const delay = Math.min(1200, 350 + reply.text.length * 2);
+    // Keep a tiny render beat, but do not add an artificial multi-second delay
+    // on top of the real network/model time.
+    const delay = 120;
     window.setTimeout(() => {
       setTyping(false);
       setSessions((s) => ({
@@ -234,6 +292,7 @@ export function MentorChat() {
             usedLessons: reply.used_lessons,
             messageId: reply.message_id,
             offline: reply.offline_demo,
+            replySource: reply.reply_source,
             mentorId: mode === 'general' ? 'assistant' : mentorId,
           },
         ],
@@ -344,6 +403,8 @@ export function MentorChat() {
             ))}
           </div>
 
+          <ConnectionStatus status={connection} />
+
           {isCourse && stage === 'pick' ? (
             /* ---------- mentor selection (only when mentors exist) ---------- */
             <div className="flex-1 space-y-2.5 overflow-y-auto px-4 py-4 nice-scroll">
@@ -417,18 +478,31 @@ export function MentorChat() {
                       <Typed text={m.text} animate={!!m.animate} onDone={() => clearAnimate(i)} />
 
                       {/* badges + persona label */}
-                      {m.from === 'mentor' && (m.badges?.length || m.offline) ? (
+                      {m.from === 'mentor' && (m.badges?.length || m.offline || m.replySource === 'live') ? (
                         <div className="mt-2 flex flex-wrap items-center gap-1.5">
                           {m.badges?.map((b) => (
                             <BadgePill key={b} badge={b} />
                           ))}
+                          {m.replySource === 'live' && (
+                            <span
+                              className="rounded-full px-2 py-0.5 t-label"
+                              style={{ background: 'var(--success-tint)', color: 'var(--success-text)' }}
+                              title="This answer came from the configured live model."
+                            >
+                              Live AI
+                            </span>
+                          )}
                           {m.offline && (
                             <span
                               className="rounded-full px-2 py-0.5 t-label"
                               style={{ background: 'var(--line)', color: 'var(--muted)' }}
-                              title="The AI backend is offline — this reply comes from the built-in demo tutor."
+                              title={
+                                m.replySource === 'backend_demo'
+                                  ? 'The backend served this answer from its demo engine; no live model produced it.'
+                                  : 'The AI backend is offline — this reply comes from the built-in browser demo tutor.'
+                              }
                             >
-                              offline demo
+                              {m.replySource === 'backend_demo' ? 'demo answer' : 'offline demo'}
                             </span>
                           )}
                         </div>

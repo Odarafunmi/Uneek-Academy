@@ -78,7 +78,7 @@ def _auto_ingest() -> None:
 def health() -> dict:
     return {
         "ok": True,
-        "llm_configured": bool(settings.llm_model) and (bool(settings.llm_api_key) or settings.llm_mock),
+        "llm_configured": settings.llm_configured and bool(settings.llm_model),
         "llm_mock": settings.llm_mock,
         "embedding_provider": settings.embedding_provider,
         "search_provider": settings.search_provider,

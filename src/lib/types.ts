@@ -155,11 +155,23 @@ export interface CourseConfig {
   coverImage: string;
 }
 
+export type StreakMark = 'fire' | 'frozen' | 'missed' | 'none';
+
 export interface DayProgress {
   done: boolean;
   score: number | null;
+  /** local calendar date (YYYY-MM-DD) on which the lesson was completed */
   completedAt: string | null;
   shared: boolean;
+  /**
+   * The streak result to show on this lesson's calendar cell.
+   * `fire` is earned only by an on-time active day. A late completion keeps
+   * `frozen` (freeze used) or `missed` (no freeze), never `fire`.
+   * Undefined means an older record created before streak history was stored.
+   */
+  streak?: StreakMark;
+  /** scheduled local date for this lesson, derived from enrollment startDate */
+  dueDate?: string | null;
 }
 
 export interface CourseProgress {
@@ -168,25 +180,28 @@ export interface CourseProgress {
 }
 
 /**
- * Daily streak with the weekly streak freeze.
+ * Daily streak with one weekly streak freeze and per-lesson fire history.
  *
- * A "day" is a local calendar date with activity (a completed lesson or a
- * ticked rest day). Missing a day would restart the streak — unless the weekly
- * freeze is spent, which keeps the count but never advances the course: the
- * missed day stays owed.
+ * A fire is earned by an on-time active local calendar day. A missed lesson
+ * stays owed; its freeze marker protects the member's place in the course,
+ * but completing that lesson late never retroactively awards a fire. The next
+ * active day starts a new fire streak. `current` therefore counts the current
+ * fire run, while `longest` preserves the member's best run.
  */
 export interface StreakState {
   current: number;
   longest: number;
-  /** local date (YYYY-MM-DD) of the last active day */
+  /** local date (YYYY-MM-DD) of the latest streak event (active or late) */
   lastActiveDate: string | null;
+  /** latest local date that actually earned a fire; prevents same-day inflation */
+  lastFireDate: string | null;
   /** Monday-start week key (YYYY-MM-DD) when the freeze was last spent */
   freezeWeek: string | null;
-  /** local date the freeze was last spent (for "you used it on …" messaging) */
+  /** local date of the missed lesson the freeze was applied to */
   freezeUsedOn: string | null;
   /** calendar days missed in the most recent gap (0 = none) */
   missedDays: number;
-  /** local date that gap was noticed */
+  /** local date of the most recent missed day */
   lastMissedDate: string | null;
 }
 

@@ -3,13 +3,15 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useApp } from '@/lib/store';
+import { currentFireStreak, legacyStreakMark, lessonDueDate } from '@/lib/streak';
+import type { StreakMark } from '@/lib/types';
 import { allCourses, accentForMonth } from '@/lib/courses';
 import { lessonsForCourse } from '@/content/psychology';
 import { SectionLabel, PillTag } from '@/components/ui';
-import { Check, Flame } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 export default function HistoryPage() {
-  const { progress, streak, restTicks, weakConcepts, hydrated } = useApp();
+  const { progress, streak, restTicks, weakConcepts, hydrated, enrolled } = useApp();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -22,6 +24,7 @@ export default function HistoryPage() {
     score: number | null;
     date: string | null;
     shared: boolean;
+    streak: StreakMark;
     slug: string;
     month: number;
   }[] = [];
@@ -32,6 +35,7 @@ export default function HistoryPage() {
     for (const l of lessonsForCourse(course.slug)) {
       const d = cp.days[l.dayIndex];
       if (d?.done) {
+        const dueDate = lessonDueDate(enrolled[course.slug]?.startDate, l.dayIndex);
         rows.push({
           dayIndex: l.dayIndex,
           title: l.title,
@@ -39,6 +43,7 @@ export default function HistoryPage() {
           score: d.score,
           date: d.completedAt,
           shared: d.shared,
+          streak: legacyStreakMark(d, dueDate),
           slug: course.slug,
           month: l.month,
         });
@@ -62,8 +67,10 @@ export default function HistoryPage() {
             <Check size={13} /> {rows.length} days completed
           </PillTag>
           <PillTag tone="accent">
-            <Flame size={13} /> {streak.current} day streak · best {streak.longest}
+            <span className="streak-flame streak-flame-small" role="img" aria-label="Fire streak">🔥</span>
+            {currentFireStreak(streak)} day fire streak · best {streak.longest}
           </PillTag>
+          <PillTag tone="line">{rows.filter((r) => r.streak === 'fire').length} fire days</PillTag>
           <PillTag tone="line">{totalXP} XP total</PillTag>
           <PillTag tone="line">{restTicks.length} rest days ticked</PillTag>
         </div>
@@ -82,10 +89,10 @@ export default function HistoryPage() {
           </div>
         ) : (
           <div className="mt-5 overflow-x-auto rounded-card border border-line">
-            <table className="nice-table w-full min-w-[640px] text-left">
+            <table className="nice-table w-full min-w-[760px] text-left">
               <thead>
                 <tr style={{ background: 'var(--mist)' }}>
-                  {['Day', 'Lesson', 'Type', 'Score', 'Date', 'Shared'].map((h) => (
+                  {['Day', 'Lesson', 'Type', 'Score', 'Date', 'Streak', 'Shared'].map((h) => (
                     <th key={h} className="t-label px-5 py-3.5" style={{ color: 'var(--muted)', fontWeight: 600 }}>
                       {h}
                     </th>
@@ -118,6 +125,17 @@ export default function HistoryPage() {
                     </td>
                     <td className="t-small px-5 py-4" style={{ color: 'var(--muted)' }}>
                       {r.date ?? '—'}
+                    </td>
+                    <td className="px-5 py-4">
+                      {r.streak === 'fire' ? (
+                        <span className="streak-flame streak-flame-small" role="img" aria-label="Fire streak earned">🔥</span>
+                      ) : r.streak === 'frozen' ? (
+                        <span role="img" aria-label="Frozen missed day" title="Completed late — freeze used, no fire">❄️</span>
+                      ) : r.streak === 'missed' ? (
+                        <span className="t-label" style={{ color: 'var(--danger-text)' }} title="Completed late — no fire">Missed</span>
+                      ) : (
+                        <span style={{ color: 'var(--soft)' }}>—</span>
+                      )}
                     </td>
                     <td className="px-5 py-4">
                       {r.shared ? (

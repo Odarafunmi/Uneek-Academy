@@ -47,7 +47,8 @@ class ChatResponse(BaseModel):
     used_lessons: List[str] = []
     badges: List[Literal["course", "web"]] = []
     persona_label: Optional[str] = None
-    # set when the local fallback produced the answer (backend unreachable/unconfigured)
+    # True whenever any part of the answer came from the built-in demo engine.
+    # The frontend also sets this for its own fallback when the backend is unreachable.
     offline_demo: bool = False
 
 
