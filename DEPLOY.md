@@ -19,32 +19,40 @@ configured by this repository alone.** Until a backend URL and model provider
 are supplied, Nova honestly labels replies as `Demo mode` or `Offline demo`.
 The header also checks the backend's public health endpoint when the chat opens.
 
-To enable live answers:
+To enable live answers with **Gemini primary and Groq fallback**:
 
-1. **Run the existing `chat-backend/` on a Python/Docker host.** Use a free
-   OpenAI-compatible provider or an open-source model such as Ollama. Examples:
-   - Groq free tier: `LLM_BASE_URL=https://api.groq.com/openai/v1`,
-     `LLM_MODEL=llama-3.3-70b-versatile`, and your free `LLM_API_KEY`.
-   - OpenRouter free model: `LLM_BASE_URL=https://openrouter.ai/api/v1`, a free
-     model name, and your free `LLM_API_KEY`.
-   - Ollama: `LLM_BASE_URL=http://your-ollama-host:11434/v1`,
-     `LLM_MODEL=llama3.1:8b`; no API key is needed.
+1. **Run the existing `chat-backend/` on a Python/Docker host.** The backend,
+   not the browser, makes both provider requests. Configure the primary with
+   `LLM_BASE_URL`, `LLM_MODEL`, and `LLM_API_KEY`; configure the optional backup
+   with `LLM_FALLBACK_BASE_URL`, `LLM_FALLBACK_MODEL`, and
+   `LLM_FALLBACK_API_KEY`.
+   - Gemini primary: `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`.
+     Use the exact model ID shown as available to your AI Studio project.
+   - Groq fallback: `LLM_FALLBACK_BASE_URL=https://api.groq.com/openai/v1`.
+     Use an active model ID shown in your Groq console.
+   - Existing single-provider Ollama, Groq, and OpenRouter configurations keep
+     working; the fallback variables are optional.
 2. Set these on the **chat backend**, not in the browser bundle:
    - `EMBEDDING_PROVIDER=hash` for a small host, or `st` for sharper retrieval
      with more memory.
    - `AUTO_INGEST=1` to load the bundled course corpus into an empty vector store.
    - `ADMIN_TOKEN` as a long random secret for ingest/admin endpoints.
    - `LLM_MOCK=0` for live answers. `LLM_MOCK=1` is only for development/tests.
+   - Start with short provider timeouts and few retries (for example
+     `LLM_TIMEOUT_S=15` and `LLM_RETRIES=0`) so failover fits the web client's
+     timeout; tune these for your host and providers.
 3. In **Vercel → Project → Settings → Environment Variables**, add
    `CHAT_BACKEND_URL=https://your-chat-backend-host` (server-only; do not prefix
    it with `NEXT_PUBLIC_`). Redeploy the website.
-4. Check `https://uneek-academy.vercel.app/api/chat/health`. A live setup reports
-   `"ok": true`, `"llm_configured": true`, and `"llm_mock": false`. Then ask Nova
-   a question and confirm the message carries the **Live AI** badge.
+4. Check `https://uneek-academy.vercel.app/api/chat/health`. A configured setup
+   reports `"ok": true`, `"llm_configured": true`, and `"llm_mock": false`.
+   Health is not proof of a provider response: then ask Nova a question and
+   confirm the individual message carries the **Live AI** badge, not a demo
+   label. Test the backup separately in staging before relying on it.
 
-`LLM_API_KEY`, `ADMIN_TOKEN`, Supabase service_role/secret keys, and other
-credentials must only be entered in the host's secret environment-variable
-settings. Never commit them or paste them into chat. The publishable Supabase
+`LLM_API_KEY`, `LLM_FALLBACK_API_KEY`, `ADMIN_TOKEN`, Supabase service_role/secret
+keys, and other credentials must only be entered in the host's secret
+environment-variable settings. Never commit them or paste them into chat. The publishable Supabase
 key in `.env.production` is public-by-design and is not an LLM credential.
 
 For local development, create `chat-backend/.venv`, install
@@ -79,9 +87,12 @@ the member advances.
 
 | Where | Variable | Purpose |
 |---|---|---|
-| chat backend | `LLM_BASE_URL` | OpenAI-compatible provider or Ollama endpoint |
-| chat backend | `LLM_MODEL` | model name |
-| chat backend | `LLM_API_KEY` | provider key when required; keep secret |
+| chat backend | `LLM_BASE_URL` | primary OpenAI-compatible provider or Ollama endpoint |
+| chat backend | `LLM_MODEL` | primary model name |
+| chat backend | `LLM_API_KEY` | primary provider key when required; keep secret |
+| chat backend | `LLM_FALLBACK_BASE_URL` | optional backup OpenAI-compatible endpoint |
+| chat backend | `LLM_FALLBACK_MODEL` | backup model name |
+| chat backend | `LLM_FALLBACK_API_KEY` | backup provider key when required; keep secret |
 | chat backend | `LLM_CONFIGURED` | optional explicit health-signal override for custom no-key providers |
 | chat backend | `LLM_MOCK` | `0` live, `1` labelled development demo |
 | chat backend | `ADMIN_TOKEN` | secret for ingest/admin APIs |

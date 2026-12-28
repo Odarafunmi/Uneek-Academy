@@ -13,6 +13,7 @@ import re
 from typing import Dict, List, Optional, Tuple
 
 from .config import settings
+from .llm import openai_compatible_url
 
 log = logging.getLogger("chat.rag")
 
@@ -153,16 +154,14 @@ class OpenAICompatEmbedder(EmbeddingFunction):
     def __call__(self, input: List[str]) -> List[List[float]]:
         import httpx
 
-        base = settings.llm_base_url.rstrip("/")
-        if not base.endswith("/v1"):
-            base += "/v1"
+        url = openai_compatible_url(settings.llm_base_url, "embeddings")
         headers = {"Content-Type": "application/json"}
         if settings.llm_api_key:
             headers["Authorization"] = f"Bearer {settings.llm_api_key}"
         out: List[List[float]] = []
         for text in input:
             r = httpx.post(
-                base + "/embeddings",
+                url,
                 headers=headers,
                 json={"model": self.model, "input": text},
                 timeout=30,
